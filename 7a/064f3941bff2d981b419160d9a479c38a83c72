@@ -1,0 +1,41 @@
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapter.ts
+  s_1534df78c3e69c::t_18a1e81cff2cdd 6644,6755
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapter.test.ts
+  s_1534df78c3e69c::t_18a1e81cff2cdd 86,2210-2263,2268-2270,2298,2302-2320
+apps/server/src/provider/Drivers/antigravityUsageReader.test.ts
+  s_1534df78c3e69c::t_18a1e81cff2cdd 675-705,707-727
+apps/server/src/provider/Drivers/AntigravityUsage.ts
+  s_1534df78c3e69c::t_4634ccb054a300 255-261,263,277,291
+apps/server/src/peer/handoff/ThreadHandoff.test.ts
+  s_1534df78c3e69c::t_8d8f7041131494 298-306,312,337,343,348,351-352,614-618,620-621,633-635,668,673,911
+  s_1534df78c3e69c::t_18a1e81cff2cdd 349-350
+apps/server/src/cli/install.test.ts
+  s_1534df78c3e69c::t_18a1e81cff2cdd 230-233,241-244
+apps/server/src/git/sharedCheckoutGuard.test.ts
+  s_1534df78c3e69c::t_18a1e81cff2cdd 591-593
+apps/server/src/vcs/GitVcsDriver.test.ts
+  s_1534df78c3e69c::t_301a2911e87064 1819-1822,1825
+apps/server/src/vibeboss/ClaudeInChrome.ts
+  s_1534df78c3e69c::t_18a1e81cff2cdd 1-2,5-10
+apps/server/src/provider/Drivers/antigravityUsageReader.ts
+  s_1534df78c3e69c::t_4634ccb054a300 960-964,969,980,989,995,998,1002,1007,1138,1140-1141,1149,1162,1165-1170,1232-1234,1238
+  s_1534df78c3e69c::t_18a1e81cff2cdd 1158-1160
+apps/server/src/peer/handoff/ThreadHandoff.ts
+  s_1534df78c3e69c::t_301a2911e87064 1001-1003
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "7a064f3941bff2d981b419160d9a479c38a83c72",
+  "prompts": {},
+  "sessions": {
+    "s_1534df78c3e69c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29733-84b8-7be2-a8ac-f50da8b6a94f",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
