@@ -1,0 +1,49 @@
+packages/client-runtime/src/state/threadList.ts
+  s_be5d7e5b8f364d::t_323e26f1b0fea9 292-293
+packages/shared/src/vibeboss/SettingsVisibility.ts
+  s_a1bde532b67633::t_2a9c92dc7907f0 30
+apps/server/src/httpResponseErrorGuard.ts
+  s_18ca73121e5868::t_ee0e6a2c42fcbe 99
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_1534df78c3e69c::t_f67fe9f4ceff73 14793
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "c1548e980bda13ced83dfd4a5a05b1d9cfdbc962",
+  "prompts": {},
+  "sessions": {
+    "s_1534df78c3e69c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29733-84b8-7be2-a8ac-f50da8b6a94f",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    },
+    "s_18ca73121e5868": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2784d-3798-7300-99a3-830f9d418385",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    },
+    "s_a1bde532b67633": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2923a-996e-7d40-a2c1-ee1145af77cb",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    },
+    "s_be5d7e5b8f364d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25968-a905-7342-b6d0-c940851a5f59",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
