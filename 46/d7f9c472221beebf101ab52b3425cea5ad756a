@@ -1,0 +1,161 @@
+apps/web/src/components/vibeboss/TodayPage.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 253-262,265,282-286,290,296-298,321,600,1074-1075,1089,1096,1110,1127-1129,1135,1140,1148,1165,1197-1205
+apps/web/src/components/files/PdfViewer.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 962
+apps/web/src/components/vibeboss/VibeBossShared.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 111,120,132-137,153-157
+apps/server/src/provider/VendorCliInstallation.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 16,166,315,467,470-494
+apps/server/src/provider/acp/AcpJsonRpcConnection.test.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 472-499
+apps/web/src/components/chat/ThreadErrorBanner.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 89,95,126-130
+apps/web/src/i18n/translations/de.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 7472,17212,24470-24475,24605,24834
+packages/provider-core/src/server/instanceEnvironment.test.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 211-214,232
+AGENTS.md
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 5,12-13
+apps/web/src/components/RightPanelTabs.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 95,1378,1844,2021-2043
+packages/shared/src/vibeboss/AgentDownload.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 1-183
+apps/web/src/components/vibeboss/knowledge/KnowledgeUpdates.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 936,956-958,971,973-979,988-990
+apps/web/src/components/vibeboss/GeminiAuth.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 1-79
+apps/web/src/components/sidebar/VibeBossSplitView.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 208
+apps/web/src/components/vibeboss/VibeBossDemoSlots.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 244,316-317,324
+apps/web/src/components/chat/ChatBannerLane.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 4,10,12,30,38,65
+apps/server/scripts/acp-mock-agent.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 91,606,609-613
+README.md
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 23
+apps/web/src/components/vibeboss/TodayGoals.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 50
+apps/web/src/i18n/translations/es.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 7417,17146,24408-24413,24543,24773
+packages/provider-acp/src/server/mcpOverAcpBridge.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 31-32,128-166,168-188,269
+apps/web/src/components/vibeboss/ProjectMemoryPanel.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 458,461-465,472
+apps/web/src/i18n/translations/pl.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 8187,18575,26078-26083,26213,26443
+apps/web/src/components/settings/ResourceTelemetryDiagnostics.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 386,1368,1372
+apps/server/src/provider/VendorCliInstallation.test.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 8-11,25-34,104-148
+apps/web/src/components/ChatView.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 4330-4334
+apps/web/src/i18n/translations/ko.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 6955,16226,23202-23207,23337,23567
+apps/server/package.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 3
+apps/web/src/components/vibeboss/useSpreadsheetAnnotation.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 58,159,263,317-321,344,347
+apps/web/src/components/vibeboss/KnowledgePage.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 572,622-674
+apps/web/src/components/vibeboss/TodayTodoDetail.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 137
+apps/web/src/components/preview/PreviewChromeRow.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 203
+apps/web/src/components/sidebar/SidebarDraftBlock.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 245
+apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 403
+apps/web/src/components/vibeboss/CapabilitiesPage.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 106-110,809,812,818,820-823,825-863,865-891,1159,1183-1188,1225,1234-1250
+apps/web/package.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 3
+packages/shared/package.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 6
+apps/web/src/i18n/translations/fr.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 7464,17236,24520-24525,24655,24885
+packages/contracts/package.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 3
+apps/web/src/components/vibeboss/RolesSection.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 17-30,32-51,55-62,64-69,106-111,116,125-126,130-131,135,147-150,152-153,165,182,210,225,247-248
+apps/web/src/components/files/office/Spreadsheet.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 919,927
+packages/provider-acp/src/server/AcpSessionRuntime.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 42,2391-2419,2473-2475,2487-2490,2492,2508-2509,2518-2519,2778-2782,2787-2791,2798-2803,2809-2818
+apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 186
+apps/server/src/provider/providerInstallation.test.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 371-377
+packages/shared/src/vendorCliInstall.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 1-13,15-17,134-148,155-161
+apps/web/src/components/settings/ProviderAuthenticationSection.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 21,31-32,115-122,198-202,221-229,233-234
+apps/server/src/provider/AntigravityInstallation.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 13,36,236,1365-1372,1374-1383
+apps/web/src/i18n/translations/ja.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 7042,16297,23358-23363,23493,23722
+apps/web/src/i18n/translations/en.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 7288,16946,24117-24122,24252,24482
+apps/server/src/mcp/AcpMcpStdioBridge.test.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 208-248
+apps/server/src/mcp/AcpMcpStdioBridge.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 264,276,279-281,301-307,335-337,347-349
+apps/web/src/components/DiffPanel.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 1332,1334-1336,1339,1622,1771
+apps/web/src/components/vibeboss/MemberFields.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 234
+apps/web/src/components/vibeboss/sampleProject/VibeBossSampleThreadPage.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 10,19-22,236-306,380-384,386-390
+apps/web/src/i18n/translations/sv.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 7365,17071,24262-24267,24397,24627
+apps/web/src/components/DiffPanelShell.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 13,31
+apps/web/src/components/workflows/WorkflowsPage.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 239-247,318,341,366
+apps/web/src/i18n/translations/ru.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 8117,18377,25915-25920,26050,26280
+packages/provider-acp-registry/src/server/AcpRegistrySupport.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 45,730,1913-1938
+packages/provider-acp/src/server/mcpOverAcpBridge.test.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 21,41,54-58,62-65,92-93,112-116,118-119
+apps/web/src/components/vibeboss/RolesRulesPage.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 116,522,565-583
+apps/web/src/components/vibeboss/DemoVersionsButton.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 52,55-57
+apps/web/src/components/vibeboss/SpreadsheetAnnotationLayer.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 1-2,6,256-257,262,266,268,275,279-290
+packages/provider-acp-registry/src/server/AcpRegistrySupport.test.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 23,429-432,684-892
+apps/web/src/i18n/translations/pt-BR.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 7417,17176,24417-24422,24552,24782
+apps/server/src/provider/VibeBossVendorPackage.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 1-131
+apps/web/src/i18n/translations/zh.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 6808,15971,22774-22779,22909,23134
+apps/web/src/components/vibeboss/TodayMeetings.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 342
+apps/server/src/provider/CodexInstallation.ts
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 9,198,675-684,686,689-691
+apps/web/src/components/settings/DiagnosticsSettings.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 541,1019,1022
+apps/desktop/package.json
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 3
+apps/web/src/components/vibeboss/RulesGuideCards.tsx
+  s_7d25e7b2f1944c::t_d353d822e6f7ba 118,127-128,130-137,140-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "46d7f9c472221beebf101ab52b3425cea5ad756a",
+  "prompts": {},
+  "sessions": {
+    "s_7d25e7b2f1944c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c5a-111d-7460-9fc5-ba4c806b9763",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
