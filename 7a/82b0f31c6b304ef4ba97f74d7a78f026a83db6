@@ -1,0 +1,28 @@
+apps/web/src/components/VibeBossMascotSync.tsx
+  s_413cb45839e59b::t_dd3adab9035e8b 1-43,47-52,54-91,93-95
+  s_413cb45839e59b::t_cfe78295f7db5f 44-46,53,92
+apps/web/src/components/settings/VibeBossAppearanceSection.tsx
+  s_413cb45839e59b::t_2e70e303eae787 11,55
+apps/web/src/routes/__root.tsx
+  s_413cb45839e59b::t_a83745262bb8d3 72,230
+apps/web/src/vibebossAppearance.ts
+  s_413cb45839e59b::t_c21b342f21c9c4 3-7,25-86
+packages/contracts/src/settings.ts
+  s_413cb45839e59b::t_2ee3457fd2d65b 1512-1523,1743-1746,2518
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "7a82b0f31c6b304ef4ba97f74d7a78f026a83db6",
+  "prompts": {},
+  "sessions": {
+    "s_413cb45839e59b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7d414e0-c41d-44f1-8206-64fea89cd54b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
