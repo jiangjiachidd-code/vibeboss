@@ -1,0 +1,23 @@
+apps/web/src/components/VibeBossMascotSync.tsx
+  s_413cb45839e59b::t_f5a72cfbb7c9e5 106-107
+packages/contracts/src/settings.ts
+  s_413cb45839e59b::t_0cc3005a5bb2ad 1514-1517,1738-1747,2521-2523
+apps/web/src/vibebossAppearance.ts
+  s_413cb45839e59b::t_a8f90ff802debb 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "d63a084bcbaf89a5e2a94973571a2dddd60d0c71",
+  "prompts": {},
+  "sessions": {
+    "s_413cb45839e59b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7d414e0-c41d-44f1-8206-64fea89cd54b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
