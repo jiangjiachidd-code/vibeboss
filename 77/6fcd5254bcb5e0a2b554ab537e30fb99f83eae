@@ -1,0 +1,25 @@
+apps/server/src/attachmentPaths.ts
+  s_43699cc728fd62::t_5e28cd2c4afac5 6,12
+apps/server/src/provider/officeText.ts
+  s_43699cc728fd62::t_43451672f9eb91 4,65-68,74
+apps/server/src/vibeboss/KnowledgeSearch.test.ts
+  s_43699cc728fd62::t_0075dc1c4cc7ce 10,262-294
+apps/server/src/vibeboss/KnowledgeSearch.ts
+  s_43699cc728fd62::t_5fa23bdbf34052 76-78,82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "776fcd5254bcb5e0a2b554ab537e30fb99f83eae",
+  "prompts": {},
+  "sessions": {
+    "s_43699cc728fd62": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a181-b87f-7263-9419-e5deea03341e",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
