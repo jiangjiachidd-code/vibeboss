@@ -1,0 +1,35 @@
+apps/server/src/provider/DocumentText.ts
+  s_43699cc728fd62::t_4d3ea115af816c 20,34,83,114
+  s_43699cc728fd62::t_270b327dd2d253 18-19,21-30,36,84,115
+apps/server/src/provider/DocumentText.test.ts
+  s_43699cc728fd62::t_2fe0f3ed2008de 17,20,90-103
+  s_43699cc728fd62::t_270b327dd2d253 1,4,18,22,29-71,104-441,570-1542
+apps/server/src/orchestration-v2/AttachmentClaims.test.ts
+  s_43699cc728fd62::t_0f5f3f5c8b1ba3 103-131
+apps/server/src/orchestration-v2/AttachmentClaims.ts
+  s_43699cc728fd62::t_270b327dd2d253 151-153
+  s_43699cc728fd62::t_0f5f3f5c8b1ba3 147-150
+apps/server/src/attachmentPaths.ts
+  s_43699cc728fd62::t_270b327dd2d253 12,14,23,29,31
+apps/web/src/components/Sidebar.browser.test.tsx
+  s_43699cc728fd62::t_97c8621acb5953 388-397,453
+  s_43699cc728fd62::t_270b327dd2d253 451-452,454-460
+apps/server/src/orchestration-v2/ThreadMessageIntake.ts
+  s_43699cc728fd62::t_270b327dd2d253 13,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "2a78e6da9b3dcb4c516bf5413d8386b4717ecfb1",
+  "prompts": {},
+  "sessions": {
+    "s_43699cc728fd62": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a181-b87f-7263-9419-e5deea03341e",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
