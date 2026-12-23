@@ -1,0 +1,118 @@
+third-party-licenses.config.json
+  s_b909fa19e6265d::t_10126c5dcac4cf 269-276
+apps/web/src/vibebossWebPush.logic.test.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 1-282
+apps/web/src/i18n/translations/ja.json
+  s_b909fa19e6265d::t_9868d89dcd935d 24599-24601,24754-24768,24948
+apps/web/src/vibebossSplitView.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 13,40,50-52
+apps/web/src/i18n/translations/pl.json
+  s_b909fa19e6265d::t_9868d89dcd935d 27333-27335,27488-27502,27682
+apps/server/src/vibeboss/webPush/WebPush.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 1-273
+apps/web/src/components/vibeboss/VibeBossWebPushPrompt.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 1-92
+apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 26
+apps/web/src/components/Sidebar.browser.test.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 572-657
+  s_b909fa19e6265d::t_9f87752bb7dc8a 2038
+apps/desktop/package.json
+  s_b909fa19e6265d::t_9868d89dcd935d 3
+apps/web/src/components/sidebar/vibebossSplitThreads.logic.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 156-184
+packages/contracts/src/index.ts
+  s_b909fa19e6265d::t_10126c5dcac4cf 66
+apps/web/src/vibebossWebPush.logic.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 1-255
+apps/server/src/vibeboss/webPush/WebPushWorker.test.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 1-243
+packages/contracts/package.json
+  s_b909fa19e6265d::t_10126c5dcac4cf 3
+apps/web/src/components/sidebar/VibeBossSplitView.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 73,75-83,87,89-123,284-286,293-345,353-391,403,421,423-426
+apps/web/package.json
+  s_b909fa19e6265d::t_9868d89dcd935d 3
+apps/web/src/i18n/translations/ko.json
+  s_b909fa19e6265d::t_9868d89dcd935d 24444-24446,24599-24613,24793
+apps/web/src/components/settings/VibeBossWebPushSettings.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 1-157
+apps/web/src/i18n/translations/en.json
+  s_b909fa19e6265d::t_9868d89dcd935d 25359-25361,25514-25528,25708
+apps/web/src/routes/pair.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 8-9,48-61
+apps/web/src/components/sidebar/SidebarProjectScopeMenu.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 10-17,77-78,100,140-142,287-295,326-327,331-344
+apps/server/src/persistence/VibeBossSchema.test.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 71-73,138-148
+apps/web/src/i18n/translations/pt-BR.json
+  s_b909fa19e6265d::t_9868d89dcd935d 25660-25662,25815-25829,26009
+apps/web/src/routes/_chat.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 11-12,31,42-43
+apps/server/src/vibeboss/webPush/http.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 1-50
+packages/contracts/src/vibebossWebPush.ts
+  s_b909fa19e6265d::t_10126c5dcac4cf 1-59
+apps/web/src/components/sidebar/SidebarThreadRow.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 962,2065-2066
+apps/web/src/components/sidebar/vibebossSplitThreads.logic.test.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 7,204-231
+packages/contracts/src/environmentHttp.ts
+  s_b909fa19e6265d::t_10126c5dcac4cf 1,176,1307-1344,1346
+apps/web/src/components/settings/settingsSearch.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 3,68-69,1016-1022,2159-2160
+apps/server/src/vibeboss/VibeBossSchema.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 59,78,100-103
+apps/web/src/i18n/translations/ru.json
+  s_b909fa19e6265d::t_9868d89dcd935d 27173-27175,27328-27342,27522
+apps/web/src/vibebossPushServiceWorker.test.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 1-149
+apps/web/src/i18n/translations/sv.json
+  s_b909fa19e6265d::t_9868d89dcd935d 25504-25506,25659-25673,25853
+README.md
+  s_b909fa19e6265d::t_9868d89dcd935d 23
+apps/web/src/components/sidebar/useVibeBossSplitThreads.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 17,21,32-34,42-48,123-124,126-130,142,145,158,167,174-175,184-187,190-194,197-218
+apps/web/src/i18n/translations/fr.json
+  s_b909fa19e6265d::t_9868d89dcd935d 25762-25764,25917-25931,26111
+apps/web/src/i18n/translations/es.json
+  s_b909fa19e6265d::t_9868d89dcd935d 25650-25652,25805-25819,25999
+apps/web/src/components/ui/toggle.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 23-25
+apps/web/public/vibeboss-push-sw.js
+  s_b909fa19e6265d::t_9868d89dcd935d 1-66
+apps/web/src/components/Sidebar.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 280,284,287,289,589-592,606,661-662,744-745,753,1417-1422,1555-1572,1597-1598,1630,1632-1633,1635,1642-1650,1675,2676,3249-3253,4409,4492,4496,4502-4503,4959-4977,4981,5012,5029-5041,5049-5050,5081-5085,5101-5102
+apps/web/src/i18n/translations/de.json
+  s_b909fa19e6265d::t_9868d89dcd935d 25712-25714,25867-25881,26061
+apps/server/src/server.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 155-157,837,994,1056
+apps/web/src/vibebossWebPush.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 1-198
+apps/web/src/components/settings/SettingsPanels.tsx
+  s_b909fa19e6265d::t_9868d89dcd935d 5,897
+apps/web/src/i18n/translations/zh.json
+  s_b909fa19e6265d::t_9868d89dcd935d 6942,23990-23992,24138-24152,24307
+apps/server/src/vibeboss/webPush/WebPushWorker.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 1-198
+apps/server/src/vibeboss/webPush/WebPush.test.ts
+  s_b909fa19e6265d::t_9868d89dcd935d 1-362
+apps/server/package.json
+  s_b909fa19e6265d::t_9868d89dcd935d 3,89,112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "01599ec9c56c5c2f66ebe4f575e5aba76083214c",
+  "prompts": {},
+  "sessions": {
+    "s_b909fa19e6265d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0d7-4c3e-7e83-90b1-0c317b533ee5",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
