@@ -1,0 +1,20 @@
+apps/web/src/components/VibeBossMascotSync.tsx
+  s_413cb45839e59b::t_96a425adffd64a 97
+  s_413cb45839e59b::t_531a10de940ebf 67-68,70,73-74,85,90,94-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "7b39175e3663d291d684e1a909f46b564e3cc74f",
+  "prompts": {},
+  "sessions": {
+    "s_413cb45839e59b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a7d414e0-c41d-44f1-8206-64fea89cd54b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
