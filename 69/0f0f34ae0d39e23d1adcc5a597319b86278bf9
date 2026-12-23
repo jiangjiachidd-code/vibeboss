@@ -1,0 +1,19 @@
+packages/contracts/src/settings.ts
+  s_864fd4b57cdb40::t_f040fdb41793a1 1513
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "690f0f34ae0d39e23d1adcc5a597319b86278bf9",
+  "prompts": {},
+  "sessions": {
+    "s_864fd4b57cdb40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a1c4-d725-77f2-876b-f10039af7686",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
