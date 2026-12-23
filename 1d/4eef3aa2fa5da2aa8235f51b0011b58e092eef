@@ -1,0 +1,19 @@
+apps/server/src/policy/fixtures/current.json
+  s_43699cc728fd62::t_7615fc0de3c9ea 20-21,31,67-68,72-74,78,137-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "1d4eef3aa2fa5da2aa8235f51b0011b58e092eef",
+  "prompts": {},
+  "sessions": {
+    "s_43699cc728fd62": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a181-b87f-7263-9419-e5deea03341e",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "jiangjiachidd-code <jiangjiachidd@gmail.com>"
+    }
+  }
+}
