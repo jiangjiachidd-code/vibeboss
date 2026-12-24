@@ -1,4 +1,4 @@
-import type { VibeBossConfig, VibeBossRuleSuggestion } from "@t3tools/contracts";
+import type { VibeBossConfig, VibeBossRuleSuggestion } from "@t3tools/contracts/vibeboss";
 import { describe, expect, it } from "vite-plus/test";
 
 import { applyRuleSuggestion } from "./vibebossRuleEdits";

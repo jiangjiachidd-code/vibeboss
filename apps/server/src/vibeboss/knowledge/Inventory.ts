@@ -1,7 +1,10 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-timers -- native file change stamps and nonpersistent watchers bound to the idle cache.
 import * as NodeFS from "node:fs";
 
-import { VIBE_BOSS_KNOWLEDGE_CACHE_MS, type VibeBossKnowledgeScanStatus } from "@t3tools/contracts";
+import {
+  VIBE_BOSS_KNOWLEDGE_CACHE_MS,
+  type VibeBossKnowledgeScanStatus,
+} from "@t3tools/contracts/vibebossKnowledge";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

@@ -1,4 +1,4 @@
-import { VibeBossHudAction, VibeBossHudSnapshot } from "@t3tools/contracts";
+import { VibeBossHudAction, VibeBossHudSnapshot } from "@t3tools/contracts/vibebossHud";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";

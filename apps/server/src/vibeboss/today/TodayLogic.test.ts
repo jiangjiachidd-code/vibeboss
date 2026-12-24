@@ -1,17 +1,17 @@
 // oxlint-disable effecttsgo/global-date -- checks the local-time window helper with fixed dates.
-import { todayTodoDate, type VibeBossTodayTodo } from "@t3tools/contracts";
 import { assert, it } from "@effect/vitest";
+import { todayTodoDate, type VibeBossTodayTodo } from "@t3tools/contracts/vibebossToday";
 
 import {
+  acknowledgeNews,
+  applyTodoDrafts,
   cleanTimes,
   doubaoProviderCommand,
-  applyTodoDrafts,
+  extractSlot,
+  type Facts,
   followupCandidates,
   formatMessages,
   judgePrompt,
-  acknowledgeNews,
-  extractSlot,
-  type Facts,
   parseReply,
   shortName,
   splitExpired,

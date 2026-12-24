@@ -1,12 +1,12 @@
+import type { ServerProvider } from "@t3tools/contracts/server";
 import type {
-  ServerProvider,
   VibeBossApplyOnboardingTeamInput,
   VibeBossApplyOnboardingTeamResult,
   VibeBossConfig,
   VibeBossOnboardingInput,
   VibeBossOnboardingRole,
   VibeBossOnboardingTeam,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
 import * as Providers from "../provider/ProviderRegistry.ts";
 import * as Versions from "./RulesVersions.ts";

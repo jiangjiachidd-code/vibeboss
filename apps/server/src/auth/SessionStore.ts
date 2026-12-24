@@ -1,44 +1,44 @@
 import {
-  AuthSessionId,
   AuthAdministrativeClientScopes,
-  AuthStandardClientScopes,
   AuthEnvironmentScopes,
+  AuthStandardClientScopes,
+  AuthWebSocketTicketUse,
   type AuthClientMetadata,
   type AuthClientSession,
   type AuthEnvironmentScope,
-  AuthWebSocketTicketUse,
-  RuntimeMode,
   type ServerAuthSessionMethod,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/auth";
+import { AuthSessionId } from "@t3tools/contracts/baseSchemas";
+import { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import * as Option from "effect/Option";
 
-import type { HttpServerRequest } from "effect/http";
-import { makeDailyActivity } from "../vibeboss/DailyActivity.ts";
-import { makeMobileIngress } from "../vibeboss/MobileIngress.ts";
+import type * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as ServerConfig from "../config.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as AuthSessions from "../persistence/AuthSessions.ts";
+import { makeDailyActivity } from "../vibeboss/DailyActivity.ts";
+import { makeMobileIngress } from "../vibeboss/MobileIngress.ts";
 import type {
   ServerAuthInternalError,
   ServerAuthInvalidCredentialError,
 } from "./EnvironmentAuth.ts";
 import * as PayloadSigner from "./PayloadSigner.ts";
-import * as ServerSecretStore from "./ServerSecretStore.ts";
 import {
   REUSABLE_DEV_SESSION_EXPIRES_AT,
   REUSABLE_DEV_SESSION_PREFIX,
   resolveReusableDevAuth,
 } from "./ReusableDevAuth.ts";
+import * as ServerSecretStore from "./ServerSecretStore.ts";
 import {
   base64UrlDecodeUtf8,
   base64UrlEncode,
@@ -660,6 +660,9 @@ const make = Effect.gen(function* () {
         expiresAt: row.value.expiresAt,
         lastConnectedAt: row.value.lastConnectedAt,
         connected,
+        ...(row.value.proofKeyThumbprint
+          ? { proofKeyThumbprint: row.value.proofKeyThumbprint }
+          : {}),
       }),
     );
   });
@@ -826,6 +829,7 @@ const make = Effect.gen(function* () {
           expiresAt: sessionExpiresAt,
           lastConnectedAt: null,
           connected: false,
+          ...(claims.jkt ? { proofKeyThumbprint: claims.jkt } : {}),
         }),
       );
 
@@ -1244,6 +1248,7 @@ const make = Effect.gen(function* () {
           expiresAt: row.expiresAt,
           lastConnectedAt: row.lastConnectedAt,
           connected: connectedSessions.has(row.sessionId),
+          ...(row.proofKeyThumbprint ? { proofKeyThumbprint: row.proofKeyThumbprint } : {}),
         }),
       );
     },

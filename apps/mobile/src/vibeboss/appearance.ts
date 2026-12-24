@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { File, Paths } from "expo-file-system";
 
 import { mobilePreferencesAtom } from "../state/preferences";

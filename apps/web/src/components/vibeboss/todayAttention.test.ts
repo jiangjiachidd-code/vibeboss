@@ -1,9 +1,9 @@
 import type {
   VibeBossTodayAttentionTodo,
-  VibeBossTodayState,
   VibeBossTodayMeeting,
+  VibeBossTodayState,
   VibeBossTodayTodo,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";
 import { mSource } from "gt-react";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -11,11 +11,11 @@ import {
   freeToRemind,
   newestTodayState,
   nextReadDelay,
-  reminderClaims,
   pinnedTodos,
   quietDays,
-  reasonsLine,
   reasonShort,
+  reasonsLine,
+  reminderClaims,
   snoozedTag,
 } from "./todayAttention";
 import { weekStart, weekView } from "./todayWeek";

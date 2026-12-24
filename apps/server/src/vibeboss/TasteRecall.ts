@@ -1,17 +1,18 @@
+import type { RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ServerSettings } from "@t3tools/contracts/settings";
+import type { TasteEntry } from "@t3tools/contracts/vibebossTaste";
+import type * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
+import { SecretResolver as SecretResolverTag } from "@t3tools/secret-provider-core/server/SecretResolver";
 import * as DateTime from "effect/DateTime";
-import type { RunId, ServerSettings, TasteEntry, ThreadId } from "@t3tools/contracts";
-import * as Equal from "effect/Equal";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
-import type * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import type * as SqlClient from "effect/sql/SqlClient";
-import * as SelectionLogic from "./TasteSelection.ts";
-import { SecretResolver as SecretResolverTag } from "@t3tools/secret-provider-core/server/SecretResolver";
+import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
+import type * as SqlClient from "effect/sql/SqlClient";
 import type { ProjectionStoreV2Error } from "../orchestration-v2/ProjectionStore.ts";
+import * as Judge from "./JudgeModel.ts";
 import type { TurnContext } from "./TasteContext.ts";
-import * as TurnMemory from "./TurnMemory.ts";
-import { preparedQuestions } from "./TasteQuestions.ts";
+import { delivery, presentEntries } from "./TasteDelivery.ts";
 import * as Design from "./TasteDesign.ts";
 import { neighbors } from "./TasteLinks.ts";
 import {
@@ -21,9 +22,10 @@ import {
   sensitive,
   unionPicks,
 } from "./TastePicks.ts";
-import { delivery, presentEntries } from "./TasteDelivery.ts";
-import * as Judge from "./JudgeModel.ts";
+import { preparedQuestions } from "./TasteQuestions.ts";
+import * as SelectionLogic from "./TasteSelection.ts";
 import * as Store from "./TasteStore.ts";
+import * as TurnMemory from "./TurnMemory.ts";
 
 export { rank, SCENE_THRESHOLD } from "./TasteSelection.ts";
 type Db = SqlClient.SqlClient;

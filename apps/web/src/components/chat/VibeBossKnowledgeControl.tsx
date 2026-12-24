@@ -1,19 +1,16 @@
 // VibeBoss: the composer chip that says whether this conversation loads the knowledge base.
-import { useState } from "react";
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type {
-  EnvironmentId,
-  ProjectId,
-  ThreadId,
-  VibeBossKnowledgeSelectionState,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossKnowledgeSelectionState } from "@t3tools/contracts/vibebossKnowledge";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { LibraryIcon } from "lucide-react";
+import { useState } from "react";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
+import { bumpKnowledgeUpdates } from "../../vibebossKnowledgeStore";
 import {
   Menu,
   MenuCheckboxItem,
@@ -25,14 +22,13 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "../ui/menu";
-import { ComposerControl, ComposerControlIcon, type ComposerControlSize } from "./ComposerControl";
-import { useComposerMenuProps } from "./composerEventScope";
 import { toastManager } from "../ui/toast";
-import { bumpKnowledgeUpdates } from "../../vibebossKnowledgeStore";
 import {
   useKnowledgeOverview,
   useOrganizeKnowledgeNow,
 } from "../vibeboss/knowledge/KnowledgeUpdates";
+import { ComposerControl, ComposerControlIcon, type ComposerControlSize } from "./ComposerControl";
+import { useComposerMenuProps } from "./composerEventScope";
 import { saveKnowledgeSelection } from "./knowledgeSelectionWrites";
 import { useComposerMenuState } from "./useComposerMenuState";
 

@@ -1,7 +1,7 @@
+import type { TasteEntry } from "@t3tools/contracts/vibebossTaste";
 import * as Schema from "effect/Schema";
-import type { TasteEntry } from "@t3tools/contracts";
-import { recallQuestions } from "./TastePrompts.ts";
 import { isActive } from "./TasteEntries.ts";
+import { recallQuestions } from "./TastePrompts.ts";
 
 export const TURN_RECALL_BUDGET_MS = 5_000;
 export const SCENE_THRESHOLD = 0.9;

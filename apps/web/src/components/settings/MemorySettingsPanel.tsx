@@ -1,13 +1,10 @@
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import {
-  AuthSettingsWriteScope,
-  isTasteScene,
-  type EnvironmentId,
-  type ProjectId,
-  type ProviderInstanceId,
-  type VibeBossConfig,
-  type VibeBossMemoryFile,
-} from "@t3tools/contracts";
+import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { VibeBossConfig } from "@t3tools/contracts/vibeboss";
+import type { VibeBossMemoryFile } from "@t3tools/contracts/vibebossMemory";
+import { isTasteScene } from "@t3tools/contracts/vibebossTaste";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import {
@@ -28,13 +25,13 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 
 import { useEnvironmentSettings, useUpdateEnvironmentSettings } from "../../hooks/useSettings";
+import { cn } from "../../lib/utils";
 import { useRightPanelStore } from "../../rightPanelStore";
 import { useProjects, useVisibleThreadShells } from "../../state/entities";
 import { useEnvironmentQuery } from "../../state/query";
 import { useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
-import { cn } from "../../lib/utils";
 import { textGeneratorDisplayName } from "../../textGenerators";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import { Alert, AlertAction, AlertTitle } from "../ui/alert";
@@ -71,10 +68,10 @@ import {
 import { useRulesConfig } from "../vibeboss/useRulesConfig";
 import { VibeBossAside } from "../vibeboss/VibeBossShared";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
-import { useSearchableSetting } from "./settingsSearch";
 import { useSettingsScope } from "./SettingsScopeContext";
-import { MemoryModelRows, useMemoryModelLabel } from "./VibeBossMemoryModelSettings";
+import { useSearchableSetting } from "./settingsSearch";
 import { KnowledgeOverviewRow } from "./VibeBossKnowledgeOverviewRow";
+import { MemoryModelRows, useMemoryModelLabel } from "./VibeBossMemoryModelSettings";
 import { JudgeModelSettings, useJudgeModelLabel } from "./VibeBossTasteSettings";
 
 export const MEMORY_TABS = ["overview", "personal", "taste", "project"] as const;

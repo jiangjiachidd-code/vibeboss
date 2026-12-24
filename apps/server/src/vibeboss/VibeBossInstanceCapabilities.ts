@@ -2,19 +2,18 @@
 import * as NodeChildProcess from "node:child_process";
 import * as NodeUtil from "node:util";
 
+import { AcpLocalCapabilitiesCommand } from "@t3tools/contracts/acpRegistry";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import { resolveProviderInstanceEnabled, type ServerSettings } from "@t3tools/contracts/settings";
 import {
-  AcpLocalCapabilitiesCommand,
   estimateTextTokens,
-  resolveProviderInstanceEnabled,
-  type ProviderInstanceId,
-  type ServerProvider,
-  type ServerSettings,
   type VibeBossCapabilities,
   type VibeBossCapability,
   type VibeBossCapabilitySection,
   VibeBossError,
   type VibeBossSetCapabilityInput,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibeboss";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

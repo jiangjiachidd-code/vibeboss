@@ -1,21 +1,19 @@
-import { ensureDeviceDirectory } from "./DeviceDirectory.ts";
-import { pruneLocalDeviceTools } from "./deviceToolMaintenance.ts";
-import { deviceToolInstallMessage } from "@t3tools/contracts";
-// The hub runs at origin root; VibeBoss strips its prefix and the Device panel derives stream URLs from it.
 import {
+  deviceToolInstallMessage,
+  LOCAL_DEVICE_HOST_ID,
+  LOCAL_DEVICE_HOST_LABEL,
   type DeviceHostSummary,
   type DevicePlatform,
   type DevicePlatformAvailability,
-  LOCAL_DEVICE_HOST_ID,
-  LOCAL_DEVICE_HOST_LABEL,
-} from "@t3tools/contracts";
-import { waitForHttpReady } from "@t3tools/shared/httpReadiness";
+} from "@t3tools/contracts/device";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as NetService from "@t3tools/shared/Net";
+import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
+import { waitForHttpReady } from "@t3tools/shared/httpReadiness";
 import {
   resolveNodeExecutable,
   type NodeRuntimeUnavailableError,
 } from "@t3tools/shared/nodeRuntime";
-import * as NetService from "@t3tools/shared/Net";
 import { isCommandAvailable } from "@t3tools/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
@@ -31,29 +29,30 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
-import { HttpClient } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import { releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";
+import { ensureDeviceDirectory } from "./DeviceDirectory.ts";
 import * as DeviceHost from "./DeviceHost.ts";
 import { makeDeviceHubOperations } from "./DeviceHubOperations.ts";
-import { deviceHubNodeArgs } from "./deviceHubNodeArgs.ts";
 import {
+  AGENT_DEVICE_VERSION,
   agentDeviceStateDir,
-  type DeviceToolPaths,
+  DEVICE_HUB_VERSION,
+  deviceToolVersions,
   ensureAgentDevice,
   ensureDeviceHub,
+  installedAgentDeviceEntry,
   isAgentDeviceInstalled,
   isDeviceHubInstalled,
-  deviceToolVersions,
-  AGENT_DEVICE_VERSION,
-  DEVICE_HUB_VERSION,
-  installedAgentDeviceEntry,
+  type DeviceToolPaths,
 } from "./DeviceToolchain.ts";
+import { deviceHubNodeArgs } from "./deviceHubNodeArgs.ts";
+import { pruneLocalDeviceTools } from "./deviceToolMaintenance.ts";
+// The hub runs at origin root; VibeBoss strips its prefix and the Device panel derives stream URLs from it.
 
 const HUB_READY_TIMEOUT_MS = 30_000;
 const HUB_TOKEN_PATTERN = /\btoken=([\w.~-]+)/;
@@ -240,7 +239,9 @@ const hubEnvironment = Effect.fn("LocalDeviceHost.hubEnvironment")(function* (
           Effect.orElseSucceed(() => ""),
         ),
     );
-    const overrides = cameraArgs.filter(Boolean).join(" ");
+    // The hub's headless -gpu auto selects software rendering even on GPU-equipped Macs and PCs.
+    const gpu = platform === "win32" || platform === "darwin" ? "-gpu host" : "";
+    const overrides = [gpu, ...cameraArgs].filter(Boolean).join(" ");
     if (overrides) {
       env.EXPO_DEVICE_HUB_EMULATOR_EXTRA_ARGS = [overrides, env.EXPO_DEVICE_HUB_EMULATOR_EXTRA_ARGS]
         .filter(Boolean)

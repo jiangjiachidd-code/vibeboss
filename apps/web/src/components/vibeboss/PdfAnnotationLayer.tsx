@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@t3tools/contracts";
+import type { PreviewAnnotationPayload } from "@t3tools/contracts/ipc";
 import { msg, useGT, useMessages } from "gt-react";
 import { ScanIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -9,6 +9,7 @@ import { isElementOfAnyWindow, useOwnerWindow } from "~/lib/ownerWindow";
 import { observeSelectionActions } from "~/lib/selectionActions";
 import type { ReviewCommentContext } from "~/reviewCommentContext";
 
+import { FileAnnotationDetailPopover } from "./FileAnnotationDetailCard";
 import {
   type FileAnnotationAnchor,
   FileAnnotationPopover,
@@ -24,7 +25,6 @@ import {
   type PdfRegionBoxPct,
   unionVisibleAnnotationRects,
 } from "./filePreviewAnnotation";
-import { FileAnnotationDetailPopover } from "./FileAnnotationDetailCard";
 
 const MIN_REGION_SIZE_PX = 12;
 

@@ -1,7 +1,7 @@
-import type { TextGeneratorModel } from "@t3tools/contracts";
+import type { TextGeneratorModel } from "@t3tools/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { HttpClientRequest } from "effect/http";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
 import type {
   endpoint,

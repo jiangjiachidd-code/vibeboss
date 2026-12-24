@@ -1,4 +1,7 @@
-import type { VibeBossKnowledgeDoc, VibeBossKnowledgeState } from "@t3tools/contracts";
+import type {
+  VibeBossKnowledgeDoc,
+  VibeBossKnowledgeState,
+} from "@t3tools/contracts/vibebossKnowledge";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

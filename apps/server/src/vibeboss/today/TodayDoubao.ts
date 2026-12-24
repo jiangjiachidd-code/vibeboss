@@ -1,5 +1,5 @@
 // oxlint-disable effecttsgo/global-date-in-effect -- record the wall-clock time of the local CLI invocation.
-import { VibeBossError } from "@t3tools/contracts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

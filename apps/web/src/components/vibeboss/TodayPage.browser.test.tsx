@@ -1,11 +1,10 @@
-import {
-  EnvironmentId,
-  VibeBossError,
-  type VibeBossTodayLogin,
-  type VibeBossTodayState,
-} from "@t3tools/contracts";
 import { RegistryContext } from "@effect/atom-react";
-import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type { VibeBossTodayLogin, VibeBossTodayState } from "@t3tools/contracts/vibebossToday";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { useContext, useEffect, useState } from "react";
 import { expect, it, vi } from "vite-plus/test";
 

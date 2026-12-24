@@ -1,11 +1,11 @@
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import {
   sameDemoSnapshot,
-  VibeBossError,
-  type ThreadId,
   type VibeBossDemoArrangeInput,
   type VibeBossDemoSnapshot,
   type VibeBossDemoSubscribeInput,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossDemo";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

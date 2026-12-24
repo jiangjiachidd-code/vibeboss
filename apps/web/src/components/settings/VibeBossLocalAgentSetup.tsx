@@ -4,16 +4,22 @@ import {
   AuthOrchestrationReadScope,
   AuthProvidersManageScope,
   AuthTerminalOperateScope,
-  type EnvironmentId,
-  type ProviderInstanceConfig,
-  type ProviderInstanceEnvironmentVariable,
-  type ProviderInstanceId,
-  type ServerProvider,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type {
+  ProviderInstanceConfig,
+  ProviderInstanceEnvironmentVariable,
+  ProviderInstanceId,
+} from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { T, useGT, Var } from "gt-react";
 import { XIcon } from "lucide-react";
 import { lazy, Suspense, useId, useRef, useState, type ReactNode } from "react";
 
+import {
+  nextProviderEnvironmentWithFieldSecret,
+  nextProviderEnvironmentWithFieldValue,
+} from "@t3tools/client-runtime/provider-environment-variables";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import {
   useEnvironmentSettings,
@@ -25,20 +31,16 @@ import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { Button } from "../ui/button";
 import { DraftInput } from "../ui/draft-input";
-import type { LocalAgentTerminalSession } from "./VibeBossLocalAgentTerminal";
+import { VibeBossProviderSteps } from "../vibeboss/VibeBossProviderSteps";
 import {
   localAgentInstallCommand,
   localAgentShellExecutable,
   type LocalAgentSetup,
 } from "./localAgentSetup";
 import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
-import {
-  nextProviderEnvironmentWithFieldSecret,
-  nextProviderEnvironmentWithFieldValue,
-} from "./ProviderInstanceCard";
 import { SecretSourceInput, useSecretSources } from "./SecretSourceInput";
 import { SettingsRow } from "./settingsLayout";
-import { VibeBossProviderSteps } from "../vibeboss/VibeBossProviderSteps";
+import type { LocalAgentTerminalSession } from "./VibeBossLocalAgentTerminal";
 
 const LocalAgentTerminal = lazy(() =>
   import("./VibeBossLocalAgentTerminal").then(({ VibeBossLocalAgentTerminal }) => ({

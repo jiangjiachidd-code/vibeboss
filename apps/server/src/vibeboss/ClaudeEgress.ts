@@ -8,20 +8,21 @@ import {
 import { loadUndici } from "../outboundHttp.ts";
 import { fetchWithDispatcher } from "./UndiciFetch.ts";
 
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import {
   CLAUDE_EGRESS_BLOCKED_PREFIX,
-  type EgressService,
   type ClaudeEgressCheckResult,
   type ClaudeEgressVerdict,
-} from "@t3tools/contracts";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+  type EgressService,
+} from "@t3tools/contracts/vibebossClaudeEgress";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { FetchHttpClient, HttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
 import type * as Undici from "undici";
 
 import {
@@ -29,15 +30,15 @@ import {
   checkRoutes,
   egressProxy,
   googleReachable,
-  type Fetcher,
-  probeTrace,
   makePacResolver,
-  remotePacProxy,
+  probeTrace,
   readSystemNetwork,
+  remotePacProxy,
+  type Fetcher,
   type TraceProbe,
 } from "./EgressRoute.ts";
 
-export { type Fetcher, parseTrace, type TraceProbe } from "./EgressRoute.ts";
+export { parseTrace, type Fetcher, type TraceProbe } from "./EgressRoute.ts";
 
 /** Claude does not serve mainland China, Hong Kong or Macau. */
 const UNSUPPORTED_REGIONS: ReadonlySet<string> = new Set(["CN", "HK", "MO"]);

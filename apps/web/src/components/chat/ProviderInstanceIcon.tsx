@@ -1,5 +1,3 @@
-import { type CSSProperties, memo } from "react";
-
 import {
   normalizeProviderAccentColor,
   providerAccentForegroundColor,
@@ -7,8 +5,10 @@ import {
   providerInstanceInitials,
   providerInstanceTabMetrics,
 } from "@t3tools/client-runtime/state/provider-instance-display";
-
-import { isAcpLocalIconUrl, ProviderDriverKind } from "@t3tools/contracts";
+import { isAcpLocalIconUrl } from "@t3tools/contracts/acpRegistry";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { type CSSProperties, memo } from "react";
+import { cn } from "~/lib/utils";
 import {
   AnthropicIcon,
   AntigravityIcon,
@@ -19,16 +19,14 @@ import {
   OpenAI,
   OpenRouterIcon,
 } from "../Icons";
-
-import { cn } from "~/lib/utils";
-import { providerClients } from "../settings/providerDriverMeta";
-import { ProviderPackageIcon } from "./ProviderPackageIcon";
+import { acpLocalPresetForIconKey } from "../settings/acpLocalPresets";
 import {
   AcpRegistryAgentIcon,
   officialAcpRegistryIconUrlForAgentId,
   resolveOfficialAcpRegistryIconUrl,
 } from "../settings/AcpRegistryIcon";
-import { acpLocalPresetForIconKey } from "../settings/acpLocalPresets";
+import { providerClients } from "../settings/providerDriverMeta";
+import { ProviderPackageIcon } from "./ProviderPackageIcon";
 
 const PROVIDER_ICON_BY_PROVIDER: Partial<Record<ProviderDriverKind, Icon>> = {
   [ProviderDriverKind.make("codex")]: OpenAI,

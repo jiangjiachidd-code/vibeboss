@@ -1,10 +1,10 @@
-import type { OrchestrationV2Run } from "@t3tools/contracts";
+import type { OrchestrationV2Run } from "@t3tools/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
-import { FetchHttpClient } from "effect/http";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Recall from "./TasteRecall.ts";
 import * as TurnMemory from "./TurnMemory.ts";
 

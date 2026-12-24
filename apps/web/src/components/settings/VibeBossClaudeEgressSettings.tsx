@@ -1,4 +1,7 @@
-import type { ClaudeEgressCheckResult, EgressRouteCheck } from "@t3tools/contracts";
+import type {
+  ClaudeEgressCheckResult,
+  EgressRouteCheck,
+} from "@t3tools/contracts/vibebossClaudeEgress";
 import { useGT, useLocale } from "gt-react";
 import {
   CheckIcon,
@@ -18,11 +21,11 @@ import {
 } from "lucide-react";
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 
+import { cn } from "~/lib/utils";
 import { useClientSettings } from "../../hooks/useSettings";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
 import { formatDateTimeTimestamp } from "../../timestampFormat";
-import { cn } from "~/lib/utils";
 import { AnthropicIcon, AntigravityIcon, OpenAI } from "../Icons";
 import { Button } from "../ui/button";
 import { DraftInput } from "../ui/draft-input";
@@ -31,9 +34,9 @@ import { Spinner } from "../ui/spinner";
 import { Switch } from "../ui/switch";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { SettingsRow, SettingsSection } from "./settingsLayout";
+import { useSettingsScope } from "./SettingsScopeContext";
 import { useSearchableSetting } from "./settingsSearch";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
-import { useSettingsScope } from "./SettingsScopeContext";
 
 const UNSUPPORTED_REGIONS = new Set(["CN", "HK", "MO"]);
 

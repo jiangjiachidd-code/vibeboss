@@ -1,4 +1,7 @@
-import { VibeBossTodayGroupReading, type VibeBossTodayGroupRow } from "@t3tools/contracts";
+import {
+  VibeBossTodayGroupReading,
+  type VibeBossTodayGroupRow,
+} from "@t3tools/contracts/vibebossToday";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { fingerprint } from "./TodayCheckpoint.ts";

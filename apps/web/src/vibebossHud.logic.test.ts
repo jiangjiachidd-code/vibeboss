@@ -1,14 +1,15 @@
-import { type MemoryProposal, memoryProposalExamples } from "@t3tools/contracts";
+import type { MemoryProposal } from "@t3tools/contracts/vibebossMemoryProposal";
+import { memoryProposalExamples } from "@t3tools/contracts/vibebossMemoryProposal.examples";
 import { mSource } from "gt-react";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
   buildHudSnapshot,
   hudDoneKey,
-  hudUsageKey,
   hudMemoryItemKey,
   hudMemoryMark,
   hudMemoryRefresh,
+  hudUsageKey,
   type HudSnapshotInput,
   type HudThread,
 } from "./vibebossHud.logic";

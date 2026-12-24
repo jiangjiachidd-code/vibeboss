@@ -1,4 +1,4 @@
-import type { ProviderInstallState } from "@t3tools/contracts";
+import type { ProviderInstallState } from "@t3tools/contracts/providerSetup";
 import * as NodeUtil from "node:util";
 
 type FailureReason = NonNullable<ProviderInstallState["failureReason"]>;

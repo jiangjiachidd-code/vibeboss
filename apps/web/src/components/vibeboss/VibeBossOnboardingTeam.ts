@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type {
-  EnvironmentId,
-  ProviderInstanceId,
   VibeBossApplyOnboardingTeamInput,
   VibeBossApplyOnboardingTeamResult,
   VibeBossOnboardingRole,
   VibeBossOnboardingTeam,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+} from "@t3tools/contracts/vibeboss";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { vibeBossEnvironment } from "../../state/vibeboss";

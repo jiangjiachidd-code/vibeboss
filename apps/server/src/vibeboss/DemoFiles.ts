@@ -1,8 +1,8 @@
 // oxlint-disable effecttsgo/node-builtin-import -- stable cross-platform draft filenames.
-import * as NodeCrypto from "node:crypto";
-import { OrchestratorMcpFailure } from "@t3tools/contracts";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+import * as NodeCrypto from "node:crypto";
 import { isWithinRoot } from "../workspace/KnownWorkspaces.ts";
 import type { Panel } from "./DemoSlots.ts";
 

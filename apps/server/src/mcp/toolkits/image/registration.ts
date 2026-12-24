@@ -2,18 +2,20 @@ import {
   GENERATE_IMAGE_TOOL_NAME,
   ImageGenerationError,
   ImageGenerationSuccess,
-  OrchestratorMcpFailure,
   type ImageGenerationErrorCode,
   type ImageGenerationFailure,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/imageGeneration";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
 import { resolveDefaultImageGenerator } from "@t3tools/shared/imageGenerators";
+import * as AiError from "effect/ai/AiError";
+import * as McpSchema from "effect/ai/McpSchema";
+import * as Tool from "effect/ai/Tool";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { AiError, McpSchema, Tool } from "effect/ai";
 import { ServerSettingsService } from "../../../serverSettings.ts";
 import { advertisedJsonSchema } from "../../advertisedJsonSchema.ts";
 import { McpInvocationContext, type McpInvocationScope } from "../../McpInvocationContext.ts";

@@ -1,4 +1,5 @@
-import type { EnvironmentId, McpStartupFailure } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { McpStartupFailure } from "@t3tools/contracts/server";
 import { T, useGT } from "gt-react";
 import { CircleAlertIcon } from "lucide-react";
 

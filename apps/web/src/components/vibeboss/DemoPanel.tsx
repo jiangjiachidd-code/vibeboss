@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import {
+  type DemoLayout,
+  type DemoSlot,
+  type SlotStatus,
+  type VibeBossDemoSnapshot,
+  type VibeBossDemoVersion,
   demoPagePath,
   demoVersionPagePath,
   isDemoReady,
   VIBEBOSS_DEMO_SLOTS,
-  type DemoLayout,
-  type DemoSlot,
-  type ScopedThreadRef,
-  type SlotStatus,
-  type VibeBossDemoSnapshot,
-  type VibeBossDemoVersion,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossDemo";
 import { useGT } from "gt-react";
 import { LayoutGrid } from "lucide-react";
 import { type DragEvent, type KeyboardEvent, useRef, useState } from "react";
@@ -36,7 +36,6 @@ import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
 import { vibeBossEnvironment } from "~/state/vibeboss";
 import { clearDemoSlot, demoLayoutOf, placeDemoVersion, sameDemoLayout } from "~/vibebossDemos";
 import { useDemoLibrary } from "./VibeBossDemoLibrary";
-import { type DemoTabTarget, demoTabFor, rememberDemoTab } from "./VibeBossDemoTabs";
 import {
   type DemoDropTargetProps,
   DemoLibraryList,
@@ -44,6 +43,7 @@ import {
   DemoThumbnail,
   useDemoAgentName,
 } from "./VibeBossDemoSlots";
+import { type DemoTabTarget, demoTabFor, rememberDemoTab } from "./VibeBossDemoTabs";
 
 /** How long the undo offer stays after a slot change. */
 const ARRANGE_TOAST_MS = 5000;

@@ -4,11 +4,11 @@ import type {
   VibeBossTodayAttentionTodo,
   VibeBossTodaySnooze,
   VibeBossTodayTodo,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import * as MacCalendar from "./MacCalendar.ts";
 import type { MacEvent } from "./MacCalendar.ts";
+import * as MacCalendar from "./MacCalendar.ts";
 import { localDate } from "./TodayLogic.ts";
 import { DAY_MS, lastActivity } from "./TodayShelving.ts";
 

@@ -1,4 +1,5 @@
-import type { McpServerConfig } from "@t3tools/contracts";
+import { newArgumentRow } from "@t3tools/client-runtime/argument-rows";
+import type { McpServerConfig } from "@t3tools/contracts/agentTools";
 import { T, useGT } from "gt-react";
 import { GaugeIcon, LockIcon, LockOpenIcon, PlusIcon, XIcon } from "lucide-react";
 import { useState } from "react";
@@ -22,13 +23,13 @@ import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import {
   installOf,
   missingValues,
+  promotionSplit,
+  receivesUnified,
+  unifiedNameOf,
   type PageAgent,
   type PageInstall,
   type PageItem,
   type PromoteSource,
-  promotionSplit,
-  receivesUnified,
-  unifiedNameOf,
 } from "./CapabilitiesPage.logic";
 import { AsideField, ProviderIcon, providerName, VibeBossAside } from "./VibeBossShared";
 
@@ -56,7 +57,7 @@ export interface UnifiedSubmit {
 }
 
 const commandLineOf = (draft: McpServerDraft) =>
-  [draft.command, ...draft.args.split("\n").filter((arg) => arg.length > 0)].join(" ");
+  [draft.command, ...draft.args.map((row) => row.value).filter((arg) => arg.length > 0)].join(" ");
 
 function initialDraft(mode: UnifiedPanelMode, from: string): McpServerDraft {
   switch (mode.kind) {
@@ -114,7 +115,7 @@ export function UnifiedMcpPanel(props: {
   const parts = commandLine.trim().split(/\s+/).filter(Boolean);
   const edited =
     draft.kind === "stdio" && commandLine !== commandLineOf(initialDraft(mode, from))
-      ? { command: parts[0] ?? "", args: parts.slice(1).join("\n") }
+      ? { command: parts[0] ?? "", args: parts.slice(1).map(newArgumentRow) }
       : {};
   // Environment variables and headers keep their secrets apart: after a switch of connection no
   // saved value carries over, and every one has to be entered again.

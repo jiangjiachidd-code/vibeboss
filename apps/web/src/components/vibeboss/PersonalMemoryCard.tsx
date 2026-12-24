@@ -3,18 +3,17 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
+import { ThreadId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { textGeneratorForSelection } from "@t3tools/contracts/settings";
+import type {
+  VibeBossConfig,
+  VibeBossMemoryApi,
+  VibeBossPersonalMemoryLogEntry,
+  VibeBossPersonalMemoryRunMode,
+} from "@t3tools/contracts/vibeboss";
 import { useNavigate } from "@tanstack/react-router";
-import {
-  ThreadId,
-  textGeneratorForSelection,
-  type EnvironmentId,
-  type VibeBossConfig,
-  type VibeBossMemoryApi,
-  type VibeBossPersonalMemoryLogEntry,
-  type VibeBossPersonalMemoryRunMode,
-} from "@t3tools/contracts";
 import { T, useGT, Var } from "gt-react";
-import { HistoryIcon, MoonIcon, MessagesSquareIcon, UserRoundIcon } from "lucide-react";
+import { HistoryIcon, MessagesSquareIcon, MoonIcon, UserRoundIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { useClientSettings, useEnvironmentSettings } from "../../hooks/useSettings";
@@ -25,20 +24,20 @@ import { useTextGenerationTargets } from "../../textGenerators";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import { formatDayAwareTimestamp } from "../../timestampFormat";
 import { isConfigConflict } from "../../vibebossConfigEdits";
+import { VibeBossNoTextGenerator } from "../settings/VibeBossGeneratorManagement";
 import { Button } from "../ui/button";
 import { Spinner } from "../ui/spinner";
 import { Textarea } from "../ui/textarea";
 import { toastManager } from "../ui/toast";
-import { VibeBossNoTextGenerator } from "../settings/VibeBossGeneratorManagement";
 import { ModelSelect } from "./MemberFields";
 import { PendingSyncNotice } from "./RulesGuideCards";
-import { ProviderSelect } from "./VibeBossShared";
 import {
   ConversationSource,
-  VersionHistoryPanel,
   useRestoreFailureNotice,
+  VersionHistoryPanel,
   type VersionHistoryItem,
 } from "./VersionHistoryPanel";
+import { ProviderSelect } from "./VibeBossShared";
 
 import { useVibeBossTaskRefresh } from "./useVibeBossTaskRefresh";
 

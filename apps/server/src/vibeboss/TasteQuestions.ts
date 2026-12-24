@@ -1,4 +1,5 @@
-import { isTasteScene, type TasteEntry, type VibeBossError } from "@t3tools/contracts";
+import type { VibeBossError } from "@t3tools/contracts/vibeboss";
+import { isTasteScene, type TasteEntry } from "@t3tools/contracts/vibebossTaste";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

@@ -1,49 +1,49 @@
+import { ProviderDriverKind, type ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import {
+  ProviderSetupError,
+  type ProviderInstallCancelInput,
+  type ProviderInstallState,
+  type ProviderSetupInput,
+} from "@t3tools/contracts/providerSetup";
+import type { ServerProviderUpdatedPayload } from "@t3tools/contracts/server";
 import {
   AntigravitySettings,
   ClaudeSettings,
   CodexSettings,
-  ProviderDriverKind,
-  type ProviderInstallCancelInput,
-  type ProviderInstallState,
-  type ProviderInstanceId,
-  ProviderSetupError,
-  type ProviderSetupInput,
-  type ServerProviderUpdatedPayload,
   resolveProviderInstanceEnabled,
-} from "@t3tools/contracts";
-import { resolveCommandPath } from "@t3tools/shared/shell";
-import {
-  isAcpCliPreset,
-  acpCliPresetIds,
-  acpCliPresetConfig,
-  matchAcpCliPreset,
-  type AcpCliPresetId,
-  type VendorCliInstallDriver,
-} from "@t3tools/shared/vendorCliInstall";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@t3tools/contracts/settings";
 import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
 import { AcpRegistrySettings } from "@t3tools/provider-acp-registry/settings";
-import { presetHostEnvironment } from "./Drivers/VibeBossAcpRegistryDriver.ts";
-import * as Context from "effect/Context";
-import * as Effect from "effect/Effect";
-import * as Layer from "effect/Layer";
-import * as FileSystem from "effect/FileSystem";
-import * as Path from "effect/Path";
-import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
-import * as Stream from "effect/Stream";
-
-import * as CodexInstallation from "./CodexInstallation.ts";
-import * as ServerSettings from "../serverSettings.ts";
-import * as AntigravityInstallation from "./AntigravityInstallation.ts";
-import { deriveProviderInstanceConfigMap } from "./ProviderInstanceRegistryHydration.ts";
-import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
-import * as ProviderRegistry from "./ProviderRegistry.ts";
-import * as VendorCliInstallation from "./VendorCliInstallation.ts";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
 } from "@t3tools/provider-core/server/instanceEnvironment";
+import * as HostProcess from "@t3tools/shared/HostProcess";
+import { resolveCommandPath } from "@t3tools/shared/shell";
+import {
+  acpCliPresetConfig,
+  acpCliPresetIds,
+  isAcpCliPreset,
+  matchAcpCliPreset,
+  type AcpCliPresetId,
+  type VendorCliInstallDriver,
+} from "@t3tools/shared/vendorCliInstall";
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
+import * as Path from "effect/Path";
+import * as Schema from "effect/Schema";
+import * as Stream from "effect/Stream";
+import * as ServerSettings from "../serverSettings.ts";
+import * as AntigravityInstallation from "./AntigravityInstallation.ts";
+import * as CodexInstallation from "./CodexInstallation.ts";
+import { presetHostEnvironment } from "./Drivers/VibeBossAcpRegistryDriver.ts";
+import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
+import { deriveProviderInstanceConfigMap } from "./ProviderInstanceRegistryHydration.ts";
+import * as ProviderRegistry from "./ProviderRegistry.ts";
+import * as VendorCliInstallation from "./VendorCliInstallation.ts";
 
 const ACP = ProviderDriverKind.make("acpRegistry");
 const decodeAcpSettings = Schema.decodeSync(AcpRegistrySettings);

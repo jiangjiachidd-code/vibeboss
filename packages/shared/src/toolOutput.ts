@@ -1,9 +1,11 @@
 import {
   GENERATE_IMAGE_TOOL_NAME,
   ImageGenerationResult,
+} from "@t3tools/contracts/imageGeneration";
+import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/chatAttachment";
 import * as Predicate from "effect/Predicate";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

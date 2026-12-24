@@ -1,5 +1,8 @@
-import type { ServerSettings, ThreadToolOverrides } from "@t3tools/contracts";
+import type { ThreadToolOverrides } from "@t3tools/contracts/agentTools";
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 
+import { VIBEBOSS_MCP_COMMAND_SERVERS_EAGER } from "./vibeboss/McpEagerStart.ts";
 import { mergeProjectDisabledSkills } from "./projectSettings.ts";
 
 type EffectiveTools = Pick<ServerSettings, "disabledSkills" | "mcpServers">;
@@ -34,6 +37,31 @@ export function isAgentMcpServerOff(
   name: string,
 ): boolean {
   return settings.disabledAgentMcpServers.includes(name) && !isT3McpServer(settings, name);
+}
+
+/** Whether a command server starts with every session. A project's own server has its own choice. */
+export function mcpServerStartsEagerly(
+  settings: Pick<ServerSettings, "eagerMcpServers" | "projectSettingsOverrides">,
+  projectId: ProjectId | null | undefined,
+  name: string,
+): boolean {
+  return (
+    VIBEBOSS_MCP_COMMAND_SERVERS_EAGER ||
+    configuredMcpServerStartsEagerly(settings, projectId, name)
+  );
+}
+
+/** The saved choice shown by editors, independent of the session startup policy. */
+export function configuredMcpServerStartsEagerly(
+  settings: Pick<ServerSettings, "eagerMcpServers" | "projectSettingsOverrides">,
+  projectId: ProjectId | null | undefined,
+  name: string,
+): boolean {
+  const own =
+    projectId == null
+      ? undefined
+      : settings.projectSettingsOverrides[projectId]?.mcpServers?.[name];
+  return (own?.transport && own.eager) ?? settings.eagerMcpServers.includes(name);
 }
 
 function switchesEqual(

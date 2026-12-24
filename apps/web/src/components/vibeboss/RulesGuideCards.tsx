@@ -1,24 +1,24 @@
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useNavigate } from "@tanstack/react-router";
 import { part, plural, T, useGT, useLocale } from "gt-react";
 import { CheckIcon, ScanSearchIcon } from "lucide-react";
 import { use, useState } from "react";
 
+import {
+  isMemorySaved,
+  readChangeDraft,
+  readRulesDraft,
+  readRulesRead,
+  readRulesWritten,
+} from "@t3tools/client-runtime/rules-guide";
 import { useTurnItemDetail } from "../../state/queries";
 import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
 import { setRulesPage } from "../../vibebossRuleReviewStore";
-import { PersonalMemoryEntryLink } from "./PersonalMemoryEntryLink";
-import {
-  readChangeDraft,
-  isMemorySaved,
-  readRulesDraft,
-  readRulesRead,
-  readRulesWritten,
-} from "@t3tools/client-runtime/rules-guide";
 import { TimelineRowCtx, type TimelineRow } from "../chat/timelineRowContext";
 import { Button } from "../ui/button";
+import { PersonalMemoryEntryLink } from "./PersonalMemoryEntryLink";
 import { providerName, useEnabledProviders } from "./VibeBossShared";
 
 const LEAD_TAB = "lead-rules";

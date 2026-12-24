@@ -1,4 +1,4 @@
-import { TasteFields, type TasteEntry, isTasteScene } from "@t3tools/contracts";
+import { type TasteEntry, TasteFields, isTasteScene } from "@t3tools/contracts/vibebossTaste";
 import * as Schema from "effect/Schema";
 import { type Change, sameSource } from "./TasteChanges.ts";
 import { suggestion } from "./TasteLinks.ts";

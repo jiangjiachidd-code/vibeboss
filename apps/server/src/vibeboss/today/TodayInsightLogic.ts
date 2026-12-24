@@ -10,19 +10,19 @@ import {
   type VibeBossTodayMeeting,
   type VibeBossTodayTodo,
   todayTodoDate,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";
 
-import { messageIds } from "./TodayMessageIds.ts";
 import {
-  type Facts,
   type FactMessage,
+  type Facts,
   formatMessages,
-  parseReply,
   gapLabels,
   humanMessages,
   localDate,
+  parseReply,
   shortName,
 } from "./TodayLogic.ts";
+import { messageIds } from "./TodayMessageIds.ts";
 
 export const DEFAULT_INSIGHT_SCHEDULE: VibeBossTodayInsightSchedule = {
   enabled: true,

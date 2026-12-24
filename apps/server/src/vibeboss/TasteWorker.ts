@@ -1,43 +1,40 @@
-import { ownerMessageFilter } from "./ownerMessages.ts";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ServerSettings } from "@t3tools/contracts/settings";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import { isTasteScene, type TasteEntry } from "@t3tools/contracts/vibebossTaste";
 import * as DateTime from "effect/DateTime";
-import {
-  isTasteScene,
-  type TasteEntry,
-  type ThreadId,
-  VibeBossError,
-  type ServerSettings,
-} from "@t3tools/contracts";
-import * as FileSystem from "effect/FileSystem";
-import * as Path from "effect/Path";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
+import { ownerMessageFilter } from "./ownerMessages.ts";
 
+import type { NodeId, ProjectId, RunId } from "@t3tools/contracts/baseSchemas";
+import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
 import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
 import * as ServerConfig from "../config.ts";
-import * as ServerSettingsService from "../serverSettings.ts";
-import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
-import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
+import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import { forkParked } from "../serverActivation.ts";
-import { memoryModelAsk } from "./ProjectMemoryTidyWorker.ts";
-import * as Links from "./TasteLinks.ts";
-import { readResult, resolveChange, bypassScreen, type Decision } from "./TasteDecisions.ts";
-import { backfillQuestions } from "./TasteQuestions.ts";
-import { automaticPitfall } from "./VibeBossMemoryProposals.ts";
-import type { NodeId, ProjectId, RunId } from "@t3tools/contracts";
-import * as VibeBoss from "./VibeBoss.ts";
-import * as Store from "./TasteStore.ts";
-import * as Recall from "./TasteRecall.ts";
+import * as ServerSettingsService from "../serverSettings.ts";
+import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as Judge from "./JudgeModel.ts";
+import { memoryModelAsk } from "./ProjectMemoryTidyWorker.ts";
+import { bypassScreen, readResult, resolveChange, type Decision } from "./TasteDecisions.ts";
+import * as Links from "./TasteLinks.ts";
+import { CLASSIFY, EXTRACT, SCREEN_CORRECTION } from "./TastePrompts.ts";
+import { backfillQuestions } from "./TasteQuestions.ts";
+import * as Recall from "./TasteRecall.ts";
+import * as Store from "./TasteStore.ts";
+import * as VibeBoss from "./VibeBoss.ts";
+import { automaticPitfall } from "./VibeBossMemoryProposals.ts";
 
 type Ask = (prompt: string) => Effect.Effect<string, VibeBossError>;
-import { CLASSIFY, EXTRACT, SCREEN_CORRECTION } from "./TastePrompts.ts";
 const decodeClassification = Schema.decodeEffect(
   Schema.fromJsonString(Schema.Struct({ scene: Schema.NullOr(Schema.String) })),
 );

@@ -1,13 +1,13 @@
 // VibeBoss: runs the automatic project memory tidy. Every half hour it tidies the projects that are
 // due, with the memory model. Without text generation it does nothing.
-import { VibeBossError } from "@t3tools/contracts";
-import * as Effect from "effect/Effect";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import { resolveMemoryModelSelection } from "@t3tools/shared/serverSettings";
 import type * as Duration from "effect/Duration";
+import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schedule from "effect/Schedule";
-import { resolveMemoryModelSelection } from "@t3tools/shared/serverSettings";
 
 import * as ServerConfig from "../config.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";

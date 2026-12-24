@@ -1,18 +1,18 @@
+import type { RunId } from "@t3tools/contracts/baseSchemas";
 import type {
   OrchestrationV2ConversationMessage as Message,
   OrchestrationV2ProviderThread,
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
-  RunId,
-} from "@t3tools/contracts";
-import * as Effect from "effect/Effect";
+} from "@t3tools/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
-import type {
-  ProjectionStoreV2Shape,
-  ProjectionStoreV2Error,
-} from "../orchestration-v2/ProjectionStore.ts";
+import * as Effect from "effect/Effect";
 import { isScheduledFreshRun } from "../orchestration-v2/contextBoundary.ts";
 import { isSlashCommandMessage } from "../orchestration-v2/ContextHandoffDelivery.ts";
+import type {
+  ProjectionStoreV2Error,
+  ProjectionStoreV2Shape,
+} from "../orchestration-v2/ProjectionStore.ts";
 
 export type TurnContext = {
   previousUser: string | null;

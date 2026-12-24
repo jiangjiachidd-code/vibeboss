@@ -1,26 +1,24 @@
 import { useAtomValue } from "@effect/atom-react";
-import type {
-  DemoLayout,
-  OrchestrationV2ThreadProjection,
-  PreviewSessionSnapshot,
-  ThreadId,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
+import type { PreviewSessionSnapshot } from "@t3tools/contracts/preview";
+import type { DemoLayout } from "@t3tools/contracts/vibebossDemo";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useGT } from "gt-react";
 import { BotIcon, FilesIcon, FolderIcon, LayoutGridIcon, XIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { isElectron } from "~/env";
+import { useRightPanelSheetLayout } from "~/hooks/useRightPanelSheetLayout";
 import { isTerminalFocused } from "~/lib/terminalFocus";
+import { usePanelAnimationSettings } from "~/panelAnimations";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { textDirection } from "~/textDirection";
-import ChatMarkdown from "../../ChatMarkdown";
 import type { RightPanelSurface } from "../../../rightPanelStore";
-import { useRightPanelSheetLayout } from "~/hooks/useRightPanelSheetLayout";
-import { usePanelAnimationSettings } from "~/panelAnimations";
-import { Button } from "../../ui/button";
+import ChatMarkdown from "../../ChatMarkdown";
 import { RightPanelSheet } from "../../RightPanelSheet";
 import { RightPanelTabs } from "../../RightPanelTabs";
+import { Button } from "../../ui/button";
 import { ScrollArea } from "../../ui/scroll-area";
 import { SidebarInset } from "../../ui/sidebar";
 import { Spinner } from "../../ui/spinner";

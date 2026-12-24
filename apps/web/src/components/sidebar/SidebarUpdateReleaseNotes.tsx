@@ -1,16 +1,16 @@
-import type { DesktopBridge, DesktopUpdateState } from "@t3tools/contracts";
+import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import type { DesktopBridge, DesktopUpdateState } from "@t3tools/contracts/ipc";
 import { pickVibeBossReleaseNoteSection } from "@t3tools/shared/vibebossReleaseNotes";
-import { msg, T, useGT, useLocale, useMessages, Var, plural, part } from "gt-react";
+import { msg, part, plural, T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
-
+import type { MessageResolver } from "../../i18n/messages";
+import { cn } from "../../lib/utils";
 import {
   getDesktopUpdateCardTitle,
   getDesktopUpdateDownloadedVersion,
   getDesktopUpdateReleaseHistoryUrl,
   getDesktopUpdateReleaseUrl,
 } from "../desktopUpdate.logic";
-import type { MessageResolver } from "../../i18n/messages";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
 import { openDesktopUpdateReleaseNotes } from "../desktopUpdate.toast";
 import { ReleaseNoteItemText } from "../vibeboss/VibeBossWhatsNewDialog";
 
@@ -62,9 +62,12 @@ function ReleaseLink({
 }
 
 export function SidebarUpdateReleaseNotes({
+  embedded = false,
   shell,
   state,
 }: {
+  /** Inside a dialog that already scrolls and sets the width. */
+  readonly embedded?: boolean;
   readonly shell: DesktopUpdateShell | undefined;
   readonly state: DesktopUpdateState;
 }) {
@@ -77,8 +80,14 @@ export function SidebarUpdateReleaseNotes({
   )?.releasedAt;
 
   return (
-    <div className="flex max-h-[calc(var(--available-height)-0.5rem)] min-h-0 w-fit max-w-[min(24rem,calc(100vw-2rem))] flex-col text-left text-pretty">
-      <div className="shrink-0 px-1">
+    <div
+      className={cn(
+        "flex min-h-0 flex-col text-left text-pretty",
+        !embedded &&
+          "max-h-[calc(var(--available-height)-0.5rem)] w-fit max-w-[min(24rem,calc(100vw-2rem))]",
+      )}
+    >
+      <div className={cn("shrink-0", !embedded && "px-1")}>
         <div className="text-sm leading-5 font-medium">{getDesktopUpdateCardTitle(state, m)}</div>
         {version ? (
           <div className="mt-0.5 text-xs leading-4 text-muted-foreground">
@@ -86,7 +95,12 @@ export function SidebarUpdateReleaseNotes({
           </div>
         ) : null}
       </div>
-      <div className="min-h-0 max-h-[min(28rem,calc(100vh-6rem))] overflow-y-auto px-1 pt-3 pb-1">
+      <div
+        className={cn(
+          "pt-3 pb-1",
+          !embedded && "min-h-0 max-h-[min(28rem,calc(100vh-6rem))] overflow-y-auto px-1",
+        )}
+      >
         {state.releaseNotes.map((releaseNote, index) => {
           const releaseUrl = getDesktopUpdateReleaseUrl(releaseNote.version);
           const omittedItemCount = releaseNote.localized

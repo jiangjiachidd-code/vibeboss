@@ -5,13 +5,14 @@ import type {
   VibeBossTodayTier,
   VibeBossTodayTodo,
   VibeBossTodayTodoPatch,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";
 import { msg, T, useGT, useMessages } from "gt-react";
 import {
   ArchiveIcon,
   BookmarkIcon,
   CalendarCheckIcon,
   CalendarIcon,
+  CheckCheckIcon,
   CheckIcon,
   ChevronRightIcon,
   CircleAlertIcon,
@@ -21,7 +22,6 @@ import {
   FolderIcon,
   MessageSquareIcon,
   MinusIcon,
-  CheckCheckIcon,
   Undo2Icon,
   UsersIcon,
   XIcon,

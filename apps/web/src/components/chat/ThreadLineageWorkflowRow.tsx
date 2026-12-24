@@ -1,36 +1,32 @@
+import type { SideThreadOpenIntent } from "@t3tools/client-runtime/side-thread";
 import {
   workflowMemberModelSelection,
-  type SubagentWorkflowGroup,
   type RuntimeSubagent,
+  type SubagentWorkflowGroup,
 } from "@t3tools/client-runtime/state/subagentRuntime";
-import type { SideThreadOpenIntent } from "@t3tools/client-runtime/side-thread";
-import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
-import type {
-  EnvironmentId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ServerProvider,
-} from "@t3tools/contracts";
-import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import { msg, part, plural, T, useGT, useMessages, type Msg } from "gt-react";
 import { ChevronDownIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
-
-import { AgentElapsed, WorkflowMemberElapsed } from "./AgentElapsed";
-import { SubagentTooltipContent } from "./SubagentTooltipContent";
-import { ThreadHoverCardPopup } from "../ThreadHoverCard";
-import { ThreadRelationshipIcon } from "./ThreadRelationshipIcon";
-import type { ProviderInstanceEntry } from "../../providerInstances";
-import { cn } from "../../lib/utils";
 import { textDirection } from "~/textDirection";
-import { ThreadDetailsControl } from "./ThreadDetailsControl";
+import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
+import { cn } from "../../lib/utils";
+import type { ProviderInstanceEntry } from "../../providerInstances";
+import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { CollapsibleSectionHeader, SectionHeaderStatus } from "../ui/collapsible-section-header";
-import { Tooltip, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Spinner } from "../ui/spinner";
+import { Tooltip, TooltipTrigger } from "../ui/tooltip";
+import { AgentElapsed, WorkflowMemberElapsed } from "./AgentElapsed";
+import { SubagentTooltipContent } from "./SubagentTooltipContent";
+import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import {
   THREAD_DETAILS_PANEL_SPLIT_GROUP_CLASS,
   THREAD_DETAILS_PANEL_SPLIT_SEPARATOR_CLASS,
 } from "./threadDetailsPanelStyles";
+import { ThreadRelationshipIcon } from "./ThreadRelationshipIcon";
 
 export function phaseElapsed(phase: SubagentWorkflowGroup["phases"][number]) {
   const instants = (key: "startedAt" | "completedAt") =>

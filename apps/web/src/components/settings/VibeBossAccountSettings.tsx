@@ -1,11 +1,11 @@
-import type { VibeBossAccountView } from "@t3tools/contracts";
+import type { VibeBossAccountView } from "@t3tools/contracts/vibebossMobileAccess";
 import { T, useGT } from "gt-react";
 import { CircleUserIcon, ExternalLinkIcon, RefreshCwIcon } from "lucide-react";
 import { useClientSettings } from "../../hooks/useSettings";
 import { ensureLocalApi } from "../../localApi";
 import { formatDateTimeTimestamp } from "../../timestampFormat";
 import { Button } from "../ui/button";
-import { SettingsSection, SettingsRow } from "./settingsLayout";
+import { SettingsRow, SettingsSection } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 import type { MobileAccess } from "./VibeBossMobileAccessProvider";
 import { VibeBossSignInOffer } from "./VibeBossPhoneGuide";

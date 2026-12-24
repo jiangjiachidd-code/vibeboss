@@ -1,4 +1,4 @@
-import type { VibeBossMobileAccessState } from "@t3tools/contracts";
+import type { VibeBossMobileAccessState } from "@t3tools/contracts/vibebossMobileAccess";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

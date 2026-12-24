@@ -1,4 +1,4 @@
-import type { VibeBossTodayTodo } from "@t3tools/contracts";
+import type { VibeBossTodayTodo } from "@t3tools/contracts/vibebossToday";
 import type { Facts } from "./TodayLogic.ts";
 
 const SHELF_AFTER_DAYS = 7;

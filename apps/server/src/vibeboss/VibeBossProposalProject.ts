@@ -1,15 +1,15 @@
-import { ProposalWriteIncomplete } from "./VibeBossProposalRecoveryError.ts";
-import * as Schema from "effect/Schema";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
-import * as DateTime from "effect/DateTime";
+import * as Schema from "effect/Schema";
 import * as Projects from "../project/ProjectService.ts";
 import * as Memory from "./ProjectMemory.ts";
 import * as Versions from "./RulesVersions.ts";
 import * as Files from "./VibeBossProposalFile.ts";
+import { ProposalWriteIncomplete } from "./VibeBossProposalRecoveryError.ts";
 import type { Delta, Origin } from "./VibeBossProposalTargets.ts";
-import { VibeBossError } from "@t3tools/contracts";
 
 const isError = Schema.is(VibeBossError);
 const resolve = Effect.fn("MemoryProposal.projectPath")(function* (

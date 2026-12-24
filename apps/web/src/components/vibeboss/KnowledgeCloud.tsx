@@ -1,18 +1,18 @@
 // VibeBoss: the "Cloud" tab of the Knowledge page. A cloud source is a link the user pasted, or a
 // library listed by an installed knowledge plugin. VibeBoss never reads them; agents reach them with
 // their own MCP tools, and here the user only picks which ones conversations may search.
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   VibeBossKnowledgeCloudLibrary,
   VibeBossKnowledgeCloudState,
   VibeBossKnowledgePlugin,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossKnowledge";
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon, LinkIcon, PuzzleIcon, RouteIcon } from "lucide-react";
 import { useState } from "react";
 
-import { readLocalApi } from "../../localApi";
 import { cn } from "../../lib/utils";
+import { readLocalApi } from "../../localApi";
 import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";

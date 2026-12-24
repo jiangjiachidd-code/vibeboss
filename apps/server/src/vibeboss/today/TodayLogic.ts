@@ -6,13 +6,13 @@ import type {
   VibeBossTodayDoneProof,
   VibeBossTodayExtractSchedule,
   VibeBossTodayMessage,
-  VibeBossTodayTodoPatch,
   VibeBossTodayTier,
   VibeBossTodayTodo,
-} from "@t3tools/contracts";
+  VibeBossTodayTodoPatch,
+} from "@t3tools/contracts/vibebossToday";
 
-import { lastMessageTime } from "./TodayShelving.ts";
 import * as Schema from "effect/Schema";
+import { lastMessageTime } from "./TodayShelving.ts";
 
 const FactMessage = Schema.Struct({
   id: Schema.String,

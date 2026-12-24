@@ -1,6 +1,6 @@
 /* oxlint-disable shadcn/no-unknown-classes -- Classes are scoped in VibeBossOnboardingActions.css, which mirrors the approved demo's action pages. */
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { T, useGT } from "gt-react";
 import {
   ArrowRightIcon,
@@ -19,14 +19,14 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { primaryServerConfigAtom } from "../../state/server";
-import { bindOnboardingEnvironment, useOnboardingStore } from "./VibeBossOnboardingStore";
-import { InstallAgentsPage } from "./VibeBossOnboardingInstallPage";
-import { TeamPage } from "./VibeBossOnboardingTeamPage";
 import { GitHubPage } from "./VibeBossOnboardingGitHubPage";
-import { SkillsPage } from "./VibeBossOnboardingSkillsPage";
+import { InstallAgentsPage } from "./VibeBossOnboardingInstallPage";
 import { MemoryPage } from "./VibeBossOnboardingMemoryPage";
-import { TodayPage } from "./VibeBossOnboardingTodayPage";
 import { ProjectPage } from "./VibeBossOnboardingProjectPage";
+import { SkillsPage } from "./VibeBossOnboardingSkillsPage";
+import { bindOnboardingEnvironment, useOnboardingStore } from "./VibeBossOnboardingStore";
+import { TeamPage } from "./VibeBossOnboardingTeamPage";
+import { TodayPage } from "./VibeBossOnboardingTodayPage";
 
 export interface ActionPageProps {
   readonly environmentId: EnvironmentId;

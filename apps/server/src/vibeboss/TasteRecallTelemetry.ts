@@ -1,11 +1,12 @@
 // oxlint-disable effecttsgo/node-builtin-import -- inspect fetch stream failures without reading the body.
-import * as NodeStream from "node:stream";
-import type { TurnContext } from "./TasteContext.ts";
-import type { JudgeTest, ServerSettings } from "@t3tools/contracts";
+import type { ServerSettings } from "@t3tools/contracts/settings";
+import type { JudgeTest } from "@t3tools/contracts/vibebossTaste";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
-import { FetchHttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as NodeStream from "node:stream";
+import type { TurnContext } from "./TasteContext.ts";
 
 export type SelectionMeta = {
   strategy: "keyword" | "judge";

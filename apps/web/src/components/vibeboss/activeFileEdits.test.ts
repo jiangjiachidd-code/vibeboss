@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vite-plus/test";
-import type { RunId } from "@t3tools/contracts";
 import type {
   ThreadStructureRuntime,
   ThreadStructureVisibleTurnItem,
 } from "@t3tools/client-runtime/state/models";
+import type { RunId } from "@t3tools/contracts/baseSchemas";
+import { describe, expect, it } from "vite-plus/test";
 
 import type { RightPanelSurface } from "~/rightPanelStore";
 import {

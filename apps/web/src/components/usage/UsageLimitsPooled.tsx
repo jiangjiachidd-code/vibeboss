@@ -15,13 +15,13 @@ import {
 import { T, useGT, useMessages } from "gt-react";
 import { AlertTriangleIcon, ExternalLinkIcon } from "lucide-react";
 import { useNowMinute } from "../../hooks/useNowMinute";
-import { environmentPresentations } from "../../state/presentation";
-import { ensureLocalApi } from "../../localApi";
 import { useClientSettings } from "../../hooks/useSettings";
-import { Button } from "../ui/button";
+import { ensureLocalApi } from "../../localApi";
+import { environmentPresentations } from "../../state/presentation";
 import { OpenAI } from "../Icons";
 import { Alert, AlertTitle } from "../ui/alert";
-import { UsageAccessQuestion, type UsageAccessPrompt } from "./UsageAccessDialog";
+import { Button } from "../ui/button";
+import { type UsageAccessPrompt, UsageAccessQuestion } from "./UsageAccessDialog";
 import { UsageLimitLedger } from "./UsageLimitLedger";
 
 type ExternalUsageLink = ReturnType<typeof collectExternalUsageLinks>[number];

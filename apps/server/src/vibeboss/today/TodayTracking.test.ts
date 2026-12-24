@@ -1,7 +1,8 @@
 // oxlint-disable effecttsgo/global-date, effecttsgo/global-date-in-effect -- isolated snapshots and fixed local dates.
-import { VibeBossError, type VibeBossTodayTodo } from "@t3tools/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type { VibeBossTodayTodo } from "@t3tools/contracts/vibebossToday";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -13,10 +14,10 @@ import * as Settings from "../../serverSettings.ts";
 import * as Lark from "./LarkAgent.ts";
 import * as Mac from "./MacCalendar.ts";
 import * as Today from "./Today.ts";
-import * as Doubao from "./TodayDoubao.ts";
 import { attentionTodos } from "./TodayAttention.ts";
+import * as Doubao from "./TodayDoubao.ts";
 import { mergedReader } from "./TodayEvidence.ts";
-import { applyTodoDrafts, followupCandidates, type FactMessage, type Draft } from "./TodayLogic.ts";
+import { applyTodoDrafts, followupCandidates, type Draft, type FactMessage } from "./TodayLogic.ts";
 import { restoreDrafts } from "./TodayMessageIds.ts";
 import { shelveQuietTodos } from "./TodayShelving.ts";
 

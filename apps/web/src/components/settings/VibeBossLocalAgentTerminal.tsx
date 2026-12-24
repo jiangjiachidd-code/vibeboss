@@ -1,11 +1,8 @@
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import {
-  AuthTerminalOperateScope,
-  ThreadId,
-  type EnvironmentId,
-  type ProviderInstanceId,
-  type ServerConfig,
-} from "@t3tools/contracts";
+import { AuthTerminalOperateScope } from "@t3tools/contracts/auth";
+import { ThreadId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerConfig } from "@t3tools/contracts/server";
 import * as Schema from "effect/Schema";
 import { T, useGT, Var } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";

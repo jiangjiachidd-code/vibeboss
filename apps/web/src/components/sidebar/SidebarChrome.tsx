@@ -1,31 +1,43 @@
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
-import type { ReactNode } from "react";
-import { T, useGT } from "gt-react";
-import { memo } from "react";
-import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
-
+import { AnimateIcon } from "@animate-ui/react/icons";
 import { useAtomValue } from "@effect/atom-react";
-import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";
-import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
+import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
+import { T, useGT } from "gt-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import { memo, type ReactNode } from "react";
+import { observeResize } from "~/lib/observeResize";
+import fanggeHalfUrl from "../../assets/vibeboss-fangge-half.webp";
 import { isHomeDraftOpen } from "../../homeDraft";
+import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
+import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";
 import { shortcutLabelForCommand } from "../../keybindings";
+import { cn } from "../../lib/utils";
 import {
   navigateHistory,
   useCanNavigateHistory,
   type HistoryDirection,
 } from "../../navigationHistory";
+import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
 import { hasMcpFailuresAtom } from "../../state/presentation";
 import { primaryServerKeybindingsAtom } from "../../state/server";
-import { cn } from "../../lib/utils";
-import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
+import { VIBEBOSS_SIDEBAR_APP_UPDATES_ONLY } from "../../vibeboss";
+import { useMascotLift, useMascotSide, useSplashImage } from "../../vibebossAppearance";
+import { BotIcon } from "../animate-ui/icons/bot";
+import { CalendarClockIcon } from "../animate-ui/icons/calendar-clock";
+import { ChartNoAxesColumnIcon } from "../animate-ui/icons/chart-no-axes-column";
+import { CircleAlertIcon } from "../animate-ui/icons/circle-alert";
+import { LibraryIcon } from "../animate-ui/icons/library";
+import { RouteIcon } from "../animate-ui/icons/route";
+import { SettingsIcon } from "../animate-ui/icons/settings";
+import { SunIcon } from "../animate-ui/icons/sun";
+import { readIssueListPreferences } from "../issue/issueListPreferences";
+import { readPullRequestListPreferences } from "../pullRequest/pullRequestListPreferences";
 import {
   resolveEnvironmentIdentificationPillLabel,
   useEnvironmentStageLabel,
 } from "../SidebarStageBackdrop";
-import fanggeHalfUrl from "../../assets/vibeboss-fangge-half.webp";
-import { useMascotLift, useMascotSide, useSplashImage } from "../../vibebossAppearance";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import {
   SidebarFooter,
   SidebarMenu,
@@ -34,25 +46,11 @@ import {
   SidebarTrigger,
   useSidebarMobile,
 } from "../ui/sidebar";
-import { readPullRequestListPreferences } from "../pullRequest/pullRequestListPreferences";
-import { readIssueListPreferences } from "../issue/issueListPreferences";
 import { isSidebarUtilityPage, useNavigateToMainApp } from "./mainAppLocation";
-import { SidebarThreadUndoNotice } from "./SidebarThreadUndoNotice";
 import { SidebarHostPressureWarning } from "./SidebarHostPressureWarning";
 import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
-import { VIBEBOSS_SIDEBAR_APP_UPDATES_ONLY } from "../../vibeboss";
+import { SidebarThreadUndoNotice } from "./SidebarThreadUndoNotice";
 import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
-import { observeResize } from "~/lib/observeResize";
-import { AnimateIcon } from "@animate-ui/react/icons";
-import { BotIcon } from "../animate-ui/icons/bot";
-import { CalendarClockIcon } from "../animate-ui/icons/calendar-clock";
-import { ChartNoAxesColumnIcon } from "../animate-ui/icons/chart-no-axes-column";
-import { CircleAlertIcon } from "../animate-ui/icons/circle-alert";
-import { LibraryIcon } from "../animate-ui/icons/library";
-import { SunIcon } from "../animate-ui/icons/sun";
-import { RouteIcon } from "../animate-ui/icons/route";
-import { SettingsIcon } from "../animate-ui/icons/settings";
-import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 export const SidebarChromeHeader = memo(function SidebarChromeHeader({
   isElectron,
@@ -249,7 +247,7 @@ function SidebarUtilityItem({
 }) {
   return (
     <AnimateIcon animateOnHover asChild>
-      <SidebarMenuItem className="shrink-0">
+      <SidebarMenuItem className="min-w-0 *:max-w-full">
         <SharedTooltipTrigger
           render={
             <SidebarMenuButton aria-label={label} onClick={onClick} size="icon">
@@ -398,8 +396,8 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
         </>
       )}
       <SidebarThreadUndoNotice />
-      <SidebarUpdatePill />
       <SidebarHostPressureWarning />
+      <SidebarUpdatePill />
     </SidebarMenu>
   );
 });

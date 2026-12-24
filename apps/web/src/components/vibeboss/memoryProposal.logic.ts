@@ -1,4 +1,4 @@
-import type { MemoryProposal, MemoryProposalItem } from "@t3tools/contracts";
+import type { MemoryProposal, MemoryProposalItem } from "@t3tools/contracts/vibebossMemoryProposal";
 
 /** A run of text that either stayed the same or changed between two versions. */
 export interface DiffSegment {

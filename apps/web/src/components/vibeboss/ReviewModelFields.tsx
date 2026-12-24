@@ -1,4 +1,5 @@
-import type { EnvironmentId, VibeBossReviewModel } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossReviewModel } from "@t3tools/contracts/vibeboss";
 
 import { useEnvironmentSettings } from "../../hooks/useSettings";
 import { EffortSelect, ModelSelect, effortLevels, memberModel } from "./MemberFields";

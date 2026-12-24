@@ -8,7 +8,7 @@ import {
   type VibeBossTodayTier,
   type VibeBossTodayTodo,
   VibeBossTodayTodoContent,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";
 import * as Schema from "effect/Schema";
 
 import type { MacEvent, MacReminder } from "./MacCalendar.ts";

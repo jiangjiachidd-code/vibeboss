@@ -1,79 +1,104 @@
-import { errorDisplayMessage, thrownErrorMessage } from "@t3tools/client-runtime/errors";
-
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
-import { useVibeBossMobilePairing } from "./VibeBossMobilePairing";
-import { SessionPermissions } from "./SessionPermissions";
-import { useSearch } from "@tanstack/react-router";
-import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";
 import { useAtom, useAtomValue } from "@effect/atom-react";
-import { Fragment, type ReactNode, useState } from "react";
-import { T, useGT, useMessages, Var, plural, part } from "gt-react";
 import {
-  AuthAccessReadScope,
-  AuthAccessWriteScope,
-  AuthEnvironmentMaintainScope,
-  AuthRelayReadScope,
-  AuthRelayWriteScope,
-  allowsPreviewTunnel,
-  isManagedSettingPath,
-  type AuthClientSession,
-  type AuthPairingLink,
-  type AuthPairingCredentialResult,
-  type AdvertisedEndpoint,
-  type DesktopServerExposureState,
-  type DesktopWslState,
-  EnvironmentId,
-  resolveEnvironmentMachineKind,
-} from "@t3tools/contracts";
+  type AccessEnvironment,
+  deviceName,
+  deviceRevocationCopy,
+  otherClientsRevocationCopy,
+  sessionRevocationCopy,
+} from "@t3tools/client-runtime/access-matrix";
+import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+import {
+  type AccessClientSession,
+  canRevokeOtherClients,
+  delegatableScopes,
+  endpointDefaultPreferenceKey,
+  environmentAccessLists,
+  isConnectClientSession,
+  isTailscaleHttpsEndpoint,
+  revokesConnectDevices,
+  selectPairingEndpoint,
+  summarizeAuthorizedClients,
+} from "@t3tools/client-runtime/environment-access";
+import { errorDisplayMessage, thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
+import {
+  AuthAccessReadScope,
+  AuthAccessWriteScope,
+  type AuthConnectDevice,
+  AuthEnvironmentMaintainScope,
+  type AuthPairingCredentialResult,
+  AuthRelayReadScope,
+  AuthRelayWriteScope,
+} from "@t3tools/contracts/auth";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { DesktopServerExposureState, DesktopWslState } from "@t3tools/contracts/ipc";
+import { allowsPreviewTunnel, isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 import * as Cause from "effect/Cause";
-
+import { T, useGT, useMessages, Var } from "gt-react";
+import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";
+import { Fragment, useState } from "react";
+import { hasCloudPublicConfig } from "~/cloud/publicConfig";
+import { requestConfirmDialog } from "~/confirmDialog";
+import { environmentCatalog } from "~/connection/catalog";
+import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
+import { useSetEnvironmentPinned } from "~/hooks/useEnvironmentPin";
+import { useMediaQuery } from "~/hooks/useMediaQuery";
+import { useClientSettings, useUpdateEnvironmentSettings } from "~/hooks/useSettings";
+import { authEnvironment } from "~/state/auth";
+import {
+  desktopNetworkAccessStateAtom,
+  refreshDesktopNetworkAccessState,
+} from "~/state/desktopNetworkAccess";
+import { useDesktopUpdateState } from "~/state/desktopUpdate";
+import {
+  desktopWslAccessStateAtom,
+  refreshDesktopWslState,
+  setDesktopWslState,
+} from "~/state/desktopWslState";
+import { environmentIdsKey } from "~/state/environmentAtomList";
+import {
+  type EnvironmentPresentation,
+  useEnvironment,
+  useEnvironments,
+  usePrimaryEnvironment,
+} from "~/state/environments";
+import { type AddEnvironmentPrefill, addEnvironmentPrefillAtom } from "~/state/linkedThreadView";
+import { usePeerLinkHosts } from "~/state/peerLinks";
+import { useEnvironmentQuery } from "~/state/query";
+import { environmentUpdateStatesAtom, serverEnvironment } from "~/state/server";
+import {
+  readEnvironmentScope,
+  useEnvironmentScope,
+  useEnvironmentSessionState,
+} from "~/state/session";
+import { textDirection } from "~/textDirection";
+import { useUiStateStore } from "~/uiStateStore";
+import {
+  resolveServerConfigVersionMismatch,
+  resolveServerSelfUpdateCapability,
+  supportsDesktopAppUpdate,
+} from "~/versionSkew";
+import { VIBEBOSS_HIDDEN_SETTING_ROWS } from "~/vibeboss";
 import { isPinnedSectionBoundary } from "../../hooks/useEnvironmentPin";
 import { isLocalEnvironmentDisabled } from "../../localEnvironment";
-import {
-  applyWslEnableSelection,
-  connectDeviceName,
-  isWslSettingsRowVisible,
-  missingTailscaleEndpointDescription,
-  resolveLocalVersionStatusLabel,
-  resolveTailscaleServeBaseUrl,
-} from "./ConnectionsSettings.logic";
-import { settingsScopeEnvironmentLabel } from "./settingsScopeAxis";
-import { useAccessEnvironment } from "./useAccessEnvironment";
-import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
+import { useAtomCommand } from "../../state/use-atom-command";
+import { RemoveT3ConnectEnvironmentDialog } from "../clerk/RemoveT3ConnectEnvironmentDialog";
+import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { ManagedByOrganization } from "../ManagedPolicy";
-import { LocalEnvironmentSetting } from "./LocalEnvironmentSetting";
-import { useSearchableSetting } from "./settingsSearch";
-import { ConnectDeviceApprovalSettings } from "./ConnectDeviceApprovalSettings";
-import { EnvironmentIconMenu } from "./EnvironmentIconPicker";
-import { RenameEnvironmentDialog } from "./RenameEnvironmentDialog";
-import { FoldedSettingsSection } from "./FoldedSettingsSection";
-import { EnvironmentsMap } from "./EnvironmentsMap";
-import { LinkedEnvironmentsSettings } from "./LinkedEnvironmentsSettings";
-import { textDirection } from "~/textDirection";
-import { type AddEnvironmentPrefill, addEnvironmentPrefillAtom } from "~/state/linkedThreadView";
-import { Toggle, ToggleGroup } from "../ui/toggle-group";
-import { useMediaQuery } from "~/hooks/useMediaQuery";
-import { usePeerLinkHosts } from "~/state/peerLinks";
-import { LoadBalancingSettings } from "./LoadBalancingSettings";
-import { PullRequestRoutingSettings } from "./PullRequestRoutingSettings";
-import { Input } from "../ui/input";
 import {
-  Dialog,
-  DialogClose,
-  DialogFooter,
-  DialogDescription,
-  DialogHeader,
-  DialogPanel,
-  DialogPopup,
-  DialogTitle,
-} from "../ui/dialog";
-import { ScrollArea } from "../ui/scroll-area";
+  ServerUpdateAction,
+  ServerUpdateProgress,
+  ServerUpdatesAction,
+  type ServerUpdateTarget,
+} from "../ServerUpdateAction";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -83,88 +108,73 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
 } from "../ui/alert-dialog";
-import { Spinner } from "../ui/spinner";
-import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { Button } from "../ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogPanel,
+  DialogPopup,
+  DialogTitle,
+} from "../ui/dialog";
+import { Input } from "../ui/input";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
+import { ScrollArea } from "../ui/scroll-area";
+import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { Spinner } from "../ui/spinner";
 import { Switch } from "../ui/switch";
 import { stackedThreadToast, toastManager } from "../ui/toast";
+import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
-import { SharedTooltipTrigger } from "../ui/shared-tooltip";
-import { Button } from "../ui/button";
-import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
-import { type ServerClientSessionRecord } from "~/environments/primary";
-import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
-import { useUiStateStore } from "~/uiStateStore";
+import { AccessClientsSettings, ALL_CLIENTS_SECTION_ID } from "./AccessClientsSettings";
 import {
-  resolveServerConfigVersionMismatch,
-  resolveServerSelfUpdateCapability,
-  supportsDesktopAppUpdate,
-} from "~/versionSkew";
-import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { RemoveT3ConnectEnvironmentDialog } from "../clerk/RemoveT3ConnectEnvironmentDialog";
-import { authEnvironment } from "~/state/auth";
-import { environmentCatalog } from "~/connection/catalog";
-import {
-  readEnvironmentScope,
-  useEnvironmentScope,
-  useEnvironmentSessionState,
-} from "~/state/session";
-import { useEnvironmentQuery } from "~/state/query";
-import {
-  desktopNetworkAccessStateAtom,
-  refreshDesktopNetworkAccessState,
-} from "~/state/desktopNetworkAccess";
-import { desktopWslAccessStateAtom, refreshDesktopWslState } from "~/state/desktopWslState";
-import { useDesktopUpdateState } from "~/state/desktopUpdate";
-import {
-  type EnvironmentPresentation,
-  useEnvironment,
-  useEnvironments,
-  usePrimaryEnvironment,
-} from "~/state/environments";
-import { requestConfirmDialog } from "~/confirmDialog";
-import { useSetEnvironmentPinned } from "~/hooks/useEnvironmentPin";
-import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";
-import { useAtomCommand } from "../../state/use-atom-command";
-import { environmentIdsKey } from "~/state/environmentAtomList";
-import { environmentUpdateStatesAtom, serverEnvironment } from "~/state/server";
-import {
-  ServerUpdateAction,
-  ServerUpdateProgress,
-  ServerUpdatesAction,
-  type ServerUpdateTarget,
-} from "../ServerUpdateAction";
-import {
-  sortDesktopPairingLinks,
-  summarizeAuthorizedClients,
-  sortDesktopClientSessions,
-  toDesktopPairingLinkRecord,
-  toDesktopClientSessionRecord,
-  selectPairingEndpoint,
-  isServerNetworkAccessible,
-  isTailscaleHttpsEndpoint,
-  endpointDefaultPreferenceKey,
-} from "./ConnectionsSettings.logic";
+  AccessRevokeDialog,
+  deviceRevokeRun,
+  otherClientsRevokeRun,
+  type RevokeStep,
+  sessionRevokeRun,
+} from "./AccessRevokeDialog";
+import { AddEnvironmentDialog } from "./AddEnvironmentDialog";
 import {
   AdvertisedEndpointListRow,
   AuthorizedClientsHeaderAction,
   NetworkAccessDescription,
 } from "./AuthorizedClientsSettings";
+import { ConnectDeviceApprovalSettings } from "./ConnectDeviceApprovalSettings";
+import {
+  applyWslEnableSelection,
+  formatAccessTimestamp,
+  isServerNetworkAccessible,
+  isTailscaleDetectionSkipped,
+  isWslSettingsRowVisible,
+  resolveLocalVersionStatusLabel,
+  resolveTailscaleServeBaseUrl,
+} from "./ConnectionsSettings.logic";
+import { EnvironmentIconMenu } from "./EnvironmentIconPicker";
+import { EnvironmentsMap } from "./EnvironmentsMap";
+import { FoldedSettingsSection } from "./FoldedSettingsSection";
 import { ITEM_ROW_CLASSNAME } from "./itemRows";
+import { LinkedEnvironmentsSettings } from "./LinkedEnvironmentsSettings";
+import { LoadBalancingSettings } from "./LoadBalancingSettings";
+import { LocalEnvironmentSetting } from "./LocalEnvironmentSetting";
+import { PullRequestRoutingSettings } from "./PullRequestRoutingSettings";
+import { RenameEnvironmentDialog } from "./RenameEnvironmentDialog";
 import {
   CloudLinkRow,
   CloudRemoteEnvironmentRows,
   LocalEnvironmentMcpUrlRow,
   SavedBackendListRow,
 } from "./SavedEnvironmentRows";
-import { AddEnvironmentDialog } from "./AddEnvironmentDialog";
-import {
-  type ConnectDeviceRevokeRequest,
-  RevokeConnectDeviceDialog,
-} from "./RevokeConnectDeviceDialog";
+import { SessionPermissions } from "./SessionPermissions";
+import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
+import { settingsScopeEnvironmentLabel } from "./settingsScopeAxis";
+import { useSearchableSetting } from "./settingsSearch";
+import { useAccessEnvironment } from "./useAccessEnvironment";
+import { useVibeBossMobilePairing } from "./VibeBossMobilePairing";
 
-// Sessions T3 Connect minted for a device signed in to the linked account.
-const CLOUD_CONNECT_SESSION_SUBJECT = "cloud-connect";
 const DEFAULT_TAILSCALE_SERVE_PORT = 443;
 const EMPTY_ADVERTISED_ENDPOINTS: ReadonlyArray<AdvertisedEndpoint> = [];
 
@@ -201,13 +211,25 @@ function AccessSettings() {
     select: (search) =>
       typeof search.machine === "string" ? EnvironmentId.make(search.machine) : null,
   });
+  const navigate = useNavigate();
   const [selectedEnvironmentId, setSelectedEnvironmentId] = useState(linkedEnvironmentId);
   const { candidates, environment: accessEnvironment } =
     useAccessEnvironment(selectedEnvironmentId);
   const accessEnvironmentId = accessEnvironment?.environmentId ?? null;
+  const several = candidates.length > 1;
+  const [view, setView] = useState<"environments" | "clients">("environments");
+  // Settings search can point at a section of the list that isn't showing.
+  const target = useLocation({ select: (location) => location.hash.replace(/^#/, "") });
+  const targetView = target === ALL_CLIENTS_SECTION_ID ? "clients" : "environments";
+  const [followedTarget, setFollowedTarget] = useState("");
+  if (target !== followedTarget) {
+    setFollowedTarget(target);
+    if (target !== "") setView(targetView);
+  }
+  const showsClients = several && view === "clients";
   const picker =
-    candidates.length > 1 && accessEnvironmentId !== null ? (
-      <div className="flex min-w-0 items-center gap-1.5 px-3 text-sm text-muted-foreground sm:px-4">
+    accessEnvironmentId !== null && !showsClients ? (
+      <div className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
         <span className="shrink-0">
           <T>Showing access for</T>
         </span>
@@ -260,25 +282,57 @@ function AccessSettings() {
         </Select>
       </div>
     ) : null;
-  // Keyed so pairing credentials and pending work never carry over to another environment.
   return (
-    <ConnectionsSettingsContent
-      key={accessEnvironmentId ?? "none"}
-      view="access"
-      accessEnvironmentId={accessEnvironmentId}
-      accessEnvironmentPicker={picker}
-    />
+    <SettingsPageContainer
+      {...(several
+        ? {}
+        : { searchTargetFallbacks: { [ALL_CLIENTS_SECTION_ID]: "authorized-clients" } })}
+    >
+      {several ? (
+        <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 sm:px-4">
+          <ToggleGroup
+            aria-label={gt`Show access by`}
+            value={[view]}
+            onValueChange={(next) => {
+              const value = next[0];
+              if (value !== "environments" && value !== "clients") return;
+              setView(value);
+              // A section that never appeared would otherwise take the focus when it does.
+              if (target !== "") void navigate({ hash: "", replace: true, resetScroll: false });
+            }}
+          >
+            <Toggle value="environments">{gt`Environments`}</Toggle>
+            <Toggle value="clients">{gt`Clients`}</Toggle>
+          </ToggleGroup>
+          {picker}
+        </div>
+      ) : null}
+      {showsClients ? (
+        <AccessClientsSettings
+          onOpenRequest={(environmentId) => {
+            setSelectedEnvironmentId(environmentId);
+            setView("environments");
+            void navigate({ hash: "connect-devices", replace: true, resetScroll: false });
+          }}
+        />
+      ) : (
+        // Keyed so pairing credentials and pending work never carry over to another environment.
+        <ConnectionsSettingsContent
+          key={accessEnvironmentId ?? "none"}
+          view="access"
+          accessEnvironmentId={accessEnvironmentId}
+        />
+      )}
+    </SettingsPageContainer>
   );
 }
 
 function ConnectionsSettingsContent({
   view,
   accessEnvironmentId,
-  accessEnvironmentPicker = null,
 }: {
   readonly view: "environments" | "access";
   readonly accessEnvironmentId: EnvironmentId | null;
-  readonly accessEnvironmentPicker?: ReactNode;
 }) {
   const searchableSetting = useSearchableSetting();
   const gt = useGT();
@@ -301,9 +355,6 @@ function ConnectionsSettingsContent({
   const isPrimaryAccess =
     accessEnvironmentId !== null && accessEnvironmentId === primaryEnvironmentId;
   const accessSessionState = useEnvironmentSessionState(accessEnvironmentId);
-  const currentSessionScopes = accessSessionState.data?.authenticated
-    ? (accessSessionState.data.permissions ?? accessSessionState.data.scopes ?? null)
-    : null;
   const currentAuthPolicy = desktopBridge ? null : (accessSessionState.data?.auth.policy ?? null);
   const savedEnvironments = environments.filter(
     (environment) => environment.entry.target._tag !== "PrimaryConnectionTarget",
@@ -373,10 +424,6 @@ function ConnectionsSettingsContent({
   const [revokingDesktopPairingLinkId, setRevokingDesktopPairingLinkId] = useState<string | null>(
     null,
   );
-  const [revokingDesktopClientSessionId, setRevokingDesktopClientSessionId] = useState<
-    string | null
-  >(null);
-  const [isRevokingOtherDesktopClients, setIsRevokingOtherDesktopClients] = useState(false);
   const [addBackendDialogOpen, setAddBackendDialogOpen] = useState(false);
   const [routeTarget, setRouteTarget] = useState<EnvironmentPresentation | null>(null);
   const [savedBackendError, setSavedBackendError] = useState<string | null>(null);
@@ -419,8 +466,10 @@ function ConnectionsSettingsContent({
     | { readonly kind: "wsl-only"; readonly nextValue: boolean };
   const [pendingWslChange, setPendingWslChange] = useState<PendingWslChange | null>(null);
   const isWslConfirmDialogOpen = pendingWslChange !== null;
-  const [pendingTailscaleServeEndpoint, setPendingTailscaleServeEndpoint] =
-    useState<AdvertisedEndpoint | null>(null);
+  // A null endpoint means Tailscale is not detected yet; enabling Serve starts detection.
+  const [pendingTailscaleServeSetup, setPendingTailscaleServeSetup] = useState<{
+    readonly endpoint: AdvertisedEndpoint | null;
+  } | null>(null);
   const [disableTailscaleServeDialogOpen, setDisableTailscaleServeDialogOpen] = useState(false);
   const [tailscaleServePortInput, setTailscaleServePortInput] = useState(
     String(DEFAULT_TAILSCALE_SERVE_PORT),
@@ -462,11 +511,9 @@ function ConnectionsSettingsContent({
       : null,
     m,
   );
+  const deviceKey = useAtomValue(authEnvironment.deviceKeyAtom);
+  const timestampFormat = useClientSettings((settings) => settings.timestampFormat);
   const revokePairingLink = useAtomCommand(authEnvironment.revokePairingLink, {
-    reportFailure: false,
-  });
-  const revokeClient = useAtomCommand(authEnvironment.revokeClient, { reportFailure: false });
-  const revokeOtherClients = useAtomCommand(authEnvironment.revokeOtherClients, {
     reportFailure: false,
   });
   const desktopNetworkAccess = useEnvironmentQuery(
@@ -489,24 +536,14 @@ function ConnectionsSettingsContent({
     desktopAccessManagementMutationError ?? authAccessChanges.error;
   const isLoadingDesktopAccessManagement =
     authAccessChanges.isPending && authAccessChanges.data === null;
-  const desktopPairingLinks = (() => {
-    const event = authAccessChanges.data;
-    if (event?.type !== "snapshot") return [];
-    return sortDesktopPairingLinks(
-      event.payload.pairingLinks.map((pairingLink: AuthPairingLink) =>
-        toDesktopPairingLinkRecord(pairingLink),
-      ),
-    );
-  })();
-  const desktopClientSessions = (() => {
-    const event = authAccessChanges.data;
-    if (event?.type !== "snapshot") return [];
-    return sortDesktopClientSessions(
-      event.payload.clientSessions.map((clientSession: AuthClientSession) =>
-        toDesktopClientSessionRecord(clientSession),
-      ),
-    );
-  })();
+  const accessLists =
+    authAccessChanges.data?.type === "snapshot"
+      ? environmentAccessLists(authAccessChanges.data.payload)
+      : null;
+  const visibleDesktopPairingLinks = accessLists?.pairingLinks ?? [];
+  const connectDeviceRequests = accessLists?.connectDeviceRequests ?? [];
+  const desktopClientSessions = accessLists?.clientSessions ?? [];
+  const connectDevices = accessLists?.connectDevices ?? null;
   const isLocalBackendNetworkAccessible = desktopBridge
     ? desktopServerExposureState?.mode === "network-accessible"
     : isServerNetworkAccessible({
@@ -522,7 +559,7 @@ function ConnectionsSettingsContent({
     parsedTailscaleServePort <= 65_535;
 
   const pendingTailscaleServeBaseUrl = resolveTailscaleServeBaseUrl(
-    pendingTailscaleServeEndpoint,
+    pendingTailscaleServeSetup?.endpoint ?? null,
     parsedTailscaleServePort,
     isTailscaleServePortValid,
   );
@@ -581,7 +618,7 @@ function ConnectionsSettingsContent({
         port: parsedTailscaleServePort,
       });
       refreshDesktopNetworkAccessState();
-      setPendingTailscaleServeEndpoint(null);
+      setPendingTailscaleServeSetup(null);
     });
     if (settled._tag === "Failure") {
       const error = Cause.squash(settled.cause);
@@ -601,11 +638,11 @@ function ConnectionsSettingsContent({
     setIsUpdatingTailscaleServe(false);
   };
 
-  const handleStartTailscaleServeSetup = (endpoint: AdvertisedEndpoint) => {
+  const handleStartTailscaleServeSetup = (endpoint: AdvertisedEndpoint | null) => {
     setTailscaleServePortInput(
       String(desktopServerExposureState?.tailscaleServePort ?? DEFAULT_TAILSCALE_SERVE_PORT),
     );
-    setPendingTailscaleServeEndpoint(endpoint);
+    setPendingTailscaleServeSetup({ endpoint });
   };
 
   const handleConfirmTailscaleServeDisable = async () => {
@@ -674,76 +711,6 @@ function ConnectionsSettingsContent({
     setRevokingDesktopPairingLinkId(null);
   };
 
-  const handleRevokeDesktopClientSession = async (
-    sessionId: ServerClientSessionRecord["sessionId"],
-  ) => {
-    if (
-      accessEnvironmentId === null ||
-      !readEnvironmentScope(accessEnvironmentId, AuthAccessWriteScope)
-    )
-      return;
-    setRevokingDesktopClientSessionId(sessionId);
-    setDesktopAccessManagementMutationError(null);
-    const result = await revokeClient({ environmentId: accessEnvironmentId, input: { sessionId } });
-    if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      const error = squashAtomCommandFailure(result);
-      const message =
-        error instanceof Error
-          ? (thrownErrorMessage(error, m) ?? error.message)
-          : gt`Failed to revoke client access.`;
-      setDesktopAccessManagementMutationError(message);
-      toastManager.add(
-        stackedThreadToast({
-          type: "error",
-          title: gt`Could not revoke client access`,
-          description: message,
-        }),
-      );
-    }
-    setRevokingDesktopClientSessionId(null);
-  };
-
-  const handleRevokeOtherDesktopClients = async () => {
-    if (
-      accessEnvironmentId === null ||
-      !readEnvironmentScope(accessEnvironmentId, AuthAccessWriteScope)
-    )
-      return;
-    setIsRevokingOtherDesktopClients(true);
-    setDesktopAccessManagementMutationError(null);
-    const result = await revokeOtherClients({ environmentId: accessEnvironmentId, input: null });
-    if (result._tag === "Success") {
-      toastManager.add({
-        type: "success",
-        title:
-          result.value === 1
-            ? gt`Revoked 1 other client`
-            : gt`${plural(
-                { count: result.value },
-                {
-                  other: part`Revoked ${{ count: result.value }} clients`,
-                },
-              )}`,
-        description: gt`Other paired clients will need a new pairing link before reconnecting.`,
-      });
-    } else if (!isAtomCommandInterrupted(result)) {
-      const error = squashAtomCommandFailure(result);
-      const message =
-        error instanceof Error
-          ? (thrownErrorMessage(error, m) ?? error.message)
-          : gt`Failed to revoke other clients.`;
-      setDesktopAccessManagementMutationError(message);
-      toastManager.add(
-        stackedThreadToast({
-          type: "error",
-          title: gt`Could not revoke other clients`,
-          description: message,
-        }),
-      );
-    }
-    setIsRevokingOtherDesktopClients(false);
-  };
-
   const handleSetSavedBackendEnabled = async (environmentId: EnvironmentId, enabled: boolean) => {
     setSavedBackendError(null);
     const result = await setEnvironmentEnabled({ environmentId, enabled });
@@ -806,29 +773,8 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
     if (confirmed === true) await removeSavedBackend(environment);
   };
 
-  // T3 Connect devices waiting for approval have their own list.
-  const visibleDesktopPairingLinks = desktopPairingLinks.filter(
-    (pairingLink) => pairingLink.connectDeviceRequest === undefined,
-  );
-  const connectDeviceRequests = desktopPairingLinks.filter(
-    (pairingLink) => pairingLink.connectDeviceRequest !== undefined,
-  );
-  // Older servers omit the list; they cannot hold devices for approval.
-  const connectDevices =
-    authAccessChanges.data?.type === "snapshot"
-      ? (authAccessChanges.data.payload.connectDevices ?? null)
-      : null;
   const updateAccessSettings = useUpdateEnvironmentSettings(accessEnvironmentId);
-  const [pendingConnectRevoke, setPendingConnectRevoke] =
-    useState<ConnectDeviceRevokeRequest | null>(null);
-  // With approval off a revoked T3 Connect device signs straight back in, so offer to turn it
-  // on. Older servers have no such setting, and revoking there goes ahead as before.
-  const connectApprovalOff =
-    accessEnvironment?.serverConfig?.settings.requireConnectDeviceApproval === false;
-  const requestConnectRevoke = (title: string, revoke: () => Promise<void>) => {
-    if (connectApprovalOff && canWriteAccess) setPendingConnectRevoke({ title, revoke });
-    else void revoke();
-  };
+  const [revokeStep, setRevokeStep] = useState<RevokeStep | null>(null);
   const requireConnectApproval = () =>
     new Promise<boolean>((resolve) =>
       updateAccessSettings(
@@ -836,27 +782,70 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
         { onSaved: () => resolve(true), onFailed: () => resolve(false) },
       ),
     );
-  const requestRevokeClientSession = (sessionId: ServerClientSessionRecord["sessionId"]) => {
-    const session = desktopClientSessions.find((candidate) => candidate.sessionId === sessionId);
-    if (session?.subject === CLOUD_CONNECT_SESSION_SUBJECT) {
-      requestConnectRevoke(gt`Revoke ${{ name: connectDeviceName(session, m) }}?`, () =>
-        handleRevokeDesktopClientSession(sessionId),
-      );
-    } else {
-      void handleRevokeDesktopClientSession(sessionId);
-    }
+  const approvalRequired = accessEnvironment?.serverConfig?.settings.requireConnectDeviceApproval;
+  /** Undefined on older servers, which have no such setting. */
+  const offerApproval = (signsBackIn: boolean) =>
+    !VIBEBOSS_HIDDEN_SETTING_ROWS.has("connect-device-approval") &&
+    signsBackIn &&
+    approvalRequired === false &&
+    canWriteAccess
+      ? { requireApproval: requireConnectApproval }
+      : {};
+  const revokeEnvironment: AccessEnvironment | null =
+    accessEnvironment === null
+      ? null
+      : {
+          environmentId: accessEnvironment.environmentId,
+          label: settingsScopeEnvironmentLabel(accessEnvironment, environments),
+          machine: resolveEnvironmentMachineKind(accessEnvironment.serverConfig),
+          online: accessEnvironment.connection.phase === "connected",
+          read: "ready",
+          failure: null,
+          retrying: false,
+          canWrite: canWriteAccess,
+          canCreateLink: false,
+          lists: accessLists,
+          approvalRequired,
+        };
+  const requestRevokeClientSession = (session: AccessClientSession) => {
+    if (revokeEnvironment === null) return;
+    const place = { environment: revokeEnvironment, sessions: [session], approved: null };
+    const formatDate = (iso: string) => formatAccessTimestamp(iso, timestampFormat);
+    setRevokeStep({
+      ...sessionRevocationCopy(place, 0, deviceKey, formatDate, m),
+      ...offerApproval(isConnectClientSession(session)),
+      confirm: gt`Revoke`,
+      failed: false,
+      run: sessionRevokeRun(place, m),
+    });
   };
   const requestRevokeOtherClients = () => {
-    const revokesConnectDevices =
-      (connectDevices?.length ?? 0) > 0 ||
-      desktopClientSessions.some(
-        (session) => !session.current && session.subject === CLOUD_CONNECT_SESSION_SUBJECT,
-      );
-    if (revokesConnectDevices) {
-      requestConnectRevoke(gt`Revoke all other clients?`, handleRevokeOtherDesktopClients);
-    } else {
-      void handleRevokeOtherDesktopClients();
-    }
+    if (revokeEnvironment === null) return;
+    setRevokeStep({
+      ...otherClientsRevocationCopy(revokeEnvironment, deviceKey, m),
+      ...offerApproval(revokesConnectDevices(accessLists)),
+      confirm: gt`Revoke others`,
+      failed: false,
+      run: otherClientsRevokeRun(revokeEnvironment, m),
+    });
+  };
+  const requestRevokeConnectDevice = (device: AuthConnectDevice) => {
+    if (revokeEnvironment === null) return;
+    const targets = [revokeEnvironment];
+    const revocation = {
+      proofKey: device.proofKeyThumbprint,
+      name: deviceName(device, m),
+      targets,
+      locked: [],
+      unknown: [],
+    };
+    const place = { environment: revokeEnvironment, sessions: [], approved: device };
+    setRevokeStep({
+      ...deviceRevocationCopy(revocation, { places: [place] }, m),
+      ...offerApproval(true),
+      failed: false,
+      run: deviceRevokeRun(revocation, targets, m),
+    });
   };
   const tailscaleHttpsEndpoint = desktopAdvertisedEndpoints.find(isTailscaleHttpsEndpoint) ?? null;
   const visibleDesktopNetworkAdvertisedEndpoints = isLocalBackendNetworkAccessible
@@ -918,11 +907,10 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
       return;
     setIsUpdatingWslBackend(true);
     setDesktopWslMutationError(null);
-    const settled = await settlePromise(async () => {
-      await apply();
-      refreshDesktopWslState();
-    });
-    if (settled._tag === "Failure") {
+    const settled = await settlePromise(apply);
+    if (settled._tag === "Success") {
+      setDesktopWslState(settled.value);
+    } else {
       const error = Cause.squash(settled.cause);
       const message =
         error instanceof Error
@@ -1008,7 +996,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
     if (change.kind === "disable") {
       void applyWslSettingChange(async () => {
         const next = await desktopBridge.setWslBackendEnabled(false);
-        if (change.wasWslOnly) {
+        if (next.wslOnly) {
           return await desktopBridge.setWslOnly(false);
         }
         return next;
@@ -1157,6 +1145,8 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
   };
 
   const tailscaleEnabled = desktopServerExposureState?.tailscaleServeEnabled === true;
+  const canSetUpTailscaleServe =
+    tailscaleHttpsEndpoint !== null || isTailscaleDetectionSkipped(desktopServerExposureState);
   const renderTailscaleRow = () => (
     <SettingsRow
       title={searchableSetting("tailscale-https").title}
@@ -1165,17 +1155,17 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
           ? tailscaleHttpsEndpoint.httpBaseUrl
           : tailscaleEnabled
             ? gt`Not connected`
-            : tailscaleHttpsEndpoint
+            : canSetUpTailscaleServe
               ? gt`Use Tailscale Serve to expose this backend through a MagicDNS HTTPS URL.`
-              : missingTailscaleEndpointDescription(desktopServerExposureState, m)
+              : gt`Start Tailscale to set up HTTPS access through MagicDNS.`
       }
       control={
         <Switch
           checked={tailscaleEnabled}
-          disabled={isUpdatingTailscaleServe || (!tailscaleEnabled && !tailscaleHttpsEndpoint)}
+          disabled={isUpdatingTailscaleServe || (!tailscaleEnabled && !canSetUpTailscaleServe)}
           onCheckedChange={(checked) => {
-            if (!checked) handleStartTailscaleServeDisable();
-            else if (tailscaleHttpsEndpoint) handleStartTailscaleServeSetup(tailscaleHttpsEndpoint);
+            if (checked) handleStartTailscaleServeSetup(tailscaleHttpsEndpoint);
+            else handleStartTailscaleServeDisable();
           }}
           aria-label={gt`Enable Tailscale HTTPS`}
         />
@@ -1187,7 +1177,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
     visible: showsAccess && canManageLocalBackend,
     environmentId: accessEnvironmentId,
     canRead: canReadAccess,
-    delegatableScopes: currentSessionScopes ?? [],
+    delegatableScopes: delegatableScopes(accessSessionState.data),
     onPairingLinkCreated: handlePairingLinkCreated,
     list: {
       servedByEnvironment: isPrimaryAccess,
@@ -1200,7 +1190,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
       sharedPairingLinkId: newestPairingLinkId,
       clientSessions: desktopClientSessions,
       revokingPairingLinkId: revokingDesktopPairingLinkId,
-      revokingClientSessionId: revokingDesktopClientSessionId,
+      environmentId: accessEnvironmentId,
       onRevokePairingLink: handleRevokeDesktopPairingLink,
       onRevokeClientSession: requestRevokeClientSession,
       canRevoke: canWriteAccess,
@@ -1313,7 +1303,6 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
       : undefined);
   const primarySettings = (
     <>
-      {accessEnvironmentPicker}
       {renameDialog}
       {accessEnvironmentId !== null ? (
         <>
@@ -1443,6 +1432,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                 canReadRelay={canReadRelay}
                 canManageRelay={canManageRelay}
                 connectDeviceApproval={
+                  VIBEBOSS_HIDDEN_SETTING_ROWS.has("connect-device-approval") ||
                   accessServerConfig?.settings.requireConnectDeviceApproval === undefined
                     ? null
                     : {
@@ -1505,16 +1495,12 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
                 canWriteAccess ? (
                   <AuthorizedClientsHeaderAction
                     environmentId={accessEnvironmentId}
-                    delegatableScopes={currentSessionScopes ?? []}
+                    delegatableScopes={delegatableScopes(accessSessionState.data)}
                     onPairingLinkCreated={handlePairingLinkCreated}
-                    clientSessions={
-                      canReadAccess &&
-                      authAccessChanges.error === null &&
-                      authAccessChanges.data?.type === "snapshot"
-                        ? desktopClientSessions
-                        : null
-                    }
-                    isRevokingOtherClients={isRevokingOtherDesktopClients}
+                    canRevokeOthers={canRevokeOtherClients(
+                      canReadAccess && authAccessChanges.error === null ? accessLists : null,
+                      deviceKey,
+                    )}
                     onRevokeOtherClients={requestRevokeOtherClients}
                   />
                 ) : undefined
@@ -1539,6 +1525,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
             </FoldedSettingsSection>
           ) : null}
           {canReadAccess &&
+          !VIBEBOSS_HIDDEN_SETTING_ROWS.has("connect-device-approval") &&
           connectDevices !== null &&
           (connectDeviceRequests.length > 0 || connectDevices.length > 0) ? (
             <ConnectDeviceApprovalSettings
@@ -1546,14 +1533,10 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
               requests={connectDeviceRequests}
               devices={connectDevices}
               canWrite={canWriteAccess}
-              requestRevoke={requestConnectRevoke}
+              onRevoke={requestRevokeConnectDevice}
             />
           ) : null}
-          <RevokeConnectDeviceDialog
-            request={pendingConnectRevoke}
-            onClose={() => setPendingConnectRevoke(null)}
-            requireApproval={requireConnectApproval}
-          />
+          <AccessRevokeDialog step={revokeStep} onStep={setRevokeStep} />
           <AlertDialog
             open={pendingDesktopServerExposureMode !== null && canManageLocalBackend}
             onOpenChange={(open) => {
@@ -1753,10 +1736,10 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
             </AlertDialogPopup>
           </AlertDialog>
           <Dialog
-            open={pendingTailscaleServeEndpoint !== null}
+            open={pendingTailscaleServeSetup !== null}
             onOpenChange={(open) => {
               if (isUpdatingTailscaleServe) return;
-              if (!open) setPendingTailscaleServeEndpoint(null);
+              if (!open) setPendingTailscaleServeSetup(null);
             }}
           >
             <DialogPopup className="max-w-md">
@@ -1846,7 +1829,7 @@ This forgets its pairing, credentials, and cached threads here. Switch it off in
     </>
   );
 
-  if (showsAccess) return <SettingsPageContainer>{primarySettings}</SettingsPageContainer>;
+  if (showsAccess) return primarySettings;
 
   return (
     <SettingsPageContainer>

@@ -1,5 +1,8 @@
-import type { VibeBossMobileAccessCommand, VibeBossMobileAccessState } from "@t3tools/contracts";
 import { deadlineStore } from "@t3tools/client-runtime/clock";
+import type {
+  VibeBossMobileAccessCommand,
+  VibeBossMobileAccessState,
+} from "@t3tools/contracts/vibebossMobileAccess";
 import { createAdvertisedEndpoint } from "@t3tools/shared/advertisedEndpoint";
 import { useGT } from "gt-react";
 import {

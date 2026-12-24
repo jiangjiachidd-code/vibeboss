@@ -1,17 +1,16 @@
-import { describe, expect, it } from "vite-plus/test";
 import { mSource, type Msg } from "gt-react";
-
-import en from "../../i18n/translations/en.json";
-import zh from "../../i18n/translations/zh.json";
+import { describe, expect, it } from "vite-plus/test";
+import en from "../../i18n/translations/en.json" with { type: "json" };
+import zh from "../../i18n/translations/zh.json" with { type: "json" };
 import {
   filterAvailableSettingsSearchItems,
   getSettingsSearchTargetScope,
   isSettingsSearchScopeAvailable,
-  searchSettings,
-  settingsNavGroups,
   movedSettingsPath,
+  searchSettings,
   SETTINGS_NAV_LABELS,
   SETTINGS_SECTION_LABELS,
+  settingsNavGroups,
   type SettingsSearchItem,
 } from "./settingsSearch";
 
@@ -95,7 +94,7 @@ describe("searchSettings", () => {
       hasThreadAutoSettlement: false,
     };
     for (const enabled of [false, true]) {
-      const navPaths = settingsNavGroups(enabled, false).flatMap((group) => group.paths);
+      const navPaths = settingsNavGroups(enabled).flatMap((group) => group.paths);
       const searchPaths = searchSettings(
         "1password",
         filterAvailableSettingsSearchItems({
@@ -109,9 +108,9 @@ describe("searchSettings", () => {
   });
 
   // VibeBoss manages these servers in Skills, MCP & plugins, so the page stays hidden either way.
-  it("keeps the Tools page out of nav and search even with the Labs MCP gateway on", () => {
+  it("keeps the Tools page out of nav and search regardless of secret provider availability", () => {
     for (const enabled of [false, true]) {
-      const navPaths = settingsNavGroups(false, enabled).flatMap((group) => group.paths);
+      const navPaths = settingsNavGroups(enabled).flatMap((group) => group.paths);
       const searchPaths = searchSettings(
         "mcp",
         filterAvailableSettingsSearchItems({
@@ -121,7 +120,7 @@ describe("searchSettings", () => {
           canManageLocalBackend: false,
           isWslSettingsRowVisible: false,
           hasThreadAutoSettlement: false,
-          hasMcpGatewayEnvironment: enabled,
+          hasSecretProvidersEnvironment: enabled,
         }),
       ).map((item) => item.to);
       expect(navPaths.includes("/settings/tools")).toBe(false);
@@ -266,7 +265,6 @@ describe("movedSettingsPath", () => {
       hasAgentFeedbackEnvironment: true,
       hasTextGeneratorsEnvironment: true,
       hasSecretProvidersEnvironment: true,
-      hasMcpGatewayEnvironment: true,
     }).filter((item) => item.to === "/settings/labs");
 
     const blockedInAllScope = labsItems

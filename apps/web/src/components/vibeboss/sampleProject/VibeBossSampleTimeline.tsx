@@ -1,8 +1,5 @@
-import {
-  EnvironmentId,
-  type OrchestrationV2ThreadProjection,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { EnvironmentId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
 import { T, useGT } from "gt-react";
 import { EyeIcon } from "lucide-react";
 import type { ReactNode } from "react";

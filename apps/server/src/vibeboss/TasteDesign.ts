@@ -1,14 +1,15 @@
 // oxlint-disable effecttsgo/node-builtin-import -- invalidate unconsumed plans on disable or restart.
-import * as NodeCrypto from "node:crypto";
-import type { RunId, ThreadId, TasteEntry } from "@t3tools/contracts";
+import type { RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { TasteEntry } from "@t3tools/contracts/vibebossTaste";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
+import * as NodeCrypto from "node:crypto";
 import type { TurnContext } from "./TasteContext.ts";
-import { NOTE_BUDGET, packPicks, qualifiesDesign } from "./TastePicks.ts";
 import * as Store from "./TasteEntries.ts";
+import { NOTE_BUDGET, packPicks, qualifiesDesign } from "./TastePicks.ts";
 
 type Db = SqlClient.SqlClient;
 type Stop = Deferred.Deferred<void>;

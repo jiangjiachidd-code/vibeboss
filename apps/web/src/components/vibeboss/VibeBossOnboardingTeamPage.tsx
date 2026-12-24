@@ -1,10 +1,10 @@
 /* oxlint-disable shadcn/no-unknown-classes -- Classes are scoped in VibeBossOnboardingActions.css, which mirrors the approved demo's action pages. */
 import { useAtomValue } from "@effect/atom-react";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type {
-  ProviderInstanceId,
   VibeBossApplyOnboardingTeamResult,
   VibeBossOnboardingRole,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibeboss";
 import { T, useGT } from "gt-react";
 import { ScrollIcon, TriangleAlertIcon } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -24,17 +24,17 @@ import {
 } from "./VibeBossOnboardingAgents";
 import { summarizeInstalls, useInstallProgress } from "./VibeBossOnboardingInstalls";
 import {
-  clearPendingOnboardingTeamAction,
-  onboardingTeamAtom,
-  scheduleOnboardingTeamAction,
-} from "./VibeBossOnboardingTeam";
-import {
   setOnboardingTeamSyncIssue,
   settleOnboardingTeam,
   setViewingTeamTask,
   updateOnboardingDrafts,
   useOnboardingStore,
 } from "./VibeBossOnboardingStore";
+import {
+  clearPendingOnboardingTeamAction,
+  onboardingTeamAtom,
+  scheduleOnboardingTeamAction,
+} from "./VibeBossOnboardingTeam";
 
 const ROLES: ReadonlyArray<VibeBossOnboardingRole> = ["代码", "设计", "调研", "文本", "前端"];
 

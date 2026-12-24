@@ -2,7 +2,9 @@
 // index agents read first and a hidden record of what the organizer did, so every run can be undone.
 import * as NodeOS from "node:os";
 
+import { VibeBossError, type VibeBossReviewModel } from "@t3tools/contracts/vibeboss";
 import {
+  pageKnowledgeDocuments,
   VIBE_BOSS_KNOWLEDGE_CACHE_MS,
   VIBE_BOSS_KNOWLEDGE_PAGE_SIZE,
   type VibeBossKnowledgeConfig,
@@ -14,10 +16,7 @@ import {
   type VibeBossKnowledgeOrganizeResult,
   type VibeBossKnowledgeState,
   type VibeBossKnowledgeSummary,
-  pageKnowledgeDocuments,
-  VibeBossError,
-  type VibeBossReviewModel,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossKnowledge";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -28,10 +27,10 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import * as ServerConfig from "../config.ts";
-import { type ScannedFile, fileInfo, fileStamp, scanInventory } from "./knowledge/Inventory.ts";
+import { refreshIndex } from "./knowledge/GeneratedJournal.ts";
+import { fileInfo, fileStamp, scanInventory, type ScannedFile } from "./knowledge/Inventory.ts";
 import { ORGANIZE_BATCH_SIZE, summarize } from "./knowledge/Presentation.ts";
 import { includeTopics, stageUpload } from "./knowledge/TopicCatalog.ts";
-import { refreshIndex } from "./knowledge/GeneratedJournal.ts";
 import {
   DEFAULT_CATEGORIES,
   docType,
@@ -39,10 +38,10 @@ import {
   extensionOf,
   INDEX_FILE,
   inGeneratedDirectory,
-  type OrganizeInput,
   organizedPath,
-  organizePrompt,
+  type OrganizeInput,
   type OrganizePlan,
+  organizePrompt,
   parseOrganizeAnswer,
   renderIndex,
   uniquePath,

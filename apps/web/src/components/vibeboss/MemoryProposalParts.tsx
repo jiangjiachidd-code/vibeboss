@@ -4,14 +4,14 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import {
-  type EnvironmentId,
-  type MemoryProposal,
-  type MemoryProposalItem,
-  type MemoryProposalResult,
-  type ScopedThreadRef,
-  type TasteScene,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type {
+  MemoryProposal,
+  MemoryProposalItem,
+  MemoryProposalResult,
+} from "@t3tools/contracts/vibebossMemoryProposal";
+import type { TasteScene } from "@t3tools/contracts/vibebossTaste";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
 import {
@@ -31,9 +31,9 @@ import { useRightPanelStore } from "../../rightPanelStore";
 import { useProject } from "../../state/entities";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
-import { setRulesPage } from "../../vibebossRuleReviewStore";
-import { useMemoryProposalStore } from "../../vibebossMemoryProposalStore";
 import { refreshMemoryDestinations } from "../../vibebossMemoryDestinationRefresh";
+import { useMemoryProposalStore } from "../../vibebossMemoryProposalStore";
+import { setRulesPage } from "../../vibebossRuleReviewStore";
 import { Button } from "../ui/button";
 import {
   destinationIcon,

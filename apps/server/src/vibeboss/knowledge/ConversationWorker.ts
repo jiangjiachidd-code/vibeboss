@@ -1,8 +1,5 @@
-import {
-  isProviderAvailable,
-  isProviderTextGenerationCapable,
-  textGeneratorForSelection,
-} from "@t3tools/contracts";
+import { isProviderAvailable, isProviderTextGenerationCapable } from "@t3tools/contracts/server";
+import { textGeneratorForSelection } from "@t3tools/contracts/settings";
 import {
   isModelSelectionProviderEnabled,
   resolveMemoryModelSelection,

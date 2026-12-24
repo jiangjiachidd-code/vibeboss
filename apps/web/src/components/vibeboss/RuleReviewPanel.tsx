@@ -1,4 +1,4 @@
-import type { VibeBossRuleReview, VibeBossRuleSuggestion } from "@t3tools/contracts";
+import type { VibeBossRuleReview, VibeBossRuleSuggestion } from "@t3tools/contracts/vibeboss";
 import { T, useGT } from "gt-react";
 import { ArrowRightIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";

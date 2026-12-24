@@ -1,4 +1,7 @@
-import type { VibeBossTodayExtractSchedule, VibeBossTodayState } from "@t3tools/contracts";
+import type {
+  VibeBossTodayExtractSchedule,
+  VibeBossTodayState,
+} from "@t3tools/contracts/vibebossToday";
 import { T, useGT } from "gt-react";
 import { AlarmClockIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";

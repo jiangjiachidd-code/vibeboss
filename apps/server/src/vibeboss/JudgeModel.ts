@@ -1,14 +1,17 @@
 // oxlint-disable effecttsgo/node-builtin-import -- never retain raw credentials as rate-limit keys.
-import * as NodeCrypto from "node:crypto";
-import * as DateTime from "effect/DateTime";
-import type { JudgeTest, ServerSettings } from "@t3tools/contracts";
+import type { ServerSettings } from "@t3tools/contracts/settings";
+import type { JudgeTest } from "@t3tools/contracts/vibebossTaste";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
+import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
-import { traceRequest } from "./TasteRecallTelemetry.ts";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as NodeCrypto from "node:crypto";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
 import { TEXT_GENERATOR_DRIVERS } from "../textGeneration/textGeneratorDrivers.ts";
+import { traceRequest } from "./TasteRecallTelemetry.ts";
 
 type Failure = NonNullable<(typeof JudgeTest.Type)["error"]>;
 type Result = { scores: Readonly<Record<string, number>> } | { error: Failure };

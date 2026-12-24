@@ -1,39 +1,45 @@
-import { NodeHttpServer } from "@effect/platform-node";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { expect, it } from "@effect/vitest";
 import {
   CommandId,
   EnvironmentId,
   EventId,
-  NodeId,
-  linkOriginIsFenced,
   MessageId,
-  OrchestratorMcpFailure,
+  NodeId,
+  ProjectId,
+  ThreadId,
+} from "@t3tools/contracts/baseSchemas";
+import {
+  linkOriginIsFenced,
   OrchestrationV2TurnItem,
   type OrchestrationV2ThreadProjection,
-  type Project,
-  type TaskFolder,
-  ProjectId,
-  ProviderInstanceId,
-  ThreadId,
-} from "@t3tools/contracts";
-import { expect, it } from "@effect/vitest";
-import * as Deferred from "effect/Deferred";
-import * as Fiber from "effect/Fiber";
+} from "@t3tools/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import type { Project } from "@t3tools/contracts/project";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { TaskFolder } from "@t3tools/contracts/workspaceFolders";
 import * as Context from "effect/Context";
-import * as Queue from "effect/Queue";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { WrapFetch } from "../../vibeboss/PeerHttpClient.ts";
-import { FetchHttpClient } from "effect/http";
-
-import { ATTACHMENT_UPLOAD_ROUTE_PREFIX } from "../../assets/AttachmentUpload.ts";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import {
+  makeCapturingCodexAdapter,
+  type CapturedTurn,
+} from "../../../testkit/CapturingCodexAdapter.ts";
+import * as McpToolkitSupport from "../../../testkit/McpToolkitSupport.ts";
+import * as ProviderReplayHarness from "../../../testkit/ProviderReplayHarness.ts";
 import * as AssetSigner from "../../assets/AssetSigner.ts";
+import { ATTACHMENT_UPLOAD_ROUTE_PREFIX } from "../../assets/AttachmentUpload.ts";
 import * as ServerSecretStore from "../../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../../config.ts";
 import * as ServerEnvironment from "../../environment/ServerEnvironment.ts";
@@ -48,22 +54,17 @@ import * as ProjectionStore from "../../orchestration-v2/ProjectionStore.ts";
 import * as ProviderAdapterRegistry from "../../orchestration-v2/ProviderAdapterRegistry.ts";
 import * as ThreadImportService from "../../orchestration-v2/ThreadImportService.ts";
 import * as ThreadManagement from "../../orchestration-v2/ThreadManagementService.ts";
-import {
-  type CapturedTurn,
-  makeCapturingCodexAdapter,
-} from "../../../testkit/CapturingCodexAdapter.ts";
-import * as McpToolkitSupport from "../../../testkit/McpToolkitSupport.ts";
-import * as ProviderReplayHarness from "../../../testkit/ProviderReplayHarness.ts";
 import * as SqlitePersistence from "../../persistence/Sqlite.ts";
 import * as DocumentText from "../../provider/DocumentText.ts";
 import * as ServerSettings from "../../serverSettings.ts";
 import * as VcsProcess from "../../vcs/VcsProcess.ts";
+import { WrapFetch } from "../../vibeboss/PeerHttpClient.ts";
 import { MEMORY_FOLDER } from "../../vibeboss/ProjectMemory.ts";
 import { VIBEBOSS_THREAD_HANDOFF } from "../../vibeboss/ThreadHandoff.ts";
 import * as TaskFolders from "../../workspace/TaskFolders.ts";
 import * as PeerForwarding from "../PeerForwarding.ts";
-import * as PeerLinks from "../PeerLinks.ts";
 import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "../PeerLinks.testkit.ts";
+import * as PeerLinks from "../PeerLinks.ts";
 import * as PeerMcpClient from "../PeerMcpClient.ts";
 import * as HandoffGit from "./HandoffGit.ts";
 import * as HandoffImport from "./HandoffImport.ts";
@@ -1217,7 +1218,7 @@ it.live("a thread still held to a limited link cannot be moved on until it is ad
       const refused = yield* a.handoff
         .start({ threadId, environmentId: box.environmentId })
         .pipe(Effect.flip);
-      expect(refused.message).toContain("limited link");
+      expect(refused.message).toContain("started over a limited link");
       expect((yield* a.orchestrator.getThreadProjection(threadId)).thread.handoff).toBeUndefined();
 
       yield* a.orchestrator.dispatch({

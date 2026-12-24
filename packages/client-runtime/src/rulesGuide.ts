@@ -1,5 +1,5 @@
+import { VibeBossMember } from "@t3tools/contracts/vibeboss";
 import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
-import { VibeBossMember } from "@t3tools/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

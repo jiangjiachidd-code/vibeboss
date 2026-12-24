@@ -2,7 +2,7 @@ import { expect, it } from "@effect/vitest";
 import type * as CodexClient from "effect-codex-app-server/client";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import { TestClock } from "effect/testing";
+import * as TestClock from "effect/testing/TestClock";
 import { describe } from "vite-plus/test";
 
 import { readCodexTarget } from "./CodexEgress.ts";

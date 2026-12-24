@@ -1,10 +1,6 @@
 import { isReasoningSelect } from "@t3tools/client-runtime/model-traits";
-import {
-  memberSpeedChoice,
-  memberSpeedChoices,
-  type ServerProvider,
-  type ServerProviderModel,
-} from "@t3tools/contracts";
+import type { ServerProvider, ServerProviderModel } from "@t3tools/contracts/server";
+import { memberSpeedChoice, memberSpeedChoices } from "@t3tools/contracts/vibeboss";
 import { resolveSelectableModel } from "@t3tools/shared/model";
 import { useGT } from "gt-react";
 import { PencilIcon } from "lucide-react";

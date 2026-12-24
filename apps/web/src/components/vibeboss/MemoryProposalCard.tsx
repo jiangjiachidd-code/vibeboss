@@ -1,9 +1,6 @@
-import type {
-  EnvironmentId,
-  MemoryProposal,
-  MemoryProposalItem,
-  ScopedThreadRef,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { MemoryProposal, MemoryProposalItem } from "@t3tools/contracts/vibebossMemoryProposal";
 import { T, useGT } from "gt-react";
 import { BookmarkPlusIcon, CheckIcon, ScrollTextIcon, Undo2Icon, XIcon } from "lucide-react";
 import { useState } from "react";
@@ -33,8 +30,8 @@ import {
   MemoryDiff,
   type MemoryProposalActions,
   MemoryScope,
-  previewRefFor,
   openMemoryProposalPreview,
+  previewRefFor,
   useMemoryProposalActions,
   useOpenWrittenMemory,
 } from "./MemoryProposalParts";

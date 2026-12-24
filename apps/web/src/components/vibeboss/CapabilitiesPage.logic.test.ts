@@ -1,12 +1,7 @@
-import type {
-  AgentMcpServer,
-  McpServerConfig,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ServerProvider,
-  VibeBossBuiltins,
-  VibeBossCapabilities,
-} from "@t3tools/contracts";
+import type { AgentMcpServer, McpServerConfig } from "@t3tools/contracts/agentTools";
+import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { VibeBossBuiltins, VibeBossCapabilities } from "@t3tools/contracts/vibeboss";
 import { expect, it } from "vite-plus/test";
 
 import {
@@ -15,17 +10,17 @@ import {
   copiesToRestore,
   heldOff,
   mcpFailurePlacement,
-  missingValues,
-  secretsChanged,
   missingBuiltins,
-  promoteSources,
-  promotionSplit,
-  unifiedMark,
-  unifiedTokens,
+  missingValues,
   pageAgents,
   pageItems,
+  promoteSources,
+  promotionSplit,
   recommendedMissing,
+  secretsChanged,
   setCapabilityInput,
+  unifiedMark,
+  unifiedTokens,
 } from "./CapabilitiesPage.logic";
 
 const provider = (instanceId: string, driver: string) =>

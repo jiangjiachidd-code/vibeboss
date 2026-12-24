@@ -1,32 +1,30 @@
 // oxlint-disable effecttsgo/node-builtin-import -- stable command IDs survive interrupted delivery.
-import * as NodeCrypto from "node:crypto";
-import {
-  CommandId,
-  MessageId,
-  VibeBossError,
-  isDelegatedAppThread,
-  type MemoryProposal,
-  type MemoryProposalItem,
-  type MemoryProposalResult,
-  type MemoryProposalAction,
-  type AuthEnvironmentScope,
-  type ThreadId,
-  type TasteRestore,
-} from "@t3tools/contracts";
-import * as Effect from "effect/Effect";
+import type { AuthEnvironmentScope } from "@t3tools/contracts/auth";
+import { CommandId, MessageId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+import { isDelegatedAppThread } from "@t3tools/contracts/orchestrationV2";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type {
+  MemoryProposal,
+  MemoryProposalAction,
+  MemoryProposalItem,
+  MemoryProposalResult,
+} from "@t3tools/contracts/vibebossMemoryProposal";
+import type { TasteRestore } from "@t3tools/contracts/vibebossTaste";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
-import * as Schema from "effect/Schema";
+import * as Effect from "effect/Effect";
 import * as Schedule from "effect/Schedule";
+import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
+import * as NodeCrypto from "node:crypto";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import { recoverLegacyDrafts } from "./VibeBossLegacyProposalRecovery.ts";
 import * as Providers from "../provider/ProviderRegistry.ts";
+import * as Versions from "./RulesVersions.ts";
 import * as Rules from "./VibeBoss.ts";
+import { recoverLegacyDrafts } from "./VibeBossLegacyProposalRecovery.ts";
 import * as Pitfall from "./VibeBossProposalPitfall.ts";
 import * as Targets from "./VibeBossProposalTargets.ts";
-import * as Versions from "./RulesVersions.ts";
 
 type ActionKind = typeof MemoryProposalAction.Type;
 type Result = typeof MemoryProposalResult.Type;

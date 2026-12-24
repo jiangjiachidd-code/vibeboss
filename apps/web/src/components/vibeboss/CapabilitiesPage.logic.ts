@@ -3,17 +3,19 @@ import {
   type AgentMcpServer,
   type McpServerConfig,
   type McpServerTransport,
-  type ProviderInstanceId,
-  type ServerProvider,
-  type ServerSettings,
-  type VibeBossAgentKind,
-  type VibeBossBuiltin,
-  type VibeBossBuiltins,
-  type VibeBossCapabilities,
-  type VibeBossCapabilityInstall,
-  type VibeBossCapabilitySection,
-  type VibeBossSetCapabilityInput,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/agentTools";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ServerSettings } from "@t3tools/contracts/settings";
+import type {
+  VibeBossAgentKind,
+  VibeBossBuiltin,
+  VibeBossBuiltins,
+  VibeBossCapabilities,
+  VibeBossCapabilityInstall,
+  VibeBossCapabilitySection,
+  VibeBossSetCapabilityInput,
+} from "@t3tools/contracts/vibeboss";
 import { acpLocalPresetForInstance } from "../settings/acpLocalPresets";
 
 export const SECTIONS: ReadonlyArray<VibeBossCapabilitySection> = [

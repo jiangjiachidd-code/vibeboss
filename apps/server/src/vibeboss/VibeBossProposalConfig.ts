@@ -1,13 +1,14 @@
-import type { MemoryProposalOperation, VibeBossMember } from "@t3tools/contracts";
+import type { VibeBossMember } from "@t3tools/contracts/vibeboss";
+import type { MemoryProposalOperation } from "@t3tools/contracts/vibebossMemoryProposal";
 import * as Effect from "effect/Effect";
-import { ProposalWriteIncomplete } from "./VibeBossProposalRecoveryError.ts";
 import * as Providers from "../provider/ProviderRegistry.ts";
-import * as Rules from "./VibeBoss.ts";
-import * as Versions from "./RulesVersions.ts";
-import * as History from "./PersonalMemoryHistory.ts";
-import * as Memory from "./PersonalMemory.ts";
 import { roster } from "./HistoryChanges.ts";
+import * as Memory from "./PersonalMemory.ts";
+import * as History from "./PersonalMemoryHistory.ts";
+import * as Versions from "./RulesVersions.ts";
+import * as Rules from "./VibeBoss.ts";
 import { appendMarkdown } from "./VibeBossProposalFile.ts";
+import { ProposalWriteIncomplete } from "./VibeBossProposalRecoveryError.ts";
 import type { Delta, Origin } from "./VibeBossProposalTargets.ts";
 
 export type ConfigOperation =

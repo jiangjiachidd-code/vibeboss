@@ -1,8 +1,8 @@
 import {
   GENERATE_IMAGE_TOOL_NAME,
   type ImageGenerationResult,
-  type OrchestrationV2TurnItem,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/imageGeneration";
+import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
 import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
 import { imageGenerationFromToolItem } from "@t3tools/shared/toolOutput";
 import * as DateTime from "effect/DateTime";

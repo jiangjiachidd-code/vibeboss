@@ -1,9 +1,10 @@
 // oxlint-disable effecttsgo/node-builtin-import -- give each manual edit and backfill its own operation id.
-import * as NodeCrypto from "node:crypto";
-import { type TasteEntry, type TasteSetRelation, VibeBossError } from "@t3tools/contracts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type { TasteEntry, TasteSetRelation } from "@t3tools/contracts/vibebossTaste";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
+import * as NodeCrypto from "node:crypto";
 import * as Store from "./TasteEntries.ts";
 import { RELATED } from "./TastePrompts.ts";
 

@@ -1,48 +1,61 @@
-import { WORKSPACE_MISSING_ERROR_CODE, missingWorkspaceMessage } from "@t3tools/contracts";
-import {
-  classifyCodexManagedError,
-  isCodexRejectedAudioInput,
-} from "../provider/CodexManagedErrors.ts";
-import { modelSelectionsEqual } from "@t3tools/shared/model";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
-import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
-import { expandAssistantCitationsForProvider } from "@t3tools/shared/assistantCitations";
 import {
   CommandId,
-  PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-  findProviderHandoffAtRewindBoundary,
-  latestProviderTurnForAttempt,
+  NodeId,
+  RunAttemptId,
+  RunId,
+  ThreadId,
   type CheckpointId,
   type MessageId,
-  type OrchestrationV2DomainEvent,
+  type ProviderTurnId,
+} from "@t3tools/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chatAttachment";
+import {
+  findProviderHandoffAtRewindBoundary,
+  idleCompactionOf,
+  isCompactionCommandMessage,
+  isDelegatedAppThread,
+  isDeliveredProviderTurn,
+  latestProviderTurnForAttempt,
+  missingWorkspaceMessage,
+  parseGoalCommand,
+  WORKSPACE_MISSING_ERROR_CODE,
   type OrchestrationV2ContextHandoff,
+  type OrchestrationV2DomainEvent,
   type OrchestrationV2ExecutionNode,
   type OrchestrationV2ProviderThread,
   type OrchestrationV2Run,
   type OrchestrationV2RunAttempt,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-  type ProviderTurnId,
-  idleCompactionOf,
-  isCompactionCommandMessage,
-  isDelegatedAppThread,
-  isDeliveredProviderTurn,
-  parseGoalCommand,
-  RunId,
-  RunAttemptId,
-  NodeId,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
+import {
+  ContextHandoffBackgroundWorkError,
+  knownProviderFailureMessage,
+  makeProviderFailure,
+} from "@t3tools/provider-core/server/failure";
+import {
+  attachmentTokenAllowance,
+  contextUsageForHandoff,
+  DEFAULT_HANDOFF_TOKEN_CAP,
+  estimateTextTokens,
+  handoffBudget,
+  handoffTokenCapConfig,
+  historicalMessage,
+  latestNativeContextUsage,
+} from "@t3tools/provider-core/server/handoffBudget";
+import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import { canSuggestPrompt } from "@t3tools/provider-core/server/promptSuggestion";
+import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import { expandAssistantCitationsForProvider } from "@t3tools/shared/assistantCitations";
+import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
+import { modelSelectionsEqual } from "@t3tools/shared/model";
+import { unsentManualContinuationSource } from "@t3tools/shared/orchestrationV2ManualContinuation";
+import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+import * as EffectAcpErrors from "effect-acp/errors";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import { GUIDE_INSTRUCTIONS, isGuide } from "../vibeboss/TastePrompts.ts";
-import * as TasteParallel from "../vibeboss/TasteParallel.ts";
-import * as TasteRecall from "../vibeboss/TasteRecall.ts";
-import * as TurnMemory from "../vibeboss/TurnMemory.ts";
-import * as TurnReceipts from "../vibeboss/TurnReceipts.ts";
-import * as KnowledgeTurn from "../vibeboss/knowledge/TurnRecall.ts";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -51,32 +64,38 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Struct from "effect/Struct";
-import * as EffectAcpErrors from "effect-acp/errors";
-
 import * as ServerConfig from "../config.ts";
-import * as VibeBossKnowledgeSelection from "../vibeboss/KnowledgeSelection.ts";
-import * as VibeBossProjectMemory from "../vibeboss/ProjectMemory.ts";
-import {
-  CLAUDE_PROVIDER,
-  CLAUDE_QUERY_ENDED_BEFORE_TURN_DETAIL,
-} from "./Adapters/ClaudeAdapterSupport.ts";
-import { withTurnStartLeases, withTurnStartReservation } from "../workspace/workspaceLease.ts";
-import { projectFolders } from "../workspace/WorkspaceFolders.ts";
 import * as GitWorkflowService from "../git/GitWorkflowService.ts";
 import type * as ProjectService from "../project/ProjectService.ts";
 import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.ts";
+import {
+  classifyCodexManagedError,
+  isCodexRejectedAudioInput,
+} from "../provider/CodexManagedErrors.ts";
 import * as ProviderAuthService from "../provider/ProviderAuthService.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as ProviderUsageAnalytics from "../telemetry/ProviderUsageAnalytics.ts";
+import * as KnowledgeTurn from "../vibeboss/knowledge/TurnRecall.ts";
+import * as VibeBossKnowledgeSelection from "../vibeboss/KnowledgeSelection.ts";
+import * as VibeBossProjectMemory from "../vibeboss/ProjectMemory.ts";
+import * as TasteParallel from "../vibeboss/TasteParallel.ts";
+import { GUIDE_INSTRUCTIONS, isGuide } from "../vibeboss/TastePrompts.ts";
+import * as TasteRecall from "../vibeboss/TasteRecall.ts";
+import * as TurnMemory from "../vibeboss/TurnMemory.ts";
+import * as TurnReceipts from "../vibeboss/TurnReceipts.ts";
 import {
   makeFindRemovedWorktree,
   makeRestoreMissingWorktree,
   ThreadWorktreeRestore,
 } from "../workspace/restoreMissingWorktree.ts";
 import type * as TaskFolders from "../workspace/TaskFolders.ts";
-import * as DelegateLaunches from "./DelegateLaunches.ts";
-import * as EventSink from "./EventSink.ts";
-import { withMessageReferences } from "./NotificationMailbox.ts";
+import { projectFolders } from "../workspace/WorkspaceFolders.ts";
+import { withTurnStartLeases, withTurnStartReservation } from "../workspace/workspaceLease.ts";
+import {
+  CLAUDE_PROVIDER,
+  CLAUDE_QUERY_ENDED_BEFORE_TURN_DETAIL,
+} from "./Adapters/ClaudeAdapterSupport.ts";
 import {
   backgroundCompactionApplyReason,
   backgroundCompactionMatches,
@@ -85,55 +104,38 @@ import {
   type PreparedBackgroundCompaction,
 } from "./BackgroundCompaction.ts";
 import * as BackgroundCompactionService from "./BackgroundCompactionService.ts";
-import * as ProviderUsageAnalytics from "../telemetry/ProviderUsageAnalytics.ts";
-import * as ContextHandoffService from "./ContextHandoffService.ts";
 import { canForkBusySourceNatively, isActiveRun } from "./CommandPolicy.ts";
 import { contextBoundaryOrdinal, isScheduledFreshRun } from "./contextBoundary.ts";
-import {
-  DEFAULT_HANDOFF_TOKEN_CAP,
-  handoffTokenCapConfig,
-  handoffBudget,
-  attachmentTokenAllowance,
-  estimateTextTokens,
-  contextUsageForHandoff,
-  historicalMessage,
-  latestNativeContextUsage,
-} from "@t3tools/provider-core/server/handoffBudget";
 import {
   deliverContextHandoffs,
   isSlashCommandMessage,
   scheduledResponseContext,
   withInlineContext,
 } from "./ContextHandoffDelivery.ts";
-import { isProviderCommand, outputInstructions } from "./runOutput.ts";
-import { canSuggestPrompt } from "@t3tools/provider-core/server/promptSuggestion";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import { restartSteerPrompt } from "./restartSteerPrompt.ts";
-import * as ProjectStore from "./ProjectStore.ts";
+import * as ContextHandoffService from "./ContextHandoffService.ts";
+import * as DelegateLaunches from "./DelegateLaunches.ts";
+import * as EventSink from "./EventSink.ts";
+import { withMessageReferences } from "./NotificationMailbox.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import { unsentManualContinuationSource } from "@t3tools/shared/orchestrationV2ManualContinuation";
+import * as ProjectStore from "./ProjectStore.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
-import {
-  ContextHandoffBackgroundWorkError,
-  knownProviderFailureMessage,
-  makeProviderFailure,
-} from "@t3tools/provider-core/server/failure";
-import * as RunExecutionService from "./RunExecutionService.ts";
-import * as RuntimePolicy from "./RuntimePolicy.ts";
-import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
 import {
   isRestartNoteContinuation,
   pendingRestartCancelledBackgroundWork,
-  stoppedRunIdsOnProviderThread,
   pendingStoppedDelegatedTasks,
   pendingStoppedPullRequestWatches,
   previousTurnInterruptedOnFailure,
-  SERVER_FAILURE_INTERRUPT_NOTE,
   restartCancelledBackgroundWorkNote,
+  SERVER_FAILURE_INTERRUPT_NOTE,
   stoppedDelegatedTasksNote,
   stoppedPullRequestWatchesNote,
+  stoppedRunIdsOnProviderThread,
 } from "./RestartBackgroundNote.ts";
+import { restartSteerPrompt } from "./restartSteerPrompt.ts";
+import * as RunExecutionService from "./RunExecutionService.ts";
+import { isProviderCommand, outputInstructions } from "./runOutput.ts";
+import * as RuntimePolicy from "./RuntimePolicy.ts";
+import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
 
 export class ProviderTurnStartError extends Schema.TaggedError<ProviderTurnStartError>()(
   "ProviderTurnStartError",
@@ -1998,11 +2000,24 @@ export const layer: Layer.Layer<
         !reply.context?.records.some((record) => record.kind === "response") &&
         !isSlashCommandMessage(reply);
       let scheduledContext = "";
+      // An answered question continued a scheduled session, whose reply the conversation never saw.
+      const continuedScheduledSession = (continued: typeof run) => {
+        const session = projection.providerThreads.find(
+          (candidate) => candidate.id === continued.providerThreadId,
+        );
+        const first = projection.runs.find(
+          (candidate) => candidate.ordinal === session?.firstRunOrdinal,
+        );
+        return first !== undefined && isScheduledFreshRun(first, projection.turnItems);
+      };
+      let previousIsScheduled = false;
       if (
-        previous?.freshContext === true &&
+        previous !== undefined &&
         previous.ordinal === firstSend.ordinal - 1 &&
         previous.status === "completed" &&
         previous.providerThreadId !== providerThread.id &&
+        // An answer continuing the session that asked replies to its question, not to this report.
+        providerMessage.askingProviderThreadId !== providerThread.id &&
         previous.completedAt !== null &&
         DateTime.isGreaterThanOrEqualTo(firstSend.requestedAt, previous.completedAt) &&
         !run.freshContext &&
@@ -2010,7 +2025,9 @@ export const layer: Layer.Layer<
         (!manualResume ||
           (unsentResumeMessage !== undefined && !deliveredRunIds().has(followUp.id))) &&
         attempt.reason !== "steering_restart" &&
-        eligibleReply(providerMessage)
+        eligibleReply(providerMessage) &&
+        (previous.freshContext === true ||
+          (previousIsScheduled = continuedScheduledSession(previous)))
       ) {
         // Let read failures stop the turn. Sending a bare confirmation could approve an older offer.
         const { turnItems } = yield* projectionStore.getThreadRecords(threadId, ["turnItems"], {
@@ -2021,7 +2038,11 @@ export const layer: Layer.Layer<
           firstSend === followUp
             ? providerMessage
             : yield* projectionStore.getRunMessage(threadId, firstSend.id);
-        if (original && eligibleReply(original) && isScheduledFreshRun(previous, turnItems)) {
+        if (
+          original &&
+          eligibleReply(original) &&
+          (previousIsScheduled || isScheduledFreshRun(previous, turnItems))
+        ) {
           const answer = turnItems.findLast(
             (item) =>
               item.type === "assistant_message" &&
@@ -2522,13 +2543,15 @@ export const layer: Layer.Layer<
         Effect.succeed(false);
       const loadProviderThread = Effect.gen(function* () {
         if (nativeForkTransfer !== undefined) {
-          let sourceProjection = yield* projectionStore.getThreadRecords(
+          const sourceRunId = nativeForkTransfer.sourcePoint.runId;
+          const sourceProjection = yield* projectionStore.getThreadRecords(
             nativeForkTransfer.sourceThreadId,
             ["runs", "providerThreads", "attempts", "providerTurns"],
+            sourceRunId === undefined
+              ? { runIds: [], providerThreadIds: [], attemptIds: [], providerTurnIds: [] }
+              : { forkSource: { point: { type: "run", runId: sourceRunId }, withLaterWork: true } },
           );
-          const sourceRun = sourceProjection.runs.find(
-            (candidate) => candidate.id === nativeForkTransfer.sourcePoint.runId,
-          );
+          const sourceRun = sourceProjection.runs.find((candidate) => candidate.id === sourceRunId);
           const sourceProviderThread = sourceProjection.providerThreads.find(
             (candidate) => candidate.id === sourceRun?.providerThreadId,
           );
@@ -2559,17 +2582,6 @@ export const layer: Layer.Layer<
                 sourceProviderTurn?.nativeTurnRef != null,
               ))
           ) {
-            // Rolled-back turns are no longer in the source conversation, so they cannot bound a fork.
-            const rolledBackAttemptIds = new Set(
-              sourceProjection.attempts
-                .filter((attempt) =>
-                  sourceProjection.runs.some(
-                    (candidate) =>
-                      candidate.id === attempt.runId && candidate.status === "rolled_back",
-                  ),
-                )
-                .map((attempt) => attempt.id),
-            );
             const sourceMessage = (yield* projectionStore.getThreadRecords(
               nativeForkTransfer.sourceThreadId,
               ["messages"],
@@ -2578,10 +2590,17 @@ export const layer: Layer.Layer<
             const forked = yield* Effect.result(
               session.forkThread({
                 sourceProviderThread,
-                sourceProviderTurns: sourceProjection.providerTurns.filter(
-                  (turn) =>
-                    turn.runAttemptId === null || !rolledBackAttemptIds.has(turn.runAttemptId),
-                ),
+                sourceRunHasAssistantMessage: projectionStore
+                  .getThreadRecords(nativeForkTransfer.sourceThreadId, ["messages"], {
+                    messageRunIds: [sourceRun.id],
+                    messageRoles: ["assistant"],
+                    recentMessageLimit: 1,
+                  })
+                  .pipe(
+                    Effect.map(({ messages }) => messages.length > 0),
+                    Effect.orElseSucceed(() => true),
+                  ),
+                sourceProviderTurns: sourceProjection.providerTurns,
                 targetThreadId: projection.thread.id,
                 modelSelection: run.modelSelection,
                 runtimePolicy: resolvedRuntimePolicy,
@@ -2607,18 +2626,10 @@ export const layer: Layer.Layer<
               message: startFailureMessage(forked.failure),
               class: "provider_error",
             }).message;
-            sourceProjection = {
-              ...sourceProjection,
-              ...(yield* projectionStore.getThreadRecords(nativeForkTransfer.sourceThreadId, [
-                "runs",
-                "attempts",
-              ])),
-            };
           }
           const nativeForkFailed = nativeForkFailure !== undefined;
-          const sourceItems = yield* ContextHandoffService.readForkHistoryItems(
+          const history = yield* ContextHandoffService.readForkHistoryItems(
             projectionStore,
-            sourceProjection,
             sourceRun,
             projection.thread,
           );
@@ -2632,12 +2643,12 @@ export const layer: Layer.Layer<
             fromProviderInstanceId: sourceRun.providerInstanceId,
             toProviderInstanceId: run.providerInstanceId,
             coveredRunOrdinals: ContextHandoffService.visibleDeltaRunOrdinals(
-              sourceProjection,
-              sourceItems,
+              history,
+              history.items,
             ),
             strategy: "full_thread_summary",
-            items: sourceItems,
-            runs: sourceProjection.runs,
+            items: history.items,
+            runs: history.runs,
             createdAt,
           });
           const loaded = yield* loadFromProvider(
@@ -3564,6 +3575,32 @@ export const layer: Layer.Layer<
             turnInput.resume && prompted && userText === "" ? RESUME_PROMPT : userText;
           const text = slashCommand ? userText : withInlineContext(context, requestText);
           if (!dispatchCurrent()) return yield* Effect.interrupt;
+          let offerRecorded = false;
+          const onPromptOffer = Effect.suspend(() => {
+            // An adapter can send the same prompt again, also after its delivery was recorded.
+            if (offerRecorded) return Effect.void;
+            return inlineDeliveryLock.withPermits(1)(
+              Effect.suspend(() => (promptDroppedOnTerminal ? Effect.void : delivery.offered)).pipe(
+                Effect.tap(() =>
+                  Effect.sync(() => {
+                    offerRecorded = true;
+                  }),
+                ),
+                // Sent without this mark, a lost acceptance would send the history twice.
+                Effect.mapError(
+                  (cause) =>
+                    new ProviderAdapter.ProviderAdapterTurnStartError({
+                      driver: session.driver,
+                      threadId: projection.thread.id,
+                      providerThreadId: targetThread.id,
+                      runId: run.id,
+                      cause,
+                      refusedBeforePrompt: true,
+                    }),
+                ),
+              ),
+            );
+          });
           const operation =
             turnInput.resume && !prompted
               ? (session.resumeTurn?.({ ...resumeInput, messageId: resumeMessage.messageId }) ??
@@ -3585,6 +3622,7 @@ export const layer: Layer.Layer<
                   ...(text === userText
                     ? {}
                     : { inlineContextLength: text.length - userText.length }),
+                  ...(delivery.inlineHandoffs.length === 0 ? {} : { onPromptOffer }),
                 });
           yield* operation.pipe(
             // Clear pending handoff markers for refused prompts so the next turn retains the native session.

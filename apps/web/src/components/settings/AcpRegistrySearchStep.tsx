@@ -1,42 +1,43 @@
 import {
-  ACP_REGISTRY_MAX_AGENTS,
-  ACP_REGISTRY_SEARCH_QUERY_MAX_LENGTH,
-  AuthProvidersManageScope,
-} from "@t3tools/contracts";
-import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
+  acpRegistrySearchInput,
+  isConfiguredAcpRegistryAgent,
+  isFirstClassAcpAgent,
+} from "@t3tools/client-runtime/acp-agents";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type {
-  AcpRegistryPrepareResult,
-  AcpRegistrySearchAgent,
-  EnvironmentId,
-  ProviderInstanceConfig,
-} from "@t3tools/contracts";
+import {
+  ACP_REGISTRY_SEARCH_QUERY_MAX_LENGTH,
+  type AcpRegistryPrepareResult,
+  type AcpRegistrySearchAgent,
+} from "@t3tools/contracts/acpRegistry";
+import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import {
+  ProviderDriverKind,
+  type ProviderInstanceConfig,
+} from "@t3tools/contracts/providerInstance";
+import { type M, msg, part, plural, T, useGT, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon, SearchIcon } from "lucide-react";
-import { type M, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { type FormEvent, type ReactNode, useState } from "react";
-
 import { useDeadlinePassed } from "../../hooks/useDeadline";
-import { serverEnvironment } from "../../state/server";
 import { useEnvironmentQuery } from "../../state/query";
+import { serverEnvironment } from "../../state/server";
+import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Alert, AlertDescription } from "../ui/alert";
 import { Button } from "../ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
 import { ScrollArea } from "../ui/scroll-area";
-import { isConfiguredAcpRegistryAgent } from "./AddProviderInstanceDialog.logic";
-import { ProviderDriverKind } from "@t3tools/contracts";
-import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
-import { providerClients } from "./providerDriverMeta";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import {
   ACP_LOCAL_PRESETS,
   type AcpLocalPreset,
   acpLocalPresetInstanceId,
   matchesAcpLocalPreset,
 } from "./acpLocalPresets";
-import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 function errorMessage(error: unknown, m: M): string {
   return error instanceof Error && error.message.trim()
@@ -45,9 +46,6 @@ function errorMessage(error: unknown, m: M): string {
 }
 
 const ACP_REGISTRY_SEARCH_DEBOUNCE_MS = 300;
-const FIRST_CLASS_REGISTRY_AGENT_IDS = new Set(
-  providerClients.definitions.flatMap((definition) => definition.acpRegistryAgentIds ?? []),
-);
 
 function applyAcpRegistryPrepareResult(
   agent: AcpRegistrySearchAgent,
@@ -84,9 +82,7 @@ export function useAcpRegistrySearch(environmentId: EnvironmentId, enabled: bool
     enabled
       ? serverEnvironment.searchAcpRegistry({
           environmentId,
-          input: submittedQuery
-            ? { query: submittedQuery }
-            : { query: "", limit: ACP_REGISTRY_MAX_AGENTS },
+          input: acpRegistrySearchInput(submittedQuery),
         })
       : null,
     m,
@@ -168,8 +164,7 @@ export function AcpRegistrySearchStep({
     void registry.prepare(agent, onPrepared);
   };
 
-  const results =
-    search.data?.agents.filter((agent) => !FIRST_CLASS_REGISTRY_AGENT_IDS.has(agent.id)) ?? null;
+  const results = search.data?.agents.filter((agent) => !isFirstClassAcpAgent(agent)) ?? null;
   const isInitialSearch = search.isPending && results === null;
   const isRefreshing = search.isPending && results !== null;
   const presets = onPresetSelected

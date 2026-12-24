@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { useSyncExternalStore } from "react";
 
 /** VibeBoss: threads waiting on the user across every project, longest wait first. The split view's sidebar publishes it. */

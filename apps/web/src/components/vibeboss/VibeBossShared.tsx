@@ -1,12 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ServerProvider } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { useGT } from "gt-react";
 import { ArrowLeftIcon, XIcon } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { createContext, use, type ReactNode } from "react";
 
-import { isElectron } from "../../env";
 import { cn } from "~/lib/utils";
+import { isElectron } from "../../env";
 import {
   brandProviderInstanceEntries,
   deriveProviderInstanceEntries,

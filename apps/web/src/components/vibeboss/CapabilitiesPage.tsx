@@ -1,12 +1,10 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import type {
-  EnvironmentId,
-  McpServerConfig,
-  ProviderInstanceId,
-  VibeBossBuiltin,
-  VibeBossCapabilitySection,
-} from "@t3tools/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import type { McpServerConfig } from "@t3tools/contracts/agentTools";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { VibeBossBuiltin, VibeBossCapabilitySection } from "@t3tools/contracts/vibeboss";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg, T, useGT, useMessages, type Msg } from "gt-react";
 import {
   ArrowDownWideNarrowIcon,
@@ -25,8 +23,8 @@ import {
 import { useContext, useState } from "react";
 
 import { cn } from "~/lib/utils";
-import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../state/query";
 import { mcpFailuresByEnvironmentAtom } from "../../state/presentation";
+import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../state/query";
 import { primaryServerConfigAtom, serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
@@ -44,26 +42,26 @@ import {
   copiesToRestore,
   heldOff,
   HIGH_USAGE_SHARE,
-  missingValues,
   installOf,
   mcpFailurePlacement,
+  missingBuiltins,
+  missingValues,
   ownItemFor,
+  pageAgents,
+  pageItems,
   promoteSources,
   receivesUnified,
+  recommendedMissing,
   secretsChanged,
+  SECTIONS,
+  setCapabilityInput,
   unifiedMark,
   unifiedNameOf,
   unifiedTokens,
-  type UnifiedServers,
   type PageAgent,
   type PageInstall,
   type PageItem,
-  pageAgents,
-  missingBuiltins,
-  pageItems,
-  recommendedMissing,
-  SECTIONS,
-  setCapabilityInput,
+  type UnifiedServers,
 } from "./CapabilitiesPage.logic";
 import { LarkMcpDialog } from "./LarkMcpDialog";
 import { McpFailureBadge, McpFailureNotice } from "./McpFailureMarks";

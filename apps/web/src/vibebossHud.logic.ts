@@ -1,12 +1,9 @@
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
 import type { PendingThreadRequests } from "@t3tools/client-runtime/state/thread-requests";
-import type {
-  EnvironmentId,
-  MemoryProposal,
-  VibeBossHudRow,
-  VibeBossHudSnapshot,
-  VibeBossTodayAttentionTodo,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossHudRow, VibeBossHudSnapshot } from "@t3tools/contracts/vibebossHud";
+import type { MemoryProposal } from "@t3tools/contracts/vibebossMemoryProposal";
+import type { VibeBossTodayAttentionTodo } from "@t3tools/contracts/vibebossToday";
 import { msg } from "gt-react";
 
 import {

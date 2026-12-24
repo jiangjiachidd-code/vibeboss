@@ -1,4 +1,4 @@
-import { memoryProposalExamples } from "@t3tools/contracts";
+import { memoryProposalExamples } from "@t3tools/contracts/vibebossMemoryProposal.examples";
 import { describe, expect, it } from "vite-plus/test";
 
 import { diffInline, diffLines, pendingItems, proposalHeading } from "./memoryProposal.logic";

@@ -1,10 +1,10 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type {
-  EnvironmentId,
   MemoryProposal,
   MemoryProposalItem,
   MemoryProposalPreview,
-  ScopedThreadRef,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossMemoryProposal";
 import { T, useGT } from "gt-react";
 
 import { useClientSettings } from "../../hooks/useSettings";

@@ -1,4 +1,8 @@
-import { todayTodoDate, type VibeBossTodayDue, type VibeBossTodayTodo } from "@t3tools/contracts";
+import {
+  todayTodoDate,
+  type VibeBossTodayDue,
+  type VibeBossTodayTodo,
+} from "@t3tools/contracts/vibebossToday";
 
 const DAY = 86_400_000;
 export const DEFAULT_DUE_TIME = "18:00";

@@ -1,11 +1,11 @@
 // Shared by turn-time memory selectors. Activity, permissions and persistence
 // belong to each selector, never to the other selector's feature switch.
+import type { RunAttemptId } from "@t3tools/contracts/baseSchemas";
 import {
   isDeliveredProviderTurn,
   type OrchestrationV2Run,
   type OrchestrationV2ThreadProjection,
-  type RunAttemptId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 import type { EventSinkV2Shape } from "../orchestration-v2/EventSink.ts";

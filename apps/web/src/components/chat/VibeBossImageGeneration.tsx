@@ -1,4 +1,5 @@
-import type { ChatImageAttachment, EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ChatImageAttachment } from "@t3tools/contracts/chatAttachment";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import {
@@ -21,9 +22,9 @@ import { useMediaActions, type MediaActionSource } from "../media/MediaActions";
 import { Button } from "../ui/button";
 import { Dialog, DialogHeader, DialogPanel, DialogPopup, DialogTitle } from "../ui/dialog";
 import { Spinner } from "../ui/spinner";
-import { ImagePendingDots } from "./VibeBossImagePendingDots";
 import { toastManager } from "../ui/toast";
-import { type TimelineRow, TimelineRowCtx } from "./timelineRowContext";
+import { TimelineRowCtx, type TimelineRow } from "./timelineRowContext";
+import { ImagePendingDots } from "./VibeBossImagePendingDots";
 
 function useGeneratedImageUrl(
   environmentId: EnvironmentId,

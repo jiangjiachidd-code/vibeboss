@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/global-date, effecttsgo/global-date-in-effect -- freeze the host's local notification day.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { type VibeBossTodayTodo } from "@t3tools/contracts";
+import type { VibeBossTodayTodo } from "@t3tools/contracts/vibebossToday";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";

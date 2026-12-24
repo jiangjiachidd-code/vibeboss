@@ -3,26 +3,29 @@ import {
   tunnelProofType,
   type TunnelProof,
   type TunnelRequest,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossTunnel";
 import { hostKeyThumbprint } from "@t3tools/shared/hostRequest";
 import {
-  localTunnelMac,
-  tunnelProofPath,
-  mobileIngressMac,
-  mobileIngressPath,
   dailyActivityMac,
   dailyActivityPath,
+  localTunnelMac,
+  mobileIngressMac,
+  mobileIngressPath,
+  tunnelProofPath,
 } from "@t3tools/shared/VibeBossTunnelProof";
-import * as Effect from "effect/Effect";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as Mac from "effect/crypto/Mac";
-import * as Base64Url from "effect/encoding/Base64Url";
+import * as Effect from "effect/Effect";
 import * as Base64 from "effect/encoding/Base64";
+import * as Base64Url from "effect/encoding/Base64Url";
+import * as HttpRouter from "effect/http/HttpRouter";
+import * as HttpServer from "effect/http/HttpServer";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as Schema from "effect/Schema";
-import { HttpRouter, HttpServerRequest, HttpServerResponse, HttpServer } from "effect/http";
-import { isLocalDesktopRequest } from "../auth/utils.ts";
 import { SessionStore } from "../auth/SessionStore.ts";
+import { isLocalDesktopRequest } from "../auth/utils.ts";
 import { EnvironmentSigningKey } from "../cloud/environmentKeys.ts";
 import { ServerConfig } from "../config.ts";
 import { ServerEnvironmentIdentity } from "../environment/ServerEnvironment.ts";

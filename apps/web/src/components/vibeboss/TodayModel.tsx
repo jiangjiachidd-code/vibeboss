@@ -1,4 +1,5 @@
-import type { EnvironmentId, VibeBossTodayModel, VibeBossTodayState } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossTodayModel, VibeBossTodayState } from "@t3tools/contracts/vibebossToday";
 import { T, useGT } from "gt-react";
 import { useEffect, useState } from "react";
 

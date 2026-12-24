@@ -1,4 +1,7 @@
-import { VibeBossMobileAccessCommand, VibeBossMobileAccessState } from "@t3tools/contracts";
+import {
+  VibeBossMobileAccessCommand,
+  VibeBossMobileAccessState,
+} from "@t3tools/contracts/vibebossMobileAccess";
 import * as Effect from "effect/Effect";
 import * as MobileAccess from "../../vibeboss/MobileAccess.ts";
 import * as IpcChannels from "../channels.ts";

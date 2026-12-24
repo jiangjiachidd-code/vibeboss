@@ -1,19 +1,17 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
+import { CommandId, MessageId, RunId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
+import type {
+  OrchestrationV2ConversationMessage,
+  OrchestrationV2TurnItem,
+} from "@t3tools/contracts/orchestrationV2";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import {
-  CommandId,
   KnowledgeChangeDetail,
-  KnowledgeUpdates,
-  KnowledgeOverview,
   KnowledgeOrganizeNowResult,
-  MessageId,
-  RunId,
-  ThreadId,
-  TurnItemId,
-  type OrchestrationV2TurnItem,
-  VibeBossError,
-  type OrchestrationV2ConversationMessage,
-} from "@t3tools/contracts";
+  KnowledgeOverview,
+  KnowledgeUpdates,
+} from "@t3tools/contracts/vibebossKnowledge";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -22,33 +20,33 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
-import { TestClock } from "effect/testing";
+import * as TestClock from "effect/testing/TestClock";
 
 import {
-  makeThread,
+  makeDynamicToolItem,
   makeMessage,
   makeRun,
-  makeDynamicToolItem,
-  turnItemUpdatedEvent,
+  makeThread,
+  messageUpdatedEvent,
   runEvent,
   threadCreatedEvent,
-  messageUpdatedEvent,
+  turnItemUpdatedEvent,
 } from "../../../testkit/PersistenceFixtures.ts";
 import { makePersistenceLayers } from "../../../testkit/PersistenceLayers.ts";
 import * as ServerConfig from "../../config.ts";
 import { EventSinkV2 } from "../../orchestration-v2/EventSink.ts";
 import * as Knowledge from "../Knowledge.ts";
+import { readDocument, searchPassages } from "../KnowledgeSearch.ts";
 import { setSelection } from "../KnowledgeSelection.ts";
-import { searchPassages, readDocument } from "../KnowledgeSearch.ts";
+import { getOverview, organizeNow } from "./Conversations.ts";
 import { poll } from "./ConversationSchedule.ts";
 import { makeRound, startWith } from "./ConversationWorker.ts";
-import { candidates, pack } from "./TurnPoints.ts";
 import { parseGenerated } from "./GeneratedFormat.ts";
 import { recover } from "./GeneratedJournal.ts";
-import { getOverview, organizeNow } from "./Conversations.ts";
 import { editPoint, editTopic, getChange, listUpdates, undoChange } from "./PointHistory.ts";
 import * as Seeds from "./Seeds.ts";
 import { split } from "./ShortDocuments.ts";
+import { candidates, pack } from "./TurnPoints.ts";
 
 const isKnowledgeOverview = Schema.is(KnowledgeOverview);
 const isChange = Schema.is(KnowledgeChangeDetail);

@@ -1,15 +1,15 @@
+import type { ExecutionEnvironmentPlatformOs } from "@t3tools/contracts/environment";
 import {
-  type ExecutionEnvironmentPlatformOs,
   type ProviderInstanceConfig,
   ProviderInstanceId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/providerInstance";
 import { DOUBAO_MAC_COMMAND, DOUBAO_WINDOWS_COMMAND } from "@t3tools/shared/VibeBossDoubao";
 import { vendorCliInstallCommand } from "@t3tools/shared/vendorCliInstall";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";
-import type { LocalAgentSetup } from "./localAgentSetup";
 import { DeepSeekIcon, DoubaoIcon, type Icon, TraeIcon, WorkBuddyIcon } from "../Icons";
+import type { LocalAgentSetup } from "./localAgentSetup";
 
 /** Local ACP agents VibeBoss lists beside the ACP Registry; they launch an installed CLI. */
 export interface AcpLocalPreset {

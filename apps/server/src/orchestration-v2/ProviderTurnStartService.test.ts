@@ -1,82 +1,83 @@
-import * as BackgroundCompactionService from "./BackgroundCompactionService.ts";
-import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { expect, vi } from "vite-plus/test";
+import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import { it as effectIt } from "@effect/vitest";
 import {
   CheckpointScopeId,
   ContextHandoffId,
   ContextTransferId,
-  DEFAULT_SERVER_SETTINGS,
   EnvironmentId,
   EventId,
   MessageId,
   NodeId,
+  ProjectId,
   ProviderSessionId,
   ProviderThreadId,
   ProviderTurnId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ProviderSetupError,
   RunAttemptId,
   RunId,
   ScheduledTaskId,
   ThreadId,
-  ProjectId,
-  type OrchestrationV2ThreadProjection,
+} from "@t3tools/contracts/baseSchemas";
+import {
   OrchestrationV2DomainEvent,
   type OrchestrationV2StoredEvent,
-} from "@t3tools/contracts";
-import * as Console from "effect/Console";
+  type OrchestrationV2ThreadProjection,
+} from "@t3tools/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderSetupError } from "@t3tools/contracts/providerSetup";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
 import * as Cause from "effect/Cause";
+import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
-import * as Stream from "effect/Stream";
 import * as Effect from "effect/Effect";
-import * as FileSystem from "effect/FileSystem";
 import * as Fiber from "effect/Fiber";
+import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import * as TestClock from "effect/testing/TestClock";
+import * as Stream from "effect/Stream";
 import * as Tracer from "effect/Tracer";
-import { FetchHttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import { makeContextReader } from "../vibeboss/TurnMemory.ts";
+import * as TestClock from "effect/testing/TestClock";
+import { expect, vi } from "vite-plus/test";
+import { setSelection } from "../vibeboss/KnowledgeSelection.ts";
 import { isReceipt, readTurnContext } from "../vibeboss/TasteContext.ts";
-import * as TasteStore from "../vibeboss/TasteStore.ts";
 import * as TasteLinks from "../vibeboss/TasteLinks.ts";
+import { packPicks } from "../vibeboss/TastePicks.ts";
 import { backfillQuestions } from "../vibeboss/TasteQuestions.ts";
 import * as TasteRecall from "../vibeboss/TasteRecall.ts";
-import { packPicks } from "../vibeboss/TastePicks.ts";
+import * as TasteStore from "../vibeboss/TasteStore.ts";
+import { makeContextReader } from "../vibeboss/TurnMemory.ts";
 import { digest, renderGenerated } from "../vibeboss/knowledge/GeneratedFormat.ts";
 import { rebuild } from "../vibeboss/knowledge/GeneratedIndex.ts";
-import { setSelection } from "../vibeboss/KnowledgeSelection.ts";
+import * as BackgroundCompactionService from "./BackgroundCompactionService.ts";
 
+import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import { layerNoTaskFolders } from "../../testkit/ProviderTurnStartFixtures.ts";
 import * as ServerConfig from "../config.ts";
 import * as GitWorkflow from "../git/GitWorkflowService.ts";
-import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
-import { layerNoTaskFolders } from "../../testkit/ProviderTurnStartFixtures.ts";
+import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ProjectService from "../project/ProjectService.ts";
 import * as ProjectSetupScriptRunner from "../project/ProjectSetupScriptRunner.ts";
 import * as ProviderAuthService from "../provider/ProviderAuthService.ts";
-import * as ServerSettings from "../serverSettings.ts";
-import * as ContextHandoffService from "./ContextHandoffService.ts";
-import * as EventSink from "./EventSink.ts";
-import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import * as DelegateLaunches from "./DelegateLaunches.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import * as ServerSettings from "../serverSettings.ts";
+import * as ProviderUsageAnalytics from "../telemetry/ProviderUsageAnalytics.ts";
+import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 import { CodexProviderCapabilities } from "./Adapters/CodexAdapterSupport.ts";
+import * as ContextHandoffService from "./ContextHandoffService.ts";
+import * as DelegateLaunches from "./DelegateLaunches.ts";
+import * as EventSink from "./EventSink.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import * as ProviderTurnStart from "./ProviderTurnStartService.ts";
 import * as RunExecutionService from "./RunExecutionService.ts";
-import * as ProviderUsageAnalytics from "../telemetry/ProviderUsageAnalytics.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
 import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
 

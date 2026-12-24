@@ -1,15 +1,16 @@
 // oxlint-disable effecttsgo/node-builtin-import -- standalone eval writes only its requested report.
-import * as NodeFSP from "node:fs/promises";
-import * as NodePath from "node:path";
-import { ServerSettings, TASTE_SCENES, type TasteScene } from "@t3tools/contracts";
-import * as SecretResolver from "../../packages/secret-provider-core/src/server/SecretResolver.ts";
+import { ServerSettings } from "@t3tools/contracts/settings";
+import { TASTE_SCENES, type TasteScene } from "@t3tools/contracts/vibebossTaste";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
+import * as NodeFSP from "node:fs/promises";
+import * as NodePath from "node:path";
 import { judge } from "../../apps/server/src/vibeboss/JudgeModel.ts";
 import { recallQuestions } from "../../apps/server/src/vibeboss/TastePrompts.ts";
 import { SCENE_THRESHOLD } from "../../apps/server/src/vibeboss/TasteRecall.ts";
+import * as SecretResolver from "../../packages/secret-provider-core/src/server/SecretResolver.ts";
 
 // Tasks use synthetic examples of adjacent output types and of requests with no deliverable.
 const tasks: ReadonlyArray<{ id: string; task: string; expected: TasteScene[] }> = [

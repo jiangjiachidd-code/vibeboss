@@ -1,10 +1,8 @@
-import type {
-  EnvironmentId,
-  ProviderInstallState,
-  ProviderInstanceId,
-  VibeBossTodayLogin,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ProviderInstallState } from "@t3tools/contracts/providerSetup";
+import type { VibeBossTodayLogin } from "@t3tools/contracts/vibebossToday";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { create } from "zustand";
 
 import { appAtomRegistry } from "../../rpc/atomRegistry";

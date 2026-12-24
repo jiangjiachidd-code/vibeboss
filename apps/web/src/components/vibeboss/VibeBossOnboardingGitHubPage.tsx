@@ -5,7 +5,10 @@ import {
   readHostCredentialSettings,
   sourceControlClients,
 } from "@t3tools/client-runtime/source-control-clients";
-import { SourceControlProviderKind, type SourceControlSignInPrompt } from "@t3tools/contracts";
+import {
+  SourceControlProviderKind,
+  type SourceControlSignInPrompt,
+} from "@t3tools/contracts/sourceControl";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react";

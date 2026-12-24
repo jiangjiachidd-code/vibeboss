@@ -1,4 +1,4 @@
-import type { VibeBossHudSnapshot } from "@t3tools/contracts";
+import type { VibeBossHudSnapshot } from "@t3tools/contracts/vibebossHud";
 
 export type HudTab = "threads" | "todos" | "usage";
 

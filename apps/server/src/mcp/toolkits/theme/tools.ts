@@ -1,17 +1,15 @@
-import {
-  DefaultThemePreference,
-  EnvironmentThemeFile,
-  EnvironmentThemeId,
-  OrchestratorMcpFailure,
-} from "@t3tools/contracts";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { EnvironmentThemeFile, EnvironmentThemeId } from "@t3tools/contracts/server";
+import { DefaultThemePreference } from "@t3tools/contracts/settings";
 import { VIBEBOSS_SIDEBAR_ROW_LAYOUT } from "@t3tools/shared/VibeBossSidebarRowLayout";
 import * as Schema from "effect/Schema";
-import { Tool, Toolkit } from "effect/ai";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 import * as EnvironmentTheme from "../../../environmentTheme.ts";
-import { SidebarRowLayout, withSidebarRowLayout } from "../../../vibeboss/sidebarRowLayout.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as ThreadCommandExecutor from "../../../orchestration-v2/ThreadCommandExecutor.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
+import { SidebarRowLayout, withSidebarRowLayout } from "../../../vibeboss/sidebarRowLayout.ts";
+import * as McpInvocationContext from "../../McpInvocationContext.ts";
 
 const Appearance = Schema.Literals(["light", "dark", "system"]);
 

@@ -1,14 +1,13 @@
 import { expect, it } from "vite-plus/test";
 
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
   demoAgentKind,
   demoPagePath,
-  EnvironmentId,
   isDemoReady,
   parseDemoStatus,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossDemo";
 import {
   demoTabFor,
   isOpenedDemoTab,

@@ -4,68 +4,68 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date, effecttsgo/global-date-in-effect -- ids for to-dos; the fetch window and daily run use the machine's local clock and time zone.
 import * as NodeCrypto from "node:crypto";
 
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import {
-  VibeBossError,
+  VibeBossTodayExtractSchedule,
+  VibeBossTodayInsightSchedule,
   VibeBossTodayLastRun,
   VibeBossTodayModel,
   VibeBossTodayModelFallback,
-  type VibeBossTodayRun,
-  type VibeBossTodayNotificationChannel,
-  type VibeBossTodaySnooze,
-  type VibeBossTodayState,
-  VibeBossTodayExtractSchedule,
-  VibeBossTodayInsightSchedule,
   VibeBossTodayTier,
   VibeBossTodayTodo,
   todayTodoDate,
+  type VibeBossTodayNotificationChannel,
+  type VibeBossTodayRun,
+  type VibeBossTodaySnooze,
+  type VibeBossTodayState,
   type VibeBossTodayUpdateInput,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
-import * as Semaphore from "effect/Semaphore";
 import * as Schema from "effect/Schema";
+import * as Semaphore from "effect/Semaphore";
 
 import * as ServerConfig from "../../config.ts";
 import * as ServerSettings from "../../serverSettings.ts";
 import * as LarkAgent from "./LarkAgent.ts";
-import { fingerprint, validPosition, validWindow } from "./TodayCheckpoint.ts";
-import * as Doubao from "./TodayDoubao.ts";
-import * as Groups from "./TodayGroups.ts";
+import * as MacCalendar from "./MacCalendar.ts";
 import {
+  NOTIFICATION_INTERVAL_MS,
   attentionView,
   cachedAttentionView,
-  NOTIFICATION_INTERVAL_MS,
   snoozeUntil,
   type SnoozeResolutions,
 } from "./TodayAttention.ts";
+import { fingerprint, validPosition, validWindow } from "./TodayCheckpoint.ts";
+import * as Doubao from "./TodayDoubao.ts";
 import { applyExternal, judgeExternal, type ReadMerged } from "./TodayEvidence.ts";
-import { shelveQuietTodos } from "./TodayShelving.ts";
-import * as MacCalendar from "./MacCalendar.ts";
-import { changedReminderIds, syncReminders, toMeetings } from "./TodayMac.ts";
-import { restoreDrafts } from "./TodayMessageIds.ts";
-import * as TodayMessages from "./TodayMessages.ts";
+import * as Groups from "./TodayGroups.ts";
 import {
-  cleanTimes,
-  type Correction,
-  type FactMessage,
   DEFAULT_EXTRACT_SCHEDULE,
-  doubaoProviderCommand,
-  extractSlot,
-  applyTodoDrafts,
-  followupCandidates,
   Facts,
   LegacyFacts,
+  acknowledgeNews,
+  applyTodoDrafts,
+  cleanTimes,
+  doubaoProviderCommand,
+  extractSlot,
+  followupCandidates,
   gapLabels,
   humanMessages,
   judgePrompt,
-  acknowledgeNews,
   localDate,
   localIso,
   parseReply,
   splitExpired,
   windowStart,
+  type Correction,
+  type FactMessage,
 } from "./TodayLogic.ts";
+import { changedReminderIds, syncReminders, toMeetings } from "./TodayMac.ts";
+import { restoreDrafts } from "./TodayMessageIds.ts";
+import * as TodayMessages from "./TodayMessages.ts";
+import { shelveQuietTodos } from "./TodayShelving.ts";
 
 const CORRECTIONS_KEPT = 20;
 const DONE_KEPT_DAYS = 30;

@@ -1,16 +1,14 @@
 // VibeBoss: which conversations load the knowledge base. The choice is per conversation, with a
 // per-project default for new ones. A loaded conversation's agent gets a short note with each
 // prompt pointing it at the index file; nothing from the knowledge base is sent ahead of time.
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import type {
   VibeBossKnowledgeSelection,
   VibeBossKnowledgeSelectionInput,
   VibeBossKnowledgeSelectionState,
   VibeBossKnowledgeSetSelectionInput,
-} from "@t3tools/contracts";
-import {
-  VibeBossError,
-  VibeBossKnowledgeSelection as VibeBossKnowledgeSelectionSchema,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossKnowledge";
+import { VibeBossKnowledgeSelection as VibeBossKnowledgeSelectionSchema } from "@t3tools/contracts/vibebossKnowledge";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

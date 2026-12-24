@@ -1,11 +1,11 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 
-import * as Proposals from "../../../vibeboss/VibeBossProposalTools.ts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as Schema from "effect/Schema";
-import { VibeBossError } from "@t3tools/contracts";
-import { ruleLead } from "../ruleLead.ts";
+import * as Proposals from "../../../vibeboss/VibeBossProposalTools.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
+import { ruleLead } from "../ruleLead.ts";
 import { PersonalMemoryToolkit } from "./tools.ts";
 
 const refuse = (message: string) =>

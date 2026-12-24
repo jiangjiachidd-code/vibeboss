@@ -1,10 +1,10 @@
 // VibeBoss keeps diagnostics on this machine. No sender, queue or transport is constructed.
 import type {
   ServerSetTelemetryTierInput,
-  ServerSettingsError,
   ServerTelemetryStatus,
   TelemetryLockedError,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/server";
+import type { ServerSettingsError } from "@t3tools/contracts/settings";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

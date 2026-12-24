@@ -1,55 +1,48 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as Path from "effect/Path";
-import * as Config from "../config.ts";
-import * as Schema from "effect/Schema";
-import * as Console from "effect/Console";
-import * as EffectConfig from "effect/Config";
-import * as Providers from "../provider/ProviderRegistry.ts";
-import { atomic } from "./RulesVersions.ts";
 import { assert, expect, it, vi } from "@effect/vitest";
-import {
-  DEFAULT_SERVER_SETTINGS,
-  EnvironmentId,
-  OrchestrationV2ConversationMessageJson,
-  ThreadId,
-  RunId,
-  ProviderInstanceId,
-  ProjectId,
-  NodeId,
-  TextGeneratorConfig,
-} from "@t3tools/contracts";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import { EnvironmentId, NodeId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { OrchestrationV2ConversationMessageJson } from "@t3tools/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, TextGeneratorConfig } from "@t3tools/contracts/settings";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import * as Effect from "effect/Effect";
+import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as EffectConfig from "effect/Config";
+import * as Console from "effect/Console";
 import * as Deferred from "effect/Deferred";
+import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
+import * as Path from "effect/Path";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Tracer from "effect/Tracer";
-import * as TestClock from "effect/testing/TestClock";
-import { FetchHttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as SqlClient from "effect/sql/SqlClient";
-import { ensureVibeBossSchema } from "./VibeBossSchema.ts";
-import * as Access from "../mcp/McpToolAccess.ts";
-import { liveThreadsLayer } from "../mcp/McpToolAccess.testkit.ts";
+import * as TestClock from "effect/testing/TestClock";
+import * as Config from "../config.ts";
 import * as Invocation from "../mcp/McpInvocationContext.ts";
+import { liveThreadsLayer } from "../mcp/McpToolAccess.testkit.ts";
+import * as Access from "../mcp/McpToolAccess.ts";
 import * as TasteHandlers from "../mcp/toolkits/taste/handlers.ts";
 import { TasteToolkit } from "../mcp/toolkits/taste/tools.ts";
+import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import { ProjectionStoreReadError } from "../orchestration-v2/ProjectionStore.ts";
-import type { TurnContext } from "./TasteContext.ts";
-import * as TurnMemory from "./TurnMemory.ts";
-import { packPicks, packWithRelations } from "./TastePicks.ts";
-import { backfillQuestions } from "./TasteQuestions.ts";
+import * as Providers from "../provider/ProviderRegistry.ts";
+import * as SettingsService from "../serverSettings.ts";
+import * as Generation from "../textGeneration/TextGeneration.ts";
 import * as Judge from "./JudgeModel.ts";
+import { readMessages } from "./PersonalMemory.ts";
+import { atomic } from "./RulesVersions.ts";
+import type { TurnContext } from "./TasteContext.ts";
 import { supplements } from "./TasteDesign.ts";
 import * as Links from "./TasteLinks.ts";
-import * as Store from "./TasteStore.ts";
+import { packPicks, packWithRelations } from "./TastePicks.ts";
+import { backfillQuestions } from "./TasteQuestions.ts";
 import * as Recall from "./TasteRecall.ts";
-import { readMessages } from "./PersonalMemory.ts";
-import * as SettingsService from "../serverSettings.ts";
-import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import * as Generation from "../textGeneration/TextGeneration.ts";
+import * as Store from "./TasteStore.ts";
 import { assess, extract, extractOrDefer, pendingMessages, settle, start } from "./TasteWorker.ts";
+import * as TurnMemory from "./TurnMemory.ts";
+import { ensureVibeBossSchema } from "./VibeBossSchema.ts";
 
 const migration = ensureVibeBossSchema();
 const services = Layer.merge(

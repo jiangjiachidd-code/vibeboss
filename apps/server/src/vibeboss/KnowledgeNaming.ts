@@ -1,7 +1,10 @@
 // VibeBoss: the knowledge base's naming rule. A small model reads each new file and proposes
 // "topic-version-date" plus where it belongs; everything it returns is checked here, so a bad
 // answer can leave a file unorganized but can never move it outside the knowledge folder.
-import type { VibeBossKnowledgeDoc, VibeBossKnowledgeDocType } from "@t3tools/contracts";
+import type {
+  VibeBossKnowledgeDoc,
+  VibeBossKnowledgeDocType,
+} from "@t3tools/contracts/vibebossKnowledge";
 
 export const INDEX_FILE = "索引.md";
 export const GENERATED_DIR = "生成文档";

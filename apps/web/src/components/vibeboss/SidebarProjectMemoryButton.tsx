@@ -1,6 +1,6 @@
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts";
-import { BrainIcon } from "lucide-react";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import { T, useGT, Var } from "gt-react";
+import { BrainIcon } from "lucide-react";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { vibeBossEnvironment } from "../../state/vibeboss";

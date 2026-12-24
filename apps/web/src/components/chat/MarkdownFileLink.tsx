@@ -1,45 +1,44 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { useNativeFileDrag } from "../../useNativeFileDrag";
-import { useFileMetadata } from "../../hooks/useFileMetadata";
-import { useAssetUrlState } from "../../assets/assetUrls";
 import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { ContextMenuSource } from "@t3tools/contracts/ipc";
 import {
   DEFAULT_BROWSER_FILE_LINK_TARGET,
   type BrowserLinkTarget,
-  type ContextMenuSource,
-  type EnvironmentId,
-  type ScopedThreadRef,
-} from "@t3tools/contracts";
-import { memo, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+} from "@t3tools/contracts/settings";
 import { useGT, useMessages } from "gt-react";
 import { FolderIcon } from "lucide-react";
-
+import { memo, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { useAssetUrlState } from "../../assets/assetUrls";
 import { resolveFileLinkTarget } from "../../browser/browserLinkTarget";
 import { contextMenuSourceOf, openContextMenuFromKeyboard } from "../../contextMenuSource";
-import { readLocalApi } from "../../localApi";
+import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";
+import { useFileMetadata } from "../../hooks/useFileMetadata";
 import { cn } from "../../lib/utils";
+import { readLocalApi } from "../../localApi";
 import { shouldOpenMarkdownFileLinkInEditor } from "../../markdown-links";
 import type { markdownFileCopyPaths } from "../../markdownFileHostPath";
 import { documentChipKindForFileName } from "../../pierre-icons";
+import { focusedClipboard } from "../../threadPopoutStore";
+import { useNativeFileDrag } from "../../useNativeFileDrag";
 import { ContextChip } from "../ContextChip";
-import { stackedThreadToast, toastManager } from "../ui/toast";
 import { SharedTooltipTrigger, useSharedTooltip, withSharedTooltip } from "../ui/shared-tooltip";
+import { stackedThreadToast, toastManager } from "../ui/toast";
 import { MarkdownLinkContext } from "./ChatMarkdownMedia";
 import { FileTagChipContent } from "./FileTagChip";
+import { reportMarkdownActionFailure } from "./markdownActionFailure";
 import {
   hasMarkdownFilePrimaryAction,
   markdownFileCopyMenuItems,
   shouldUseMarkdownFileBrowserPrimaryAction,
 } from "./MarkdownFileLink.logic";
-import { reportMarkdownActionFailure } from "./markdownActionFailure";
 import { WorkspaceEntryTooltip } from "./WorkspaceEntryIcon";
-import { focusedClipboard } from "../../threadPopoutStore";
-import { writeTextToClipboard } from "../../hooks/useCopyToClipboard";
 
 interface MarkdownFileLinkProps {
   environmentId: EnvironmentId | null;

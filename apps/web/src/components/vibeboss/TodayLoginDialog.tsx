@@ -1,4 +1,5 @@
-import type { EnvironmentId, VibeBossTodayLogin } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossTodayLogin } from "@t3tools/contracts/vibebossToday";
 import { T, useGT } from "gt-react";
 import { DownloadIcon, RefreshCwIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";

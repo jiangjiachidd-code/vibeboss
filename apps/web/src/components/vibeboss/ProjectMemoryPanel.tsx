@@ -1,11 +1,11 @@
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
-  ProjectId,
   VibeBossMemoryFile,
   VibeBossMemoryKind,
   VibeBossMemoryLogEntry,
   VibeBossMemoryState,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossMemory";
+import { T, useGT } from "gt-react";
 import {
   ArchiveIcon,
   ArrowLeftIcon,
@@ -22,7 +22,6 @@ import {
   PlusIcon,
   RulerIcon,
 } from "lucide-react";
-import { T, useGT } from "gt-react";
 import { type ReactNode, useState } from "react";
 
 import { cn } from "~/lib/utils";

@@ -2,7 +2,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { VibeBossAgentKind, VibeBossBuiltin } from "@t3tools/contracts";
+import type { VibeBossAgentKind, VibeBossBuiltin } from "@t3tools/contracts/vibeboss";
 import { T, useGT, useMessages } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import { useState } from "react";

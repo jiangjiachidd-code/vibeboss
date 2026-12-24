@@ -1,4 +1,5 @@
-import type { EnvironmentId, VibeBossReviewModel } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossReviewModel } from "@t3tools/contracts/vibeboss";
 import { T, useGT } from "gt-react";
 import { ChevronDownIcon } from "lucide-react";
 

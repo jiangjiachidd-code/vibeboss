@@ -1,10 +1,15 @@
 // oxlint-disable effecttsgo/node-builtin-import -- assign stable UUIDs to new entries.
+import {
+  isTasteScene,
+  TasteEntry,
+  type TasteFields,
+  type TasteScene,
+} from "@t3tools/contracts/vibebossTaste";
 import * as DateTime from "effect/DateTime";
-import * as NodeCrypto from "node:crypto";
-import { TasteEntry, type TasteScene, isTasteScene, type TasteFields } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
+import * as NodeCrypto from "node:crypto";
 
 type Db = SqlClient.SqlClient;
 export type Fields = typeof TasteFields.Type;

@@ -1,22 +1,22 @@
-import * as NodeBuffer from "node:buffer";
-import { NodeServices } from "@effect/platform-node";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
   ImageGeneratorConfig,
   ImageGeneratorId,
   type ImageGeneratorConnection,
-  ProviderInstanceId,
-  ServerSettings,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/imageGeneration";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ServerSettings } from "@t3tools/contracts/settings";
+import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
 import { resolveDefaultImageGenerator } from "@t3tools/shared/imageGenerators";
 import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
-import { FetchHttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as NodeBuffer from "node:buffer";
 import { expect, vi } from "vite-plus/test";
 
 import { resolveAttachmentPathById } from "../attachmentStore.ts";

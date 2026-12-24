@@ -1,13 +1,12 @@
-import {
-  type ImageGeneratorConfig,
-  type ImageGeneratorConnection,
-  type ImageGeneratorId,
-  type ImageGeneratorKind,
-  type ProviderInstanceId,
-  type ServerSettings,
-  type SettingsSecretValue,
-  type TextGeneratorConfig,
-} from "@t3tools/contracts";
+import type {
+  ImageGeneratorConfig,
+  ImageGeneratorConnection,
+  ImageGeneratorId,
+  ImageGeneratorKind,
+} from "@t3tools/contracts/imageGeneration";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerSettings, TextGeneratorConfig } from "@t3tools/contracts/settings";
+import type { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
 
 type TextSources = Pick<ServerSettings, "textGenerators">;
 type ImageSettings = TextSources &

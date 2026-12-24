@@ -1,18 +1,3 @@
-import { WebPushLookup, WebPushSubscription } from "./vibebossWebPush.ts";
-import {
-  SpeechSynthesisProvider,
-  SpeechSynthesisRequest,
-  SpeechSynthesisCatalog,
-  SpeechSynthesisError,
-  SpeechSynthesisModelRequest,
-  SpeechSynthesisPrepareRequest,
-  SpeechSynthesisStream,
-  SpeechMath,
-  SpeechMathRequest,
-  SpeechSynthesisTimings,
-  SpeechSynthesisTimingsRequest,
-} from "./readAloud.ts";
-import { BrowserLinkTarget } from "./settings.ts";
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
@@ -23,12 +8,14 @@ import * as HttpApiMiddleware from "effect/http-api/HttpApiMiddleware";
 import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
 import * as HttpServerRespondable from "effect/http/HttpServerRespondable";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
-
 import {
   AuthAccessTokenResult,
+  AuthApproveConnectDeviceInput,
+  AuthApproveConnectDeviceResult,
   AuthBrowserSessionRequest,
   AuthBrowserSessionResult,
   AuthCreatePairingCredentialInput,
+  AuthEnvironmentScope,
   AuthMcpApprovalDecisionRequest,
   AuthMcpApprovalDetails,
   AuthMcpApprovalError,
@@ -39,24 +26,33 @@ import {
   AuthMcpProtectedResourceMetadata,
   AuthMcpRegisteredClient,
   AuthMcpRegistrationError,
-  AuthMcpTokenError,
   AuthMcpRevokeRequest,
+  AuthMcpTokenError,
   AuthMcpTokenRequest,
   AuthMcpTokenResult,
   AuthPairingCredentialResult,
   AuthRevokeClientSessionInput,
-  AuthRevokePairingLinkInput,
-  AuthApproveConnectDeviceInput,
-  AuthApproveConnectDeviceResult,
   AuthRevokeConnectDeviceInput,
   AuthRevokeConnectDeviceResult,
-  AuthEnvironmentScope,
-  AuthTokenExchangeRequest,
+  AuthRevokePairingLinkInput,
   AuthSessionState,
+  AuthTokenExchangeRequest,
   AuthWebSocketTicketParams,
   AuthWebSocketTicketResult,
   ServerAuthSessionMethod,
 } from "./auth.ts";
+import {
+  AuthSessionId,
+  DpopFailureReason,
+  ForwardCompatibleOptional,
+  ThreadId,
+  TrimmedNonEmptyString,
+} from "./baseSchemas.ts";
+import {
+  ExecutionEnvironmentDescriptor,
+  ORCHESTRATION_PROTOCOL_HEADER,
+  ORCHESTRATION_PROTOCOL_VERSION_TEXT,
+} from "./environment.ts";
 import {
   EnvironmentConnectHealthEndpoint,
   EnvironmentConnectMintCredentialEndpoint,
@@ -67,44 +63,6 @@ import {
   EnvironmentScopeRequiredError,
 } from "./environmentConnectHttp.ts";
 import {
-  ExecutionEnvironmentDescriptor,
-  ORCHESTRATION_PROTOCOL_HEADER,
-  ORCHESTRATION_PROTOCOL_VERSION_TEXT,
-} from "./environment.ts";
-import {
-  DpopFailureReason,
-  AuthSessionId,
-  ForwardCompatibleOptional,
-  ThreadId,
-  TrimmedNonEmptyString,
-} from "./baseSchemas.ts";
-import {
-  CloudSpeechApiKey,
-  CloudSpeechError,
-  CloudSpeechKeys,
-  CloudSpeechModelId,
-  CloudSpeechModels,
-  CloudSpeechProvider,
-  OpenRouterSignIn,
-  OpenRouterSignInCode,
-  OpenRouterSignInError,
-  OpenRouterSignInRequest,
-  OpenRouterSignInStatus,
-  OpenRouterSignInStatusRequest,
-  EnvironmentSpeechAccelerationRequest,
-  EnvironmentSpeechModelLinkRequest,
-  EnvironmentSpeechModelRequest,
-  EnvironmentSpeechModelDownload,
-  EnvironmentSpeechModels,
-  EnvironmentSpeechModelUnloadTimeoutRequest,
-  EnvironmentSpeechPostProcessingRequest,
-  EnvironmentSpeechPostProcessingResult,
-  EnvironmentSpeechStatus,
-  EnvironmentSpeechTranscriptionResult,
-} from "./speech.ts";
-import { PeerLinkClientPairingCredential, PeerLinkClientPairingRequest } from "./peerLink.ts";
-import { SecretReference } from "./secretReference.ts";
-import {
   OrchestrationV2ShellHttpSnapshot,
   OrchestrationV2ShellResumable,
   OrchestrationV2ThreadBoundedSnapshot,
@@ -112,6 +70,7 @@ import {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadTranscript,
 } from "./orchestrationV2.ts";
+import { PeerLinkClientPairingCredential, PeerLinkClientPairingRequest } from "./peerLink.ts";
 import { Project, ProjectMutation, ProjectSnapshot } from "./project.ts";
 import {
   PullRequestDiffInput,
@@ -120,10 +79,50 @@ import {
   PullRequestUnavailableError,
 } from "./pullRequest.ts";
 import {
+  SpeechMath,
+  SpeechMathRequest,
+  SpeechSynthesisCatalog,
+  SpeechSynthesisError,
+  SpeechSynthesisModelRequest,
+  SpeechSynthesisPrepareRequest,
+  SpeechSynthesisProvider,
+  SpeechSynthesisRequest,
+  SpeechSynthesisStream,
+  SpeechSynthesisTimings,
+  SpeechSynthesisTimingsRequest,
+} from "./readAloud.ts";
+import {
   RelayEnvironmentConfigRequest,
   RelayEnvironmentLinkProof,
   RelayLinkProofRequest,
 } from "./relay.ts";
+import { SecretReference } from "./secretReference.ts";
+import { BrowserLinkTarget } from "./settings.ts";
+import {
+  CloudSpeechApiKey,
+  CloudSpeechError,
+  CloudSpeechKeys,
+  CloudSpeechModelId,
+  CloudSpeechModels,
+  CloudSpeechProvider,
+  EnvironmentSpeechAccelerationRequest,
+  EnvironmentSpeechModelDownload,
+  EnvironmentSpeechModelLinkRequest,
+  EnvironmentSpeechModelRequest,
+  EnvironmentSpeechModels,
+  EnvironmentSpeechModelUnloadTimeoutRequest,
+  EnvironmentSpeechPostProcessingRequest,
+  EnvironmentSpeechPostProcessingResult,
+  EnvironmentSpeechStatus,
+  EnvironmentSpeechTranscriptionResult,
+  OpenRouterSignIn,
+  OpenRouterSignInCode,
+  OpenRouterSignInError,
+  OpenRouterSignInRequest,
+  OpenRouterSignInStatus,
+  OpenRouterSignInStatusRequest,
+} from "./speech.ts";
+import { WebPushLookup, WebPushSubscription } from "./vibebossWebPush.ts";
 
 const OptionalBearerHeaders = Schema.Struct({
   authorization: Schema.optionalKey(Schema.String),
@@ -471,6 +470,7 @@ const T3_CONNECT_TROUBLESHOOTING_SECTIONS = [
   "the-hosts-tunnel-is-offline",
   "port-7844-is-blocked-on-the-host",
   "the-tunnel-works-but-vibeboss-does-not-answer",
+  "vibeboss-on-the-host-returned-an-error",
   "the-relay-address-does-not-resolve-or-answer",
   "this-device-cannot-reach-the-relay",
   "sign-in-account-or-link-problems",

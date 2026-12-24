@@ -2,35 +2,35 @@
 import * as NodeCrypto from "node:crypto";
 import * as NodeOS from "node:os";
 
+import { DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER } from "@t3tools/contracts/model";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import {
-  DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER,
-  type ModelSelection,
-  ProviderInstanceId,
-  type ServerProvider,
+  memberSpeedChoice,
+  memberSpeedSelection,
   type VibeBossConfig,
   VibeBossConfig as VibeBossConfigSchema,
   VibeBossError,
   type VibeBossMember,
-  memberSpeedChoice,
-  memberSpeedSelection,
   type VibeBossNativeTranscriptInput,
   type VibeBossReviewModel,
   type VibeBossRuleFile,
   type VibeBossState,
   type VibeBossSyncResult,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibeboss";
 import { resolveSelectableModel } from "@t3tools/shared/model";
 import * as Config from "effect/Config";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import * as MemoryHistory from "./PersonalMemoryHistory.ts";
-import { RegisteredMemoryFile } from "./VibeBossProposalFile.ts";
-import * as Versions from "./RulesVersions.ts";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
+import * as MemoryHistory from "./PersonalMemoryHistory.ts";
+import * as Versions from "./RulesVersions.ts";
+import { RegisteredMemoryFile } from "./VibeBossProposalFile.ts";
 
 import * as ServerConfig from "../config.ts";
 import { reviewRules, ruleSections } from "./RuleReview.ts";

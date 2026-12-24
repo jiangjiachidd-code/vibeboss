@@ -1,4 +1,4 @@
-import type { TasteEntry } from "@t3tools/contracts";
+import type { TasteEntry } from "@t3tools/contracts/vibebossTaste";
 
 type Scores = Readonly<Record<string, number>>;
 type Memory = Pick<

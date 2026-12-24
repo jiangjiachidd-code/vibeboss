@@ -1,5 +1,5 @@
 import type { CellRange } from "@betteroffice/xlsx/headless";
-import type { PreviewAnnotationPayload } from "@t3tools/contracts";
+import type { PreviewAnnotationPayload } from "@t3tools/contracts/ipc";
 import {
   FILE_COMMENT_SECTION_TITLE,
   isFileReviewSectionId,

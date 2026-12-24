@@ -1,7 +1,7 @@
 // VibeBoss: delegate_task `isolation:"worktree"` with `repository` in a project folder that is not
 // a Git repository. The child gets a task folder with a worktree of that one repository, started
 // from its current branch, so it sees the lead's latest commits there.
-import type { ProjectTrackedFolder } from "@t3tools/contracts";
+import type { ProjectTrackedFolder } from "@t3tools/contracts/project";
 
 const trimSlashes = (value: string) => value.replace(/[\\/]+$/, "");
 

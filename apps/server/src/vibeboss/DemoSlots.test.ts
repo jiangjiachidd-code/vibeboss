@@ -1,32 +1,27 @@
-import { expect, it } from "@effect/vitest";
-import {
-  CommandId,
-  demoVersionPagePath,
-  NodeId,
-  ThreadId,
-  type VibeBossDemoSnapshot,
-} from "@t3tools/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { expect, it } from "@effect/vitest";
+import { CommandId, NodeId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { demoVersionPagePath, type VibeBossDemoSnapshot } from "@t3tools/contracts/vibebossDemo";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
-import * as PlatformError from "effect/PlatformError";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
-import * as Path from "effect/Path";
 import * as Layer from "effect/Layer";
+import * as Path from "effect/Path";
+import * as PlatformError from "effect/PlatformError";
 import * as Queue from "effect/Queue";
+import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
-import * as SqlClient from "effect/sql/SqlClient";
-import { ensureVibeBossSchema } from "./VibeBossSchema.ts";
-import * as Library from "./DemoLibrary.ts";
-import { outputFile } from "./DemoFiles.ts";
-import * as DemoStatus from "./VibeBossDemoStatus.ts";
 import * as DemoDelegation from "./DemoDelegation.ts";
+import { outputFile } from "./DemoFiles.ts";
+import * as Library from "./DemoLibrary.ts";
 import * as Slots from "./DemoSlots.ts";
 import { settle } from "./DemoWorker.ts";
+import * as DemoStatus from "./VibeBossDemoStatus.ts";
+import { ensureVibeBossSchema } from "./VibeBossSchema.ts";
 
 const demoTest = Layer.merge(NodeServices.layer, NodeSqliteClient.layer({ filename: ":memory:" }));
 const design = Effect.gen(function* () {

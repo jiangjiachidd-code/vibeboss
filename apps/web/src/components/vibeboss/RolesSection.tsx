@@ -1,4 +1,8 @@
-import { memberSpeedChoice, type VibeBossConfig, type VibeBossMember } from "@t3tools/contracts";
+import {
+  memberSpeedChoice,
+  type VibeBossConfig,
+  type VibeBossMember,
+} from "@t3tools/contracts/vibeboss";
 import { T, useGT } from "gt-react";
 import { PlusIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";

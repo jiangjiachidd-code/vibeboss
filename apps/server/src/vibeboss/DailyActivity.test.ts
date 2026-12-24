@@ -5,10 +5,10 @@ import {
   RunId,
   ScheduledTaskId,
   ThreadId,
-  type OrchestrationV2Command,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2Command } from "@t3tools/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
-import { HttpServerRequest } from "effect/http";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as TestClock from "effect/testing/TestClock";
 import { makeDailyActivity } from "./DailyActivity.ts";
 import { makeMobileIngress } from "./MobileIngress.ts";

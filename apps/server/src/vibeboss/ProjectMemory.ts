@@ -5,23 +5,23 @@
 // oxlint-disable effecttsgo/node-builtin-import -- small synchronous hashes and ids.
 import * as NodeCrypto from "node:crypto";
 
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import type {
   VibeBossMemoryAuthor,
   VibeBossMemoryFile,
   VibeBossMemoryKind,
   VibeBossMemoryLogEntry,
   VibeBossMemoryState,
-} from "@t3tools/contracts";
-import { VibeBossError } from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossMemory";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
-import * as Semaphore from "effect/Semaphore";
-import { atomic } from "./RulesVersions.ts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
+import * as Semaphore from "effect/Semaphore";
+import { atomic } from "./RulesVersions.ts";
 
 import * as ServerConfig from "../config.ts";
 

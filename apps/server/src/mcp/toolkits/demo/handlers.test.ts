@@ -1,25 +1,22 @@
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
-import { expect, it } from "@effect/vitest";
-import {
-  AuthFilesystemReadScope,
-  AuthFilesystemWriteScope,
-  CommandId,
-  DEFAULT_SERVER_SETTINGS,
-  RunId,
-  WS_METHODS,
-  WsRpcGroup,
-  demoVersionPagePath,
-  EnvironmentId,
-  type OrchestrationV2ThreadShell,
-  ProjectId,
-  type Project as ProjectRecord,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-  ThreadId,
-} from "@t3tools/contracts";
-import { derive } from "@t3tools/provider-core/server/IdAllocator";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { expect, it } from "@effect/vitest";
+import { AuthFilesystemReadScope, AuthFilesystemWriteScope } from "@t3tools/contracts/auth";
+import {
+  CommandId,
+  EnvironmentId,
+  ProjectId,
+  RunId,
+  ThreadId,
+} from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
+import type { Project as ProjectRecord } from "@t3tools/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { WS_METHODS, WsRpcGroup } from "@t3tools/contracts/rpc";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { demoVersionPagePath } from "@t3tools/contracts/vibebossDemo";
+import { derive } from "@t3tools/provider-core/server/IdAllocator";
+import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -28,22 +25,22 @@ import * as RpcTest from "effect/rpc/RpcTest";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 
-import * as Deferred from "effect/Deferred";
-import { FetchHttpClient } from "effect/http";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import * as Recall from "../../../vibeboss/TasteRecall.ts";
-import * as Store from "../../../vibeboss/TasteStore.ts";
-import { backfillQuestions } from "../../../vibeboss/TasteQuestions.ts";
-import * as Config from "../../../config.ts";
+import * as Deferred from "effect/Deferred";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as RpcAuthorization from "../../../auth/RpcAuthorization.ts";
+import * as Config from "../../../config.ts";
 import * as ThreadManagement from "../../../orchestration-v2/ThreadManagementService.ts";
 import * as Project from "../../../project/ProjectService.ts";
 import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
 import * as DemoDelegation from "../../../vibeboss/DemoDelegation.ts";
-import * as DemoStatus from "../../../vibeboss/VibeBossDemoStatus.ts";
 import * as Library from "../../../vibeboss/DemoLibrary.ts";
 import * as Slots from "../../../vibeboss/DemoSlots.ts";
 import { settle } from "../../../vibeboss/DemoWorker.ts";
+import { backfillQuestions } from "../../../vibeboss/TasteQuestions.ts";
+import * as Recall from "../../../vibeboss/TasteRecall.ts";
+import * as Store from "../../../vibeboss/TasteStore.ts";
+import * as DemoStatus from "../../../vibeboss/VibeBossDemoStatus.ts";
 import { ensureVibeBossSchema } from "../../../vibeboss/VibeBossSchema.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";

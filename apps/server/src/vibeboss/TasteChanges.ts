@@ -1,8 +1,13 @@
-import type { TasteEntry, TasteFields, TasteUpdate, TasteRemove } from "@t3tools/contracts";
-import { VibeBossError } from "@t3tools/contracts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type {
+  TasteEntry,
+  TasteFields,
+  TasteRemove,
+  TasteUpdate,
+} from "@t3tools/contracts/vibebossTaste";
+import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import * as DateTime from "effect/DateTime";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Store from "./TasteEntries.ts";
 import * as Links from "./TasteLinks.ts";

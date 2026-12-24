@@ -1,5 +1,6 @@
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ChatAttachmentId } from "@t3tools/contracts/chatAttachment";
 import {
-  ChatAttachmentId,
   ImageGenerationError,
   type ImageGenerationAspectRatio,
   type ImageGenerationSuccess,
@@ -8,11 +9,10 @@ import {
   type ImageGeneratorId,
   type ListImageGeneratorModelsInput,
   type ListImageGeneratorModelsResult,
-  type ServerSettings,
-  type ThreadId,
   type TestImageGeneratorInput,
   type TestImageGeneratorResult,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/imageGeneration";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
 import {
   resolveDefaultImageGenerator,
@@ -24,7 +24,7 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
-import { HttpClient } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
 import {
   createAttachmentId,
   createPendingAttachmentId,
@@ -37,9 +37,9 @@ import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
 import { ServerSettingsService } from "../serverSettings.ts";
 import { SECRET_REDACTED } from "../settingsSecrets.ts";
 import {
-  type GeneratedImage,
   generateProviderImage,
   listProviderImageModels,
+  type GeneratedImage,
 } from "./ImageGeneratorProviders.ts";
 
 const TEST_PROMPT = "A single blue circle centered on a white background.";

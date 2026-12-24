@@ -8,7 +8,7 @@ import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import { VibeBossTodayModels, type VibeBossTodayLogin } from "@t3tools/contracts";
+import { VibeBossTodayModels, type VibeBossTodayLogin } from "@t3tools/contracts/vibebossToday";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { expandLocalCommandPath, SpawnExecutableResolution } from "@t3tools/shared/shell";
 import { DOUBAO_MAC_COMMAND, DOUBAO_WINDOWS_COMMAND } from "@t3tools/shared/VibeBossDoubao";

@@ -5,7 +5,7 @@ import {
   VIBE_BOSS_KNOWLEDGE_CACHE_MS,
   type VibeBossKnowledgeState,
   type VibeBossKnowledgeSummary,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossKnowledge";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const ORGANIZE_BATCH_SIZE = 30;

@@ -2,18 +2,15 @@
 // member) and "Deliverables" section (files a person opens, grouped by who made them).
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
-import type {
-  EnvironmentId,
-  OrchestrationV2Subagent,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ScopedThreadRef,
-  ServerProvider,
-  ThreadId,
-} from "@t3tools/contracts";
-import { workspaceRelativeFilePath } from "@t3tools/shared/path";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { OrchestrationV2Subagent } from "@t3tools/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { extractInlineCodeSpans, extractMarkdownLinkHrefs } from "@t3tools/shared/markdownLinks";
+import { workspaceRelativeFilePath } from "@t3tools/shared/path";
 import { useNavigate } from "@tanstack/react-router";
+import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";
 import {
   AppWindowIcon,
@@ -26,25 +23,27 @@ import {
   PackageIcon,
   XIcon,
 } from "lucide-react";
-import * as Schema from "effect/Schema";
 import type { ReactNode } from "react";
 
+import { useAtomValue } from "@effect/atom-react";
+import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@t3tools/contracts/filesystem";
+import { useLocalStorage } from "../../hooks/useLocalStorage";
+import { cn } from "../../lib/utils";
 import { resolveInlineCodeFileLinkMeta, resolveMarkdownFileLinkMeta } from "../../markdown-links";
-import { useRightPanelStore } from "../../rightPanelStore";
 import {
   brandProviderInstanceEntries,
   deriveProviderInstanceEntries,
 } from "../../providerInstances";
-import { useEnvironmentProviders } from "../../state/environments";
-import { serverEnvironment } from "../../state/server";
+import { useRightPanelStore } from "../../rightPanelStore";
 import { useQuietThreadProjection } from "../../state/entities";
+import { useEnvironmentProviders } from "../../state/environments";
 import { filesystemEnvironment } from "../../state/filesystem";
 import { useEnvironmentQuery } from "../../state/query";
+import { serverEnvironment } from "../../state/server";
 import { shellEnvironment } from "../../state/shell";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
 import { buildThreadRouteParams } from "../../threadRoutes";
-import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@t3tools/contracts";
 import {
   type DeliverableKind,
   type TeamMember,
@@ -52,9 +51,6 @@ import {
   isDeliverable,
   memberForDelegation,
 } from "../../vibebossDeliverables";
-import { useAtomValue } from "@effect/atom-react";
-import { useLocalStorage } from "../../hooks/useLocalStorage";
-import { cn } from "../../lib/utils";
 import { Spinner } from "../ui/spinner";
 import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";

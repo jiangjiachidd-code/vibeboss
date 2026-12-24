@@ -1,4 +1,6 @@
-import type { EnvironmentId, ProviderInstanceConfig, VibeBossTodayLogin } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceConfig } from "@t3tools/contracts/providerInstance";
+import type { VibeBossTodayLogin } from "@t3tools/contracts/vibebossToday";
 import { useGT } from "gt-react";
 import { useState } from "react";
 

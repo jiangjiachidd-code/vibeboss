@@ -1,4 +1,4 @@
-import type { ServerProviderUpdatedPayload } from "@t3tools/contracts";
+import type { ServerProviderUpdatedPayload } from "@t3tools/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";

@@ -1,9 +1,9 @@
-import type { ContextMenuItem } from "@t3tools/contracts";
+import type { ContextMenuItem } from "@t3tools/contracts/ipc";
 import { msg, useMessages } from "gt-react";
 import { useRef, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 
-import { contextMenuSourceOf } from "~/contextMenuSource";
 import { nextFileCommentId } from "~/components/files/fileCommentAnnotations";
+import { contextMenuSourceOf } from "~/contextMenuSource";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
 import { readLocalApi } from "~/localApi";
 import {
@@ -11,9 +11,9 @@ import {
   offerDesktopContextMenuItem,
 } from "./desktopContextMenuExtra";
 import {
-  type AddMarkdownSelectionToChat,
   buildMarkdownSelectionExcerpt,
   readSelectionTextWithin,
+  type AddMarkdownSelectionToChat,
 } from "./markdownSelectionQuote";
 
 /**

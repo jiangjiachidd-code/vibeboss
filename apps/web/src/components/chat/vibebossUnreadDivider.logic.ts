@@ -1,7 +1,7 @@
+import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
 import { threadRuntimeIsActive } from "@t3tools/client-runtime/state/models";
 import { hasUnseenCompletion } from "@t3tools/client-runtime/state/thread-status";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import type { RunAttemptId, RunId } from "@t3tools/contracts";
+import type { RunAttemptId, RunId } from "@t3tools/contracts/baseSchemas";
 
 import type { TimelineEntry } from "../../session-logic";
 import type { MessagesTimelineRow } from "./MessagesTimeline.logic";

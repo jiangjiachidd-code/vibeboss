@@ -1,5 +1,5 @@
 // oxlint-disable effecttsgo/global-date -- the preload under test reads the browser clock, faked here.
-import type { VibeBossHudSnapshot } from "@t3tools/contracts";
+import type { VibeBossHudSnapshot } from "@t3tools/contracts/vibebossHud";
 import { expect, it, vi } from "vite-plus/test";
 
 import { VIBEBOSS_HUD_WINDOW_CHANNEL } from "./ipc/channels.ts";

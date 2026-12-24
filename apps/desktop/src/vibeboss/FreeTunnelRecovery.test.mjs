@@ -2,32 +2,28 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeAssert from "node:assert/strict";
 import * as Crypto from "@effect/platform-node/NodeCrypto";
 import * as Services from "@effect/platform-node/NodeServices";
-import {
-  Clock,
-  Deferred,
-  Effect,
-  Fiber,
-  FileSystem,
-  Layer,
-  PlatformError,
-  Queue,
-  Random,
-  Sink,
-  Stream,
-} from "effect";
+import * as Clock from "effect/Clock";
+import * as Deferred from "effect/Deferred";
+import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
+import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
+import * as PlatformError from "effect/PlatformError";
+import * as Queue from "effect/Queue";
+import * as Random from "effect/Random";
+import * as Sink from "effect/Sink";
+import * as Stream from "effect/Stream";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import { localTunnelMac, tunnelProofPath } from "@t3tools/shared/VibeBossTunnelProof";
 import * as TunnelProof from "../../../server/src/vibeboss/TunnelProof.ts";
 import * as EnvironmentKeys from "../../../server/src/cloud/environmentKeys.ts";
-import {
-  HttpClient,
-  HttpClientResponse,
-  HttpRouter,
-  HttpServer,
-  HttpClientRequest,
-} from "effect/http";
-import { ChildProcessSpawner } from "effect/process";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as HttpRouter from "effect/http/HttpRouter";
+import * as HttpServer from "effect/http/HttpServer";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as TestClock from "effect/testing/TestClock";
 import { it } from "@effect/vitest";
 import * as DesktopConfig from "../app/DesktopConfig.ts";

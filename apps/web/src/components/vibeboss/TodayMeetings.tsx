@@ -1,4 +1,5 @@
-import type { EnvironmentId, VibeBossTodayMeeting, VibeBossTodayTier } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossTodayMeeting, VibeBossTodayTier } from "@t3tools/contracts/vibebossToday";
 import { T, useGT } from "gt-react";
 import {
   BookmarkIcon,

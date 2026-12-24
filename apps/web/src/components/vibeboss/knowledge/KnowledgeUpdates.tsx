@@ -1,12 +1,12 @@
 // VibeBoss: knowledge update records — batches, their items, and one item's before and after.
 import { useAtomValue } from "@effect/atom-react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   KnowledgeChangeDetail,
   KnowledgePointFields,
-  KnowledgeUpdates as KnowledgeUpdatesPage,
   KnowledgeUpdatesInput,
-} from "@t3tools/contracts";
+  KnowledgeUpdates as KnowledgeUpdatesPage,
+} from "@t3tools/contracts/vibebossKnowledge";
 import { T, useGT } from "gt-react";
 import { ArrowLeftIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";

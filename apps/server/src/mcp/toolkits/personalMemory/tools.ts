@@ -1,17 +1,20 @@
 // VibeBoss: the main agent keeps the user's personal memory current through this tool, so each
 // change is checked, logged and synced into every agent's rule file. Members get a refusal.
-import { MemoryProposePending, OrchestratorMcpFailure } from "@t3tools/contracts";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { MemoryProposePending } from "@t3tools/contracts/vibebossMemoryProposal";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import { McpSchema, Tool, Toolkit } from "effect/ai";
+import * as McpSchema from "effect/ai/McpSchema";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 
-import * as Projects from "../../../project/ProjectService.ts";
-import * as Settings from "../../../serverSettings.ts";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as ServerConfig from "../../../config.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
+import * as Projects from "../../../project/ProjectService.ts";
 import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
+import * as Settings from "../../../serverSettings.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 
 const base = {

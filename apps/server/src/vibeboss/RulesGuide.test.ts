@@ -1,42 +1,39 @@
-import { expect, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import {
-  ProviderInstanceId,
-  EnvironmentId,
-  ThreadId,
-  type ServerProvider,
-  type VibeBossConfig,
-} from "@t3tools/contracts";
+import { expect, it } from "@effect/vitest";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { VibeBossConfig } from "@t3tools/contracts/vibeboss";
+import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
-import * as SqlClient from "effect/sql/SqlClient";
-import * as Drafts from "./RuleDrafts.ts";
-import { recoverLegacyDrafts } from "./VibeBossLegacyProposalRecovery.ts";
+import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
+import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
-import * as Providers from "../provider/ProviderRegistry.ts";
-import * as Access from "../mcp/McpToolAccess.ts";
-import * as TasteHandlers from "../mcp/toolkits/taste/handlers.ts";
-import { TasteToolkit } from "../mcp/toolkits/taste/tools.ts";
-import { PersonalMemoryToolkit } from "../mcp/toolkits/personalMemory/tools.ts";
-import * as PersonalHandlers from "../mcp/toolkits/personalMemory/handlers.ts";
-import { confirmRuleDraft } from "./ConfirmRuleDraft.ts";
-import { ruleLead } from "../mcp/toolkits/ruleLead.ts";
+import * as TestClock from "effect/testing/TestClock";
+import * as Config from "../config.ts";
 import * as Invocation from "../mcp/McpInvocationContext.ts";
 import { liveThreadShell } from "../mcp/McpToolAccess.testkit.ts";
+import * as Access from "../mcp/McpToolAccess.ts";
+import * as PersonalHandlers from "../mcp/toolkits/personalMemory/handlers.ts";
+import { PersonalMemoryToolkit } from "../mcp/toolkits/personalMemory/tools.ts";
+import { ruleLead } from "../mcp/toolkits/ruleLead.ts";
+import * as TasteHandlers from "../mcp/toolkits/taste/handlers.ts";
+import { TasteToolkit } from "../mcp/toolkits/taste/tools.ts";
 import * as Threads from "../orchestration-v2/ThreadManagementService.ts";
-import * as TestClock from "effect/testing/TestClock";
+import * as Providers from "../provider/ProviderRegistry.ts";
+import { confirmRuleDraft } from "./ConfirmRuleDraft.ts";
 import * as Personal from "./PersonalMemory.ts";
-import * as Path from "effect/Path";
-import * as Config from "../config.ts";
-import * as Rules from "./VibeBoss.ts";
+import * as Drafts from "./RuleDrafts.ts";
 import * as Guide from "./RulesGuide.ts";
 import * as Versions from "./RulesVersions.ts";
 import * as Workflow from "./RuleWorkflow.ts";
 import { PREFIX } from "./TastePrompts.ts";
+import * as Rules from "./VibeBoss.ts";
+import { recoverLegacyDrafts } from "./VibeBossLegacyProposalRecovery.ts";
 
 const initial: VibeBossConfig = {
   version: 2,

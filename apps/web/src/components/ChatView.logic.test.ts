@@ -1,8 +1,41 @@
-import { deriveRevertTurnCountByUserMessageId } from "../session-logic";
+import {
+  ensureInlineContextReferences,
+  formatInlineContextReference,
+} from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import {
+  deriveWorkflowGroups,
+  projectedSubagentsToRuntime,
+} from "@t3tools/client-runtime/state/subagentRuntime";
 import { findRevertCheckpoint } from "@t3tools/client-runtime/state/thread-checkpoints";
 import { rewindFileRestore } from "@t3tools/client-runtime/state/thread-repositories";
-import { rewindToMessage } from "./chat/chatViewSend";
-import * as session from "../state/session";
+import {
+  CheckpointId,
+  CheckpointScopeId,
+  CommandId,
+  ContextHandoffId,
+  EnvironmentId,
+  MessageId,
+  NodeId,
+  ProjectId,
+  ProviderSessionId,
+  ProviderThreadId,
+  RunId,
+  ThreadId,
+  TurnItemId,
+} from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2Subagent } from "@t3tools/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import {
+  environmentContextRecord,
+  threadContextRecord,
+} from "@t3tools/shared/composerContextReferences";
+import * as DateTime from "effect/DateTime";
+import * as Option from "effect/Option";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { useComposerDraftStore } from "../composerDraftStore";
 import {
   environmentContextReference,
   responseContextRecord,
@@ -11,72 +44,39 @@ import {
   terminalContextRecord,
   threadContextReference,
 } from "../lib/composerContextRecords";
+import { deriveProviderInstanceEntries } from "../providerInstances";
+import { appAtomRegistry } from "../rpc/atomRegistry";
+import { deriveRevertTurnCountByUserMessageId } from "../session-logic";
+import * as session from "../state/session";
+import { environmentThreadDetails } from "../state/threads";
+import { makeThreadFixture, makeThreadProjectionFixture } from "../test-fixtures";
+import type { Thread } from "../types";
 import {
-  environmentContextRecord,
-  threadContextRecord,
-} from "@t3tools/shared/composerContextReferences";
-import {
-  planComposerTurn,
+  createLocalDispatchSnapshot,
   deriveAvailableRevertTurnCounts,
+  deriveLockedProvider,
+  getAntigravitySendBlockReason,
+  hasServerAcknowledgedLocalDispatch,
   hasThreadStartCheckpoint,
-  snapshotComposerSend,
+  peekRememberedThreadTimeline,
+  planComposerTurn,
+  rememberReadyThreadTimeline,
+  resetHeldThreadTimeline,
+  resolveComposerProviderSelection,
   resolveProactiveSubagentsOfferRevision,
   resolveProactiveTurnDiffRevision,
+  resolveThreadErrorBanner,
+  resolveThreadSwitchTimeline,
+  snapshotComposerSend,
+  waitForRevertedMessage,
 } from "./ChatView.logic";
+import { rewindToMessage } from "./chat/chatViewSend";
 import {
   deriveProactiveSubagentsKey,
   reconcileProjectedSubagent,
   resolvePanelSubagentStopTarget,
   resolvePanelWorkflowRows,
 } from "./chat/threadSubagentsPanel.logic";
-import { NodeId, TurnItemId, type OrchestrationV2Subagent } from "@t3tools/contracts";
-import {
-  deriveWorkflowGroups,
-  projectedSubagentsToRuntime,
-} from "@t3tools/client-runtime/state/subagentRuntime";
-import * as DateTime from "effect/DateTime";
-import { resolveThreadErrorBanner } from "./ChatView.logic";
-import { ProviderDriverKind, type ServerProvider } from "@t3tools/contracts";
-import { deriveProviderInstanceEntries } from "../providerInstances";
-import {
-  ensureInlineContextReferences,
-  formatInlineContextReference,
-} from "@t3tools/client-runtime/composer-editor/inline-context-references";
-import {
-  CheckpointId,
-  CheckpointScopeId,
-  ContextHandoffId,
-  CommandId,
-  EnvironmentId,
-  MessageId,
-  ProjectId,
-  ProviderInstanceId,
-  ProviderSessionId,
-  ProviderThreadId,
-  ThreadId,
-  RunId,
-} from "@t3tools/contracts";
-import * as Option from "effect/Option";
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import { AsyncResult, Atom } from "effect/reactivity";
-import { appAtomRegistry } from "../rpc/atomRegistry";
-import { environmentThreadDetails } from "../state/threads";
-
-import type { Thread } from "../types";
-import { useComposerDraftStore } from "../composerDraftStore";
-import { makeThreadFixture, makeThreadProjectionFixture } from "../test-fixtures";
-import {
-  getAntigravitySendBlockReason,
-  resolveComposerProviderSelection,
-  peekRememberedThreadTimeline,
-  rememberReadyThreadTimeline,
-  resetHeldThreadTimeline,
-  resolveThreadSwitchTimeline,
-  createLocalDispatchSnapshot,
-  deriveLockedProvider,
-  hasServerAcknowledgedLocalDispatch,
-  waitForRevertedMessage,
-} from "./ChatView.logic";
 
 const environmentId = EnvironmentId.make("environment-local");
 const projectId = ProjectId.make("project-1");

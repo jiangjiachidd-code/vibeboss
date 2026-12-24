@@ -11,14 +11,14 @@ import type {
   EgressProxyHop,
   EgressRouteCheck,
   EgressService,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossClaudeEgress";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
-import * as Random from "effect/Random";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
+import * as Random from "effect/Random";
 
 export interface HttpAnswer {
   readonly status: number;

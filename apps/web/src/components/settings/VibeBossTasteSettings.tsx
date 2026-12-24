@@ -1,15 +1,13 @@
-import {
-  type EnvironmentId,
-  isSecretReference,
-  type JudgeTest,
-  type ProviderInstanceId,
-  type SecretReference,
-  VibeBossJudgeModel,
-} from "@t3tools/contracts";
-import { T, useGT, useMessages } from "gt-react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { SecretReference } from "@t3tools/contracts/secretReference";
+import { VibeBossJudgeModel } from "@t3tools/contracts/settings";
+import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
+import type { JudgeTest } from "@t3tools/contracts/vibebossTaste";
+import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { useNavigate } from "@tanstack/react-router";
+import { T, useGT, useMessages } from "gt-react";
 import { useState, type ReactNode } from "react";
 
 import { useEnvironmentSettings, useUpdateEnvironmentSettings } from "../../hooks/useSettings";

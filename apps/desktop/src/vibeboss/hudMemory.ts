@@ -1,5 +1,5 @@
 // oxlint-disable effecttsgo/global-random, effecttsgo/global-date -- Runs in the sandboxed HUD preload, which has no Effect runtime.
-import type { VibeBossHudRow, VibeBossHudSnapshot } from "@t3tools/contracts";
+import type { VibeBossHudRow, VibeBossHudSnapshot } from "@t3tools/contracts/vibebossHud";
 
 type MemoryItem = NonNullable<VibeBossHudRow["memoryItems"]>[number];
 

@@ -1,28 +1,30 @@
+import { useAuth } from "@clerk/react";
 import {
   backgroundCompactionDescription,
   managedCapabilityDenial,
 } from "@t3tools/client-runtime/contract-labels";
-import { useAuth } from "@clerk/react";
-import { Link } from "@tanstack/react-router";
-import { TriangleAlertIcon, XIcon } from "lucide-react";
 import {
   DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT,
   MAX_WORKFLOW_SKIPPED_RUNS_KEPT,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/settings";
+import { Link } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
-
+import { TriangleAlertIcon, XIcon } from "lucide-react";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
-import { VIBEBOSS_HIDDEN_SETTING_ROWS } from "~/vibeboss";
 import {
   updateClientSettings,
   useClientSettings,
   useClientSettingsHydrationStatus,
 } from "~/hooks/useSettings";
+import { firstManagedDenial, usePrimaryManagedPolicy } from "~/state/managedPolicy";
+import { threadPopoutsSupported } from "~/threadPopoutStore";
+import { VIBEBOSS_HIDDEN_SETTING_ROWS } from "~/vibeboss";
 import { useT3ConnectAuthPrompt } from "../clerk/useT3ConnectAuthPrompt";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "../ui/alert";
 import { Button } from "../ui/button";
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "../ui/number-field";
 import { Switch } from "../ui/switch";
+import { ProactiveVisualsRow } from "../vibeboss/ProactiveVisualsRow";
 import { commitNumberFieldOnEnter } from "./commitNumberFieldOnEnter";
 import { ScopedSwitch } from "./ScopedSwitch";
 import {
@@ -31,16 +33,13 @@ import {
   SettingsRow,
   SettingsSection,
 } from "./settingsLayout";
+import { useOptionalSettingsScope, useSettingsScope } from "./SettingsScopeContext";
 import { useSearchableSetting } from "./settingsSearch";
 import {
   useScopedSettings,
   useScopedSettingsMixed,
   useUpdateScopedSettings,
 } from "./useScopedSettings";
-import { useOptionalSettingsScope, useSettingsScope } from "./SettingsScopeContext";
-import { firstManagedDenial, usePrimaryManagedPolicy } from "~/state/managedPolicy";
-import { threadPopoutsSupported } from "~/threadPopoutStore";
-import { ProactiveVisualsRow } from "../vibeboss/ProactiveVisualsRow";
 
 export function LabsSettingsPanel() {
   const gt = useGT();
@@ -64,8 +63,6 @@ export function LabsSettingsPanel() {
         )}
         <BackgroundCompactionRow />
         <ProactiveVisualsRow />
-        <McpGatewayRow />
-        {VIBEBOSS_HIDDEN_SETTING_ROWS.has("simlock-hosts") ? null : <SimlockHostsRow />}
         <FastWorktreeCheckoutRow />
         <DeleteOldToolCallsRow />
       </SettingsSection>
@@ -403,71 +400,6 @@ function BackgroundCompactionRow() {
             updateSettings({ backgroundCompactionEnabled: Boolean(checked) })
           }
           aria-label={gt`Background compaction`}
-        />
-      }
-    />
-  );
-}
-
-function McpGatewayRow() {
-  const searchableSetting = useSearchableSetting();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const gt = useGT();
-  return (
-    <SettingsRow
-      serverScoped
-      {...searchableSetting("mcp-gateway-beta")}
-      settingKeys={["mcpGatewayEnabled"]}
-      description={gt`VibeBoss handles HTTP MCP sign-in. Sign in again here if you signed in elsewhere. Once VibeBoss knows the tools, Claude starts command servers on first use. Changes apply when the agent restarts.`}
-      control={
-        <ScopedSwitch
-          settingKeys={["mcpGatewayEnabled"]}
-          checked={settings.mcpGatewayEnabled}
-          onCheckedChange={(checked) => updateSettings({ mcpGatewayEnabled: Boolean(checked) })}
-          aria-label={gt`MCP gateway`}
-        />
-      }
-    />
-  );
-}
-
-function SimlockHostsRow() {
-  const searchableSetting = useSearchableSetting();
-  const settings = useScopedSettings();
-  const updateSettings = useUpdateScopedSettings();
-  const gt = useGT();
-  return (
-    <SettingsRow
-      serverScoped
-      {...searchableSetting("simlock-hosts")}
-      settingKeys={["simlockDeviceHostsEnabled"]}
-      description={
-        <T>
-          Let the Device panel lease simulators and emulators from your own{" "}
-          <a
-            href="https://incubator.callstack.com/simlock/"
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-2"
-          >
-            Simlock
-          </a>{" "}
-          pool, added in{" "}
-          <Link to="/settings/devices" className="underline underline-offset-2">
-            Devices
-          </Link>
-          . An alpha that may change or break. VibeBoss never installs Simlock.
-        </T>
-      }
-      control={
-        <ScopedSwitch
-          settingKeys={["simlockDeviceHostsEnabled"]}
-          checked={settings.simlockDeviceHostsEnabled}
-          onCheckedChange={(checked) =>
-            updateSettings({ simlockDeviceHostsEnabled: Boolean(checked) })
-          }
-          aria-label={gt`Simlock device hosts`}
         />
       }
     />

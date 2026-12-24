@@ -106,7 +106,7 @@ export const checkCodexGenerationEgress = Effect.fn("VibeBossEgress.checkCodexGe
       ? { url: "https://api.openai.com" }
       : yield* (
           helper
-            ? helper.withClient(input, read)
+            ? helper.withClient(input, ({ client }) => read(client))
             : withCodexAppServerClient(input).pipe(Effect.flatMap(({ client }) => read(client)))
         ).pipe(
           Effect.timeout(GENERATION_READ_TIMEOUT),

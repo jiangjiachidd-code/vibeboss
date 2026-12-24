@@ -1,7 +1,7 @@
-import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
 import { RegistryContext, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
+import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -10,24 +10,24 @@ import {
   allWorkflowRunNodes,
   groupWorkflowRuns,
   listedWorkflowRuns,
+  withWorkflowRun,
   workflowResultLines,
   workflowRunInvolves,
   workflowRunLists,
   type WorkflowQuestionChoice,
   type WorkflowRunNode,
-  withWorkflowRun,
 } from "@t3tools/client-runtime/workflows";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { VIBEBOSS_USER_GUIDE_URL } from "@t3tools/shared/vibebossRelease";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
-  EnvironmentId,
-  ThreadId,
+  WorkflowRequestError,
   type WorkflowRunReference,
   type WorkflowRunSubject,
-  WorkflowRequestError,
   type WorkflowStep,
-} from "@t3tools/contracts";
-import { useMessages, part, plural, T, useGT, Var } from "gt-react";
+} from "@t3tools/contracts/workflow";
+import { VIBEBOSS_USER_GUIDE_URL } from "@t3tools/shared/vibebossRelease";
+import * as Schema from "effect/Schema";
+import * as Atom from "effect/reactivity/Atom";
+import { part, plural, T, useGT, useMessages, Var } from "gt-react";
 import {
   ArrowLeftIcon,
   CheckIcon,
@@ -38,7 +38,6 @@ import {
   WorkflowIcon,
 } from "lucide-react";
 import { useContext, useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
-
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useNowMinute } from "../../hooks/useNowMinute";
@@ -46,7 +45,6 @@ import { useStableCallback } from "../../hooks/useStableCallback";
 import { resolveShortcutCommand } from "../../keybindings";
 import { latinLetterKey } from "../../lib/surfaceShortcutKey";
 import { cn, isMacPlatform } from "../../lib/utils";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { useEnvironmentQuery } from "../../state/query";
 import { primaryServerKeybindingsAtom, serverEnvironment } from "../../state/server";
@@ -54,21 +52,19 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { textDirection } from "../../textDirection";
 import ChatMarkdown from "../ChatMarkdown";
 import { threadShortcutContext } from "../Sidebar.logic";
+import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Kbd } from "../ui/kbd";
-import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import { ScrollArea } from "../ui/scroll-area";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { Spinner } from "../ui/spinner";
 import { Textarea } from "../ui/textarea";
-import type { WorkflowPaneTab } from "./workflowPane.logic";
 import {
   useOpenReferencePage,
   WorkflowReferenceChip,
   WorkflowReferencePanel,
 } from "./WorkflowReferences";
-import WorkflowThreadPane from "./WorkflowThreadPane";
 import {
   RelativeLabel,
   WorkflowChip,
@@ -76,6 +72,7 @@ import {
   type WorkflowThreadTarget,
 } from "./WorkflowRunFeed";
 import { useWorkflowRunPhase, WORKFLOW_TONE_TEXT, WorkflowRunTrack } from "./WorkflowRunProgress";
+import WorkflowThreadPane from "./WorkflowThreadPane";
 import { WorkflowsEmpty } from "./WorkflowsEmpty";
 import {
   workflowInboxLinks,
@@ -91,6 +88,7 @@ import {
   type WorkflowInboxLinks,
   type WorkflowInboxRow,
 } from "./workflowInbox.logic";
+import type { WorkflowPaneTab } from "./workflowPane.logic";
 
 const isWorkflowRequestError = Schema.is(WorkflowRequestError);
 

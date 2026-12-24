@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossReviewModel } from "@t3tools/contracts/vibeboss";
 import type {
-  EnvironmentId,
   VibeBossKnowledgeCloudLibrary,
   VibeBossKnowledgeDoc,
   VibeBossKnowledgeLogEntry,
   VibeBossKnowledgeState,
-  VibeBossReviewModel,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossKnowledge";
 import { T, useGT, Var } from "gt-react";
 import {
   ChevronDownIcon,
@@ -27,8 +27,8 @@ import { usePrimaryEnvironmentId } from "../../state/environments";
 import { useEnvironmentQuery } from "../../state/query";
 import { shellEnvironment } from "../../state/shell";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { formatDateTimeTimestamp } from "../../timestampFormat";
 import { vibeBossEnvironment } from "../../state/vibeboss";
+import { formatDateTimeTimestamp } from "../../timestampFormat";
 import {
   bumpKnowledgeRecords,
   setKnowledgePage,
@@ -48,19 +48,19 @@ import { Input } from "../ui/input";
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "../ui/popover";
 import { Spinner } from "../ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
-import { type CloudPage, KnowledgeCloudPages, KnowledgeCloudTab } from "./KnowledgeCloud";
-import { KnowledgeGraphPage } from "./KnowledgeGraph";
-import { KnowledgeList } from "./KnowledgeList";
-import { KnowledgeOverview } from "./KnowledgeOverview";
 import { KnowledgePager, KnowledgePageStatus } from "./knowledge/KnowledgePageItems";
 import {
   KnowledgeUpdateSheet,
   KnowledgeUpdatesTable,
   useKnowledgeOverview,
-  useRefreshOnKnowledgeUpdates,
   useOrganizeKnowledgeNow,
+  useRefreshOnKnowledgeUpdates,
 } from "./knowledge/KnowledgeUpdates";
 import { useKnowledgeDocuments, useKnowledgeOffset } from "./knowledge/useKnowledgeDocuments";
+import { type CloudPage, KnowledgeCloudPages, KnowledgeCloudTab } from "./KnowledgeCloud";
+import { KnowledgeGraphPage } from "./KnowledgeGraph";
+import { KnowledgeList } from "./KnowledgeList";
+import { KnowledgeOverview } from "./KnowledgeOverview";
 import { ReviewModelFields } from "./ReviewModelFields";
 import { useKnowledgeConversation } from "./useKnowledgeConversation";
 import { VibeBossPage } from "./VibeBossShared";

@@ -1,11 +1,12 @@
 // oxlint-disable effecttsgo/node-builtin-import -- retain the identity and mode of the registered file during replacement.
-import * as NodeFSP from "node:fs/promises";
-import * as NodeFS from "node:fs";
-import * as NodePath from "node:path";
-import * as NodeCrypto from "node:crypto";
-import { ProjectId, VibeBossError } from "@t3tools/contracts";
-import * as Schema from "effect/Schema";
+import { ProjectId } from "@t3tools/contracts/baseSchemas";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
+import * as NodeCrypto from "node:crypto";
+import * as NodeFS from "node:fs";
+import * as NodeFSP from "node:fs/promises";
+import * as NodePath from "node:path";
 
 export const RegisteredMemoryFile = Schema.Struct({
   path: Schema.String,

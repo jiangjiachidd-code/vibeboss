@@ -4,7 +4,7 @@ import * as Path from "effect/Path";
 import * as Option from "effect/Option";
 import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
-import type { SqlError } from "effect/sql/SqlError";
+import type * as SqlError from "effect/sql/SqlError";
 
 import { tokenize } from "../KnowledgeIndex.ts";
 import { GENERATED_DIR } from "../KnowledgeNaming.ts";
@@ -124,7 +124,7 @@ export function topicReferences(
 // A pending batch hides all its files until recovery verifies every write.
 export const rebuild = Effect.fn("VibeBossKnowledgeFiles.rebuild")(function* (
   folder: string,
-  commit?: Effect.Effect<void, SqlError, SqlClient.SqlClient>,
+  commit?: Effect.Effect<void, SqlError.SqlError, SqlClient.SqlClient>,
 ) {
   const sql = yield* SqlClient.SqlClient;
   const { root, key: library } = yield* identifyLibrary(folder);

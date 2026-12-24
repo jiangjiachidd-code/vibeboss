@@ -1,13 +1,13 @@
 import { expect, it } from "@effect/vitest";
 import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
-import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
-import * as Fiber from "effect/Fiber";
+import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
-import { TestClock } from "effect/testing";
+import * as Fiber from "effect/Fiber";
+import * as TestClock from "effect/testing/TestClock";
+import { describe } from "vite-plus/test";
 import { codexEgressTarget } from "./CodexRoute.ts";
 import { prepareRoute } from "./NetworkEgress.ts";
-import { describe } from "vite-plus/test";
 
 import {
   type Fetcher,

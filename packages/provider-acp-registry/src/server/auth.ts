@@ -1,11 +1,8 @@
 import { agentEnvironment, leaseEgress } from "@t3tools/shared/VibeBossEgress";
 import { isDoubaoAcpCommand } from "@t3tools/shared/VibeBossDoubao";
 import { graphemePrefix } from "@t3tools/shared/graphemes";
-import {
-  ProviderSetupError,
-  type ProviderAuthMethod,
-  type ProviderInstanceId,
-} from "@t3tools/contracts";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthMethod } from "@t3tools/contracts/providerSetup";
 import type { AcpRegistrySettings } from "../settings.ts";
 import * as NodeUtil from "node:util";
 import * as Cause from "effect/Cause";

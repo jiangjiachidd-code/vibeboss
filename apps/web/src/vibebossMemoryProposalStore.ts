@@ -1,7 +1,8 @@
 // VibeBoss: the memory proposal a thread's right panel previews, and the newest card each click
 // answered with. The card, the panel and the menu-bar HUD share them, so a click in one shows in
 // the others before the timeline catches up.
-import type { EnvironmentId, MemoryProposal, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { MemoryProposal } from "@t3tools/contracts/vibebossMemoryProposal";
 import { create } from "zustand";
 
 export interface MemoryProposalTarget {

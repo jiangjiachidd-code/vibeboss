@@ -1,29 +1,28 @@
-import { leaseEgress, PinnedEgress } from "@t3tools/shared/VibeBossEgress";
-import { ensureServiceEgress } from "../../vibeboss/ClaudeEgress.ts";
+import { ANTIGRAVITY_DEFAULT_MODEL } from "@t3tools/contracts/model";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ProviderSetupError } from "@t3tools/contracts/providerSetup";
+import type { ServerProviderModel } from "@t3tools/contracts/server";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
 import {
-  ANTIGRAVITY_DEFAULT_MODEL,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ModelSelection,
-  type ProviderSetupError,
-  type ServerProviderModel,
-} from "@t3tools/contracts";
+  makeAcpAdapter,
+  type AcpAdapterFlavor,
+  type AcpAdapterRuntimeInput,
+} from "@t3tools/provider-acp/server/adapter";
+import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@t3tools/provider-core/server/runtimeInstructions";
 import type { SelfInvocation } from "@t3tools/shared/nodeRuntime";
+import { leaseEgress, PinnedEgress } from "@t3tools/shared/VibeBossEgress";
+import * as EffectAcpErrors from "effect-acp/errors";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
-import * as FileSystem from "effect/FileSystem";
-import * as Path from "effect/Path";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
-import * as Semaphore from "effect/Semaphore";
+import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
 import * as Scope from "effect/Scope";
-import * as EffectAcpErrors from "effect-acp/errors";
-
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@t3tools/provider-core/server/runtimeInstructions";
-import type { AntigravityAuth } from "../../provider/AntigravityAuth.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+import * as Semaphore from "effect/Semaphore";
 import {
   antigravityAppendsSystemPrompt,
   antigravityPermissionDisposition,
@@ -33,8 +32,8 @@ import {
   applyAntigravityAcpModelSelection,
   buildAntigravityPrompt,
   legacyAntigravityFamily,
-  type AntigravityAcpRuntimeInput,
   waitForAntigravityProfileMcpServers,
+  type AntigravityAcpRuntimeInput,
 } from "../../provider/acp/AntigravityAcpSupport.ts";
 import {
   ANTIGRAVITY_SUBAGENT_BATCH_TITLE,
@@ -48,18 +47,21 @@ import {
   readAntigravitySubagentTranscript,
 } from "../../provider/acp/AntigravityChildWork.ts";
 import { readAntigravityClientTextFile } from "../../provider/acp/AntigravityClientFiles.ts";
-import { antigravitySessionBelongsToOtherWorkspace } from "../../provider/acp/AntigravitySessionFiles.ts";
-import { watchAntigravityPromptOutcome } from "../../provider/acp/AntigravityTurnOutcome.ts";
+import { AntigravityProviderCapabilities } from "../../provider/acp/AntigravityConfig.ts";
+import {
+  antigravityPromptFailure,
+  diagnoseAntigravityExit,
+} from "../../provider/acp/AntigravityPromptFailure.ts";
 import {
   antigravityApprovalOptions,
   antigravityApprovalPresentation,
   antigravityChildToolSessionId,
+  antigravityCommandOutlivesPrompt,
+  antigravitySubagentOutput,
   antigravitySwarmAddChildSessionId,
   antigravitySwarmAddModel,
   antigravityToolMayChangeOutlivingSubagents,
   antigravityToolOutlivesPrompt,
-  antigravityCommandOutlivesPrompt,
-  antigravitySubagentOutput,
   classifyAntigravitySubagentToolCall,
   createAntigravityPromptSteerBoundary,
   extractAntigravityElicitationForm,
@@ -70,18 +72,11 @@ import {
   makeAntigravityUserInputResponse,
   normalizeAntigravityToolCall,
 } from "../../provider/acp/AntigravityProtocol.ts";
-import {
-  antigravityPromptFailure,
-  diagnoseAntigravityExit,
-} from "../../provider/acp/AntigravityPromptFailure.ts";
+import { antigravitySessionBelongsToOtherWorkspace } from "../../provider/acp/AntigravitySessionFiles.ts";
+import { watchAntigravityPromptOutcome } from "../../provider/acp/AntigravityTurnOutcome.ts";
+import type { AntigravityAuth } from "../../provider/AntigravityAuth.ts";
 import { isAntigravitySignInRequiredError } from "../../provider/antigravityAuthSupport.ts";
-import {
-  makeAcpAdapter,
-  type AcpAdapterFlavor,
-  type AcpAdapterRuntimeInput,
-} from "@t3tools/provider-acp/server/adapter";
-
-import { AntigravityProviderCapabilities } from "../../provider/acp/AntigravityConfig.ts";
+import { ensureServiceEgress } from "../../vibeboss/ClaudeEgress.ts";
 
 const ANTIGRAVITY_IDLE_TIMEOUT_MS = 30 * 60_000;
 const ANTIGRAVITY_PROVIDER = ProviderDriverKind.make("antigravity");
@@ -130,6 +125,7 @@ function subagentModelSelection(
 export interface AntigravityAdapterOptions {
   readonly instanceId: ProviderInstanceId;
   readonly selfInvocation: SelfInvocation;
+  readonly environment?: NodeJS.ProcessEnv;
   readonly makeRuntime: (
     input: AntigravityAdapterRuntimeInput,
   ) => Effect.Effect<
@@ -581,6 +577,7 @@ export const makeAntigravityAdapter = Effect.fn("makeAntigravityAdapter")(functi
     instanceId: options.instanceId,
     flavor: makeAntigravityAcpAdapterFlavor({ ...options, ...services }),
     selfInvocation: options.selfInvocation,
+    ...(options.environment === undefined ? {} : { environment: options.environment }),
     ...(options.nativeLogging === undefined ? {} : { nativeLogging: options.nativeLogging }),
     ...(options.continuationRequests === undefined
       ? {}

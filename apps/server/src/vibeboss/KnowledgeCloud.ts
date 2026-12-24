@@ -1,6 +1,7 @@
 // VibeBoss: cloud knowledge sources used beside the local folder. VibeBoss never reads them; agents
 // reach them with their own MCP tools. A source is a link the user pasted, or a library listed by an
 // installed knowledge plugin: a manifest that teaches agents one service's tools.
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import type {
   VibeBossKnowledgeCloudCatalogInput,
   VibeBossKnowledgeCloudCatalogResult,
@@ -9,11 +10,8 @@ import type {
   VibeBossKnowledgeCloudSaveInput,
   VibeBossKnowledgeCloudState,
   VibeBossKnowledgePlugin,
-} from "@t3tools/contracts";
-import {
-  VibeBossError,
-  VibeBossKnowledgeCloudLibrary as CloudLibrarySchema,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossKnowledge";
+import { VibeBossKnowledgeCloudLibrary as CloudLibrarySchema } from "@t3tools/contracts/vibebossKnowledge";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

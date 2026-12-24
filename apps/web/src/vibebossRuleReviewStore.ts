@@ -1,7 +1,7 @@
 // VibeBoss: the Rules page's check and unsaved edits live outside the page, so leaving the page,
 // reloading, or restarting keeps the findings and the accepted edits. A check still running is not
 // kept across a reload; its answer would have nowhere to go.
-import type { VibeBossRuleReview, VibeBossState } from "@t3tools/contracts";
+import type { VibeBossRuleReview, VibeBossState } from "@t3tools/contracts/vibeboss";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

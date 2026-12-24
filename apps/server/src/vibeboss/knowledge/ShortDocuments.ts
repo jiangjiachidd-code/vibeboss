@@ -1,4 +1,7 @@
-import { type KnowledgePointFields, type VibeBossKnowledgeState } from "@t3tools/contracts";
+import type {
+  KnowledgePointFields,
+  VibeBossKnowledgeState,
+} from "@t3tools/contracts/vibebossKnowledge";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -11,8 +14,8 @@ import { supportsBody } from "../KnowledgeText.ts";
 import { confirms } from "./Confirmation.ts";
 import { type Ask, extract, type Proposal, type Source } from "./DocumentChunks.ts";
 import {
-  type Header,
   digest,
+  type Header,
   parseGenerated,
   plainBody,
   renderGenerated,

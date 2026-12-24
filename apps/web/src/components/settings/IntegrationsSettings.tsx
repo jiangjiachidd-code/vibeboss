@@ -1,83 +1,80 @@
 import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
-import { DeviceHostUpdates } from "../device/DeviceHostUpdates";
-import { DeviceToolVersions } from "../device/DeviceToolVersions";
-import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
-import { ScopedSwitch } from "./ScopedSwitch";
-import { DeviceSourcesSettings } from "./DeviceSourcesSettings";
+import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
-  AuthSettingsWriteScope,
   BrowserImportFailureReason,
+  type BrowserImportSource,
+} from "@t3tools/contracts/browserImport";
+import {
   BROWSER_PROFILE_MAX_COUNT,
-  type BrowserLinkTarget,
-  type BrowserProfile,
-  BrowserSearchEngine,
-  BROWSER_CUSTOM_SEARCH_URL_MAX_LENGTH,
-  type EnvironmentId,
   BROWSER_PROFILE_NAME_MAX_LENGTH,
-  BROWSER_RECORDING_FRAME_RATES,
-  DEFAULT_BROWSER_AUTO_SHOW_FLOATING_PREVIEW,
-  DEFAULT_BROWSER_FILE_LINK_TARGET,
   DEFAULT_BROWSER_PROFILE_ID,
-  DEFAULT_BROWSER_LINK_TARGET,
+  findBrowserProfile,
+  isBuiltInBrowserProfileId,
+  resolveBrowserProfiles,
+  type BrowserProfile,
+} from "@t3tools/contracts/browserProfile";
+import {
+  BROWSER_RECORDING_FRAME_RATES,
   DEFAULT_BROWSER_RECORDING_FRAME_RATE,
-  DEFAULT_BROWSER_SEARCH_ENGINE,
-  DEFAULT_BROWSER_VIEWPORT,
   DEFAULT_PREVIEW_APPEARANCE,
   DEFAULT_PREVIEW_ZOOM_FACTOR,
-  DEFAULT_SERVER_SETTINGS,
   FILL_PREVIEW_VIEWPORT,
   PREVIEW_VIEWPORT_MAX_AREA,
   PREVIEW_VIEWPORT_MAX_DIMENSION,
   PREVIEW_VIEWPORT_MIN_DIMENSION,
   PREVIEW_ZOOM_LEVELS,
-  findBrowserProfile,
-  isBuiltInBrowserProfileId,
-  resolveBrowserProfiles,
-  type BrowserImportSource,
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
-} from "@t3tools/contracts";
-import { usePrimaryManagedPolicy } from "~/state/managedPolicy";
+} from "@t3tools/contracts/preview";
+import {
+  BROWSER_CUSTOM_SEARCH_URL_MAX_LENGTH,
+  BrowserSearchEngine,
+  DEFAULT_BROWSER_AUTO_SHOW_FLOATING_PREVIEW,
+  DEFAULT_BROWSER_FILE_LINK_TARGET,
+  DEFAULT_BROWSER_LINK_TARGET,
+  DEFAULT_BROWSER_SEARCH_ENGINE,
+  DEFAULT_BROWSER_VIEWPORT,
+  DEFAULT_SERVER_SETTINGS,
+  type BrowserLinkTarget,
+} from "@t3tools/contracts/settings";
 import { isValidSearchUrlTemplate } from "@t3tools/shared/preview";
 import { PREVIEW_VIEWPORT_PRESETS } from "@t3tools/shared/previewViewport";
-import { MoreVertical, Plus as PlusIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
-import { useRef, useState } from "react";
 import { getMessages, msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
-import { type MessageResolver } from "../../i18n/messages";
-
+import { MoreVertical, Plus as PlusIcon } from "lucide-react";
+import { useRef, useState } from "react";
 import { ScreenRotationIcon } from "~/browser/ScreenRotationIcon";
 import { resolveEnvironmentOptionLabel } from "~/components/BranchToolbar.logic";
-import { previewBridge } from "~/components/preview/previewBridge";
-import { cn, randomUUID } from "~/lib/utils";
-import { useEnvironments, usePrimaryEnvironment } from "~/state/environments";
-import { deviceEnvironment, useDeviceState } from "~/state/device";
-import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
-import { useAtomCommand } from "~/state/use-atom-command";
-import { formatEnvironmentQueryError } from "~/state/query";
-import { previewEnvironment } from "~/state/preview";
-import { useServerConfigs } from "~/state/entities";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import {
   AgentDeviceSetupStatus,
-  DeviceHubSetupStatus,
   deviceHubReadiness,
+  DeviceHubSetupStatus,
 } from "~/components/device/DeviceSetup";
-import { isElectron } from "../../env";
-
-import { Badge } from "../ui/badge";
+import { previewBridge } from "~/components/preview/previewBridge";
 import {
-  Menu,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuItem,
-  MenuPopup,
-  MenuSeparator,
-  MenuTrigger,
-} from "../ui/menu";
+  getClientSettings,
+  persistClientSettingsUpdate,
+  useClientSettings,
+  useClientSettingsHydrated,
+  useUpdatePrimarySettings,
+} from "~/hooks/useSettings";
+import { cn, randomUUID } from "~/lib/utils";
 import { readLocalApi } from "~/localApi";
-
-import { toastManager } from "../ui/toast";
+import { deviceEnvironment, useDeviceState } from "~/state/device";
+import { useServerConfigs } from "~/state/entities";
+import { useEnvironments, usePrimaryEnvironment } from "~/state/environments";
+import { usePrimaryManagedPolicy } from "~/state/managedPolicy";
+import { previewEnvironment } from "~/state/preview";
+import { formatEnvironmentQueryError } from "~/state/query";
+import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
+import { useAtomCommand } from "~/state/use-atom-command";
+import { VIBEBOSS_HIDDEN_SETTING_ROWS } from "~/vibeboss";
+import { isElectron } from "../../env";
+import type { MessageResolver } from "../../i18n/messages";
+import { DeviceHostUpdates } from "../device/DeviceHostUpdates";
+import { DeviceToolVersions } from "../device/DeviceToolVersions";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -87,8 +84,18 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
 } from "../ui/alert-dialog";
+import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { DraftInput } from "../ui/draft-input";
+import {
+  Menu,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuSeparator,
+  MenuTrigger,
+} from "../ui/menu";
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "../ui/number-field";
 import {
   Select,
@@ -99,29 +106,25 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Switch } from "../ui/switch";
+import { toastManager } from "../ui/toast";
+import { AdvancedSettings } from "./AdvancedSettings";
+import { BrowserImportWizard, type WizardTarget } from "./BrowserImportWizard";
+import type { ImportOutcome } from "./browserImportWizard.logic";
+import { commitNumberFieldOnEnter } from "./commitNumberFieldOnEnter";
+import { DeviceSourcesSettings } from "./DeviceSourcesSettings";
+import { ScopedSwitch } from "./ScopedSwitch";
 import {
-  getClientSettings,
-  persistClientSettingsUpdate,
-  useClientSettings,
-  useClientSettingsHydrated,
-  useUpdatePrimarySettings,
-} from "~/hooks/useSettings";
-
-import {
-  SettingsUnavailableGroup,
   SettingResetButton,
   SettingsPageContainer,
   SettingsRow,
   SettingsSection,
+  SettingsUnavailableGroup,
 } from "./settingsLayout";
-import { useSearchableSetting } from "./settingsSearch";
-import { AdvancedSettings } from "./AdvancedSettings";
-import { commitNumberFieldOnEnter } from "./commitNumberFieldOnEnter";
 import { useSettingsScope } from "./SettingsScopeContext";
-import { BrowserImportWizard, type WizardTarget } from "./BrowserImportWizard";
-import type { ImportOutcome } from "./browserImportWizard.logic";
-import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { useSearchableSetting } from "./settingsSearch";
+import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
 
 const FILL_VALUE = "fill";
 const RESPONSIVE_VALUE = "responsive";
@@ -937,7 +940,9 @@ function DeviceIntegrationSettings() {
       </SettingsSection>
       <DeviceSourcesSettings
         supportsEas={state.supportsEasHosts === true}
-        supportsSimlock={state.supportsSimlockHosts === true}
+        supportsSimlock={
+          !VIBEBOSS_HIDDEN_SETTING_ROWS.has("simlock-hosts") && state.supportsSimlockHosts === true
+        }
       />
     </>
   );

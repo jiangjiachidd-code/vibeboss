@@ -1,18 +1,20 @@
 import { assert, expect, it } from "@effect/vitest";
-import { DEFAULT_SERVER_SETTINGS, RunId, ThreadId, VibeBossError } from "@t3tools/contracts";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import { RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
+import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as TestClock from "effect/testing/TestClock";
-import { ensureVibeBossSchema } from "./VibeBossSchema.ts";
 import * as Links from "./TasteLinks.ts";
-import * as Store from "./TasteStore.ts";
 import { backfillQuestions } from "./TasteQuestions.ts";
 import * as Recall from "./TasteRecall.ts";
+import * as Store from "./TasteStore.ts";
 import { classifyPending, settle } from "./TasteWorker.ts";
+import { ensureVibeBossSchema } from "./VibeBossSchema.ts";
 
 const services = Layer.merge(
   NodeSqliteClient.layer({ filename: ":memory:" }),

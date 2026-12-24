@@ -1,22 +1,19 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
 import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
 import {
   isAtomCommandInterrupted,
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
 import {
   AgentSessionSource,
-  AuthOrchestrationOperateScope,
-  CommandId,
-  ProviderDriverKind,
-  withProviderUsageAccess,
   type AgentSessionProjectCandidate,
-  type EnvironmentId,
-  type ProjectId,
-  type ScopedProjectRef,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+} from "@t3tools/contracts/agentSessions";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { CommandId, type EnvironmentId, type ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@t3tools/contracts/environment";
+import { ProviderDriverKind, withProviderUsageAccess } from "@t3tools/contracts/providerInstance";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, part, plural, T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { ChevronRightIcon, FolderSearchIcon } from "lucide-react";
 import { useContext, useEffect, useRef, useState } from "react";
@@ -26,8 +23,8 @@ import { cn, newProjectId } from "../../lib/utils";
 import { agentSessionImport, agentSessionScan } from "../../state/agentSessions";
 import { readProjects, useProjects } from "../../state/entities";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
-import { formatEnvironmentQueryError } from "../../state/query";
 import { projectEnvironment } from "../../state/projects";
+import { formatEnvironmentQueryError } from "../../state/query";
 import { environmentProvidersIgnoringCheckedAtAtom, serverEnvironment } from "../../state/server";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";

@@ -1,5 +1,5 @@
+import { RunId } from "@t3tools/contracts/baseSchemas";
 import { mSource } from "gt-react";
-import { RunId } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { TimelineEntry } from "../../session-logic";

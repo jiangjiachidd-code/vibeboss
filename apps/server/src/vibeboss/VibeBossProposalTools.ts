@@ -1,25 +1,22 @@
 // oxlint-disable effecttsgo/node-builtin-import -- stable trace identifiers.
-import * as NodeCrypto from "node:crypto";
-import {
-  type MemoryPropose,
-  type MemoryProposal,
-  type RulesRestore,
-  isDelegatedAppThread,
-} from "@t3tools/contracts";
+import { isDelegatedAppThread } from "@t3tools/contracts/orchestrationV2";
+import type { MemoryProposal, MemoryPropose } from "@t3tools/contracts/vibebossMemoryProposal";
+import type { RulesRestore } from "@t3tools/contracts/vibebossTaste";
 import * as Effect from "effect/Effect";
+import * as NodeCrypto from "node:crypto";
+import * as Config from "../config.ts";
 import * as Invocation from "../mcp/McpInvocationContext.ts";
 import * as Threads from "../orchestration-v2/ThreadManagementService.ts";
-import * as Config from "../config.ts";
-import * as Rules from "./VibeBoss.ts";
-import * as Guide from "./RulesGuide.ts";
-import * as Drafts from "./RuleDrafts.ts";
-import * as Versions from "./RulesVersions.ts";
+import * as Settings from "../serverSettings.ts";
 import * as Memory from "./PersonalMemory.ts";
-import * as Proposals from "./VibeBossMemoryProposals.ts";
+import * as Drafts from "./RuleDrafts.ts";
+import * as Guide from "./RulesGuide.ts";
+import * as Versions from "./RulesVersions.ts";
 import * as Recall from "./TasteRecall.ts";
+import * as Rules from "./VibeBoss.ts";
+import * as Proposals from "./VibeBossMemoryProposals.ts";
 import type * as Pitfall from "./VibeBossProposalPitfall.ts";
 import type { Origin } from "./VibeBossProposalTargets.ts";
-import * as Settings from "../serverSettings.ts";
 
 const caller = Effect.fn("MemoryProposal.caller")(function* (lead: boolean) {
   const scope = yield* Invocation.McpInvocationContext;

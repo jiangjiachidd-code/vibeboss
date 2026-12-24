@@ -1,33 +1,29 @@
 // oxlint-disable effecttsgo/node-builtin-import -- stable revisions and project log IDs.
-import * as NodeCrypto from "node:crypto";
-import {
-  VibeBossError,
-  type MemoryProposalItem,
-  type MemoryProposalAction,
-  type MemoryProposalOperation,
-  type MemoryProposalPreview,
-  type ProjectId,
-  type ThreadId,
-  type RunId,
-  type NodeId,
-  type VibeBossMember,
-} from "@t3tools/contracts";
+import type { NodeId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { VibeBossError, type VibeBossMember } from "@t3tools/contracts/vibeboss";
+import type {
+  MemoryProposalAction,
+  MemoryProposalItem,
+  MemoryProposalOperation,
+  MemoryProposalPreview,
+} from "@t3tools/contracts/vibebossMemoryProposal";
+import { diffLines } from "diff";
 import * as Effect from "effect/Effect";
 import type * as SqlClient from "effect/sql/SqlClient";
-import type { SqlError } from "effect/sql/SqlError";
+import type * as SqlError from "effect/sql/SqlError";
+import * as NodeCrypto from "node:crypto";
+import { roster, textChanges } from "./HistoryChanges.ts";
 import * as Rules from "./VibeBoss.ts";
-import * as File from "./VibeBossProposalFile.ts";
 import * as Config from "./VibeBossProposalConfig.ts";
-import * as Project from "./VibeBossProposalProject.ts";
+import * as File from "./VibeBossProposalFile.ts";
 import * as Pitfall from "./VibeBossProposalPitfall.ts";
-import { diffLines } from "diff";
-import { textChanges, roster } from "./HistoryChanges.ts";
+import * as Project from "./VibeBossProposalProject.ts";
 
 export interface WriteIntent {
   action: typeof MemoryProposalAction.Type;
   resume: boolean;
   requestId: string;
-  saveIntent: Effect.Effect<void, SqlError, SqlClient.SqlClient>;
+  saveIntent: Effect.Effect<void, SqlError.SqlError, SqlClient.SqlClient>;
 }
 export interface Origin {
   threadId: ThreadId;

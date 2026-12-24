@@ -7,7 +7,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { FetchHttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import { configureEgressGuard, invalidateClaudeEgress } from "../ClaudeEgress.ts";
 import { checkCodexClientEgress, checkCodexGenerationEgress } from "../CodexEgress.ts";
 import { prepareRoute, start } from "../NetworkEgress.ts";

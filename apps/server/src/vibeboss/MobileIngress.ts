@@ -1,5 +1,5 @@
 import { isPrivateNetworkHost } from "@t3tools/shared/hostClassification";
-import type { HttpServerRequest } from "effect/http";
+import type * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as Option from "effect/Option";
 import { requestUrl } from "../requestUrl.ts";
 

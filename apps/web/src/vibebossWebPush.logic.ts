@@ -1,4 +1,4 @@
-import type { WebPushSubscription } from "@t3tools/contracts";
+import type { WebPushSubscription } from "@t3tools/contracts/vibebossWebPush";
 
 export const WEB_PUSH_SERVICE_WORKER_URL = "/vibeboss-push-sw.js";
 export const WEB_PUSH_OPEN_MESSAGE = "vibeboss-push-open";

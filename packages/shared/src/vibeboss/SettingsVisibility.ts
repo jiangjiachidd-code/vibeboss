@@ -10,6 +10,7 @@ export const VIBEBOSS_HIDDEN_SETTING_ROWS: ReadonlySet<string> = new Set([
   "telemetry",
   "telemetry-export",
   "simlock-hosts",
+  "connect-device-approval",
   "agent-feedback",
   "cli-command",
   ...(!VIBEBOSS_MOBILE_DOWNLOAD_URL ? ["mobile-app"] : []),

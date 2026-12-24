@@ -2,7 +2,7 @@
 // current.md to what still holds and names finished tasks. It never touches decisions or project
 // specs, and what leaves current.md is appended to the archive rather than dropped. The whole
 // tidy is one logged change, so it can be undone like any other.
-import { VibeBossError } from "@t3tools/contracts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

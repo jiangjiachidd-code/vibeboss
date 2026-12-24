@@ -1,4 +1,4 @@
-import type { VibeBossConfig, VibeBossSaveConfigInput } from "@t3tools/contracts";
+import type { VibeBossConfig, VibeBossSaveConfigInput } from "@t3tools/contracts/vibeboss";
 
 /**
  * Unsaved Rules page edits, one draft per field; each agent's rules are their own field. A draft

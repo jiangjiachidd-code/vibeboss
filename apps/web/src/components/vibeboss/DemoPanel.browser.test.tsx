@@ -1,23 +1,20 @@
 import { RegistryContext } from "@effect/atom-react";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import {
-  AuthFilesystemReadScope,
-  type AuthSessionState,
-  EnvironmentId,
-  ThreadId,
-  type ServerConfig,
-  type VibeBossDemoSnapshot,
-  type VibeBossDemoVersion,
-} from "@t3tools/contracts";
+import { AuthFilesystemReadScope, type AuthSessionState } from "@t3tools/contracts/auth";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ServerConfig } from "@t3tools/contracts/server";
+import type { VibeBossDemoSnapshot, VibeBossDemoVersion } from "@t3tools/contracts/vibebossDemo";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { Atom, AsyncResult, AtomRegistry } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
-import { render } from "../../../test/render";
 import { environmentSession } from "~/state/session";
 import { vibeBossEnvironment } from "~/state/vibeboss";
+import { render } from "../../../test/render";
 import { DemoPanel } from "./DemoPanel";
 import { DemoVersionsButton } from "./DemoVersionsButton";
 

@@ -5,37 +5,39 @@
 // oxlint-disable effecttsgo/node-builtin-import -- ids for log entries.
 import * as NodeCrypto from "node:crypto";
 
+import type { ServerProvider } from "@t3tools/contracts/server";
 import {
-  type ServerProvider,
-  type VibeBossSaveConfigInput,
   VibeBossError,
-  type PersonalRestoreInput,
-  type PersonalHistoryInput,
+  type VibeBossConfig,
   type VibeBossPersonalMemoryResolvePreviewInput,
   type VibeBossPersonalMemoryRun,
   type VibeBossPersonalMemoryRunMode,
   type VibeBossPersonalMemoryState,
-  type VibeBossConfig,
-  type TasteEntry,
-} from "@t3tools/contracts";
+  type VibeBossSaveConfigInput,
+} from "@t3tools/contracts/vibeboss";
+import type {
+  PersonalHistoryInput,
+  PersonalRestoreInput,
+} from "@t3tools/contracts/vibebossHistory";
+import type { TasteEntry } from "@t3tools/contracts/vibebossTaste";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import * as Facts from "./PersonalMemoryFacts.ts";
-import * as Tidy from "./PersonalMemoryTidy.ts";
-import * as Drafts from "./RuleDrafts.ts";
-import { historyChanges } from "./HistoryChanges.ts";
-import * as History from "./PersonalMemoryHistory.ts";
-import type { Change } from "./PersonalMemoryHistory.ts";
-export { diffLines } from "./PersonalMemoryHistory.ts";
-import { configVersion, restoreRevision, serialized } from "./RulesVersions.ts";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
+import { historyChanges } from "./HistoryChanges.ts";
+import * as Facts from "./PersonalMemoryFacts.ts";
+import type { Change } from "./PersonalMemoryHistory.ts";
+import * as History from "./PersonalMemoryHistory.ts";
+import * as Tidy from "./PersonalMemoryTidy.ts";
+import * as Drafts from "./RuleDrafts.ts";
+import { configVersion, restoreRevision, serialized } from "./RulesVersions.ts";
+export { diffLines } from "./PersonalMemoryHistory.ts";
 
 import * as ServerConfig from "../config.ts";
-import * as VibeBoss from "./VibeBoss.ts";
 import * as TasteStore from "./TasteStore.ts";
+import * as VibeBoss from "./VibeBoss.ts";
 import { ownerMessageFilter } from "./ownerMessages.ts";
 
 export const HARD_LIMIT = 16000;

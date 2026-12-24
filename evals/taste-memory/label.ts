@@ -1,6 +1,6 @@
 // oxlint-disable effecttsgo/node-builtin-import -- give each reviewer a separate local packet.
+import { TASTE_SCENES, isTasteScene, type TasteScene } from "@t3tools/contracts/vibebossTaste";
 import * as NodePath from "node:path";
-import { TASTE_SCENES, isTasteScene, type TasteScene } from "@t3tools/contracts";
 import type { Dataset } from "./replay.ts";
 import { read, save } from "./sample.ts";
 

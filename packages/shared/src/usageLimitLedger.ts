@@ -1,17 +1,17 @@
-import type { ServerProviderUsageWindow } from "@t3tools/contracts";
+import type { ServerProviderUsageWindow } from "@t3tools/contracts/providerUsageLimits";
 import {
   antigravityWindowGroup,
   displayLimitWindows,
   limitPlanWeights,
-  type LimitAccount,
-  type LimitPool,
-  type LimitPoolMember,
-  type LimitPoolWindow,
   paceOf,
   paceRemainingPercent,
   remainingPercent,
   resetMillis,
   usageWindowExpired,
+  type LimitAccount,
+  type LimitPool,
+  type LimitPoolMember,
+  type LimitPoolWindow,
 } from "./usageLimits.ts";
 
 const isScoped = (window: ServerProviderUsageWindow) =>

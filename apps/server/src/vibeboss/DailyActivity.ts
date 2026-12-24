@@ -1,7 +1,8 @@
-import { beijingActivityDay, type OrchestrationV2Command } from "@t3tools/contracts";
+import type { OrchestrationV2Command } from "@t3tools/contracts/orchestrationV2";
+import { beijingActivityDay } from "@t3tools/contracts/vibeboss";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
-import type { HttpServerRequest } from "effect/http";
+import type * as HttpServerRequest from "effect/http/HttpServerRequest";
 import { inferDeviceType } from "../auth/utils.ts";
 import type { makeMobileIngress } from "./MobileIngress.ts";
 

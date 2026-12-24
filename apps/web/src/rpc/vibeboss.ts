@@ -13,4 +13,4 @@ export type {
   VibeBossTodayGroupSummary,
   VibeBossTodayGroupReading,
   VibeBossTodayGroupRow,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";

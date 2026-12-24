@@ -1,14 +1,12 @@
+import type { ProviderMentionSkill } from "@t3tools/client-runtime/providerSkills";
 import {
   OrchestrationV2ThreadProjection,
-  type DemoLayout,
   type OrchestrationV2TurnItem,
-  type SlotStatus,
-  type VibeBossDemoVersion,
-} from "@t3tools/contracts";
-import type { ProviderMentionSkill } from "@t3tools/client-runtime/providerSkills";
+} from "@t3tools/contracts/orchestrationV2";
+import type { DemoLayout, SlotStatus, VibeBossDemoVersion } from "@t3tools/contracts/vibebossDemo";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 
 import type { TurnItemSource } from "../../chat/timelineRowContext";
 

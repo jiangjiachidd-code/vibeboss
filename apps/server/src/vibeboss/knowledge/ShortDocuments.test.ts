@@ -1,12 +1,9 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import {
-  DEFAULT_SERVER_SETTINGS,
-  ProviderInstanceId,
-  KnowledgeUpdates,
-  KnowledgeChangeDetail,
-  VibeBossError,
-} from "@t3tools/contracts";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import { KnowledgeChangeDetail, KnowledgeUpdates } from "@t3tools/contracts/vibebossKnowledge";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -14,17 +11,17 @@ import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
-import { TestClock } from "effect/testing";
+import * as TestClock from "effect/testing/TestClock";
 
 import { textPdf } from "../../../testkit/KnowledgePdf.ts";
 import * as ServerConfig from "../../config.ts";
 import * as Knowledge from "../Knowledge.ts";
+import { readDocument, searchPassages } from "../KnowledgeSearch.ts";
 import { memoryModelAsk } from "../ProjectMemoryTidyWorker.ts";
-import { searchPassages, readDocument } from "../KnowledgeSearch.ts";
-import { documentChunks } from "./DocumentChunks.ts";
-import { rebuild } from "./GeneratedIndex.ts";
 import { ensureVibeBossSchema } from "../VibeBossSchema.ts";
+import { documentChunks } from "./DocumentChunks.ts";
 import { parseGenerated } from "./GeneratedFormat.ts";
+import { rebuild } from "./GeneratedIndex.ts";
 import { recover } from "./GeneratedJournal.ts";
 import { editPoint, getChange, listUpdates, undoChange } from "./PointHistory.ts";
 import { split, withPending } from "./ShortDocuments.ts";

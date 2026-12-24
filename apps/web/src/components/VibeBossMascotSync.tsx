@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { ServerSettings } from "@t3tools/contracts";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import * as Schema from "effect/Schema";
 import { useEffect, useEffectEvent, useRef } from "react";
 
-import { useUpdatePrimarySettings } from "../hooks/useSettings";
 import { readLocalStorageValue, writeLocalStorageValue } from "../hooks/useLocalStorage";
+import { useUpdatePrimarySettings } from "../hooks/useSettings";
 import { usePrimaryEnvironment } from "../state/environments";
 import { primaryServerConfigAtom } from "../state/server";
 import {

@@ -2,14 +2,14 @@
 // runs the fixed fetch, then writes the report from facts in a tool-free prompt. One report per
 // local day, kept as `insights/<date>.json`.
 // oxlint-disable effecttsgo/global-date, effecttsgo/global-date-in-effect -- the report follows the machine's local day and clock.
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import {
-  VibeBossError,
   VibeBossTodayInsight,
   VibeBossTodayMeeting,
   VibeBossTodayTodo,
-  type VibeBossTodayInsightSchedule,
   type VibeBossTodayInsights,
-} from "@t3tools/contracts";
+  type VibeBossTodayInsightSchedule,
+} from "@t3tools/contracts/vibebossToday";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
@@ -19,12 +19,10 @@ import * as Schema from "effect/Schema";
 import type * as ServerConfig from "../../config.ts";
 import type * as ServerSettings from "../../serverSettings.ts";
 import * as LarkAgent from "./LarkAgent.ts";
-import { fingerprint, validPosition, validWindow } from "./TodayCheckpoint.ts";
-import { restoreReport } from "./TodayMessageIds.ts";
-import { filterFacts } from "./TodayGroups.ts";
-import * as Doubao from "./TodayDoubao.ts";
 import * as Today from "./Today.ts";
-import * as TodayWake from "./TodayWake.ts";
+import { fingerprint, validPosition, validWindow } from "./TodayCheckpoint.ts";
+import * as Doubao from "./TodayDoubao.ts";
+import { filterFacts } from "./TodayGroups.ts";
 import {
   buildInsight,
   compute,
@@ -38,13 +36,15 @@ import {
 } from "./TodayInsightLogic.ts";
 import {
   Facts,
-  type FactMessage,
   fittingCount,
   humanMessages,
   localDate,
   localIso,
   windowStart,
+  type FactMessage,
 } from "./TodayLogic.ts";
+import { restoreReport } from "./TodayMessageIds.ts";
+import * as TodayWake from "./TodayWake.ts";
 
 const DAY_MS = 86_400_000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

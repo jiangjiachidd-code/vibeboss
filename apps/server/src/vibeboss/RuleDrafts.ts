@@ -1,14 +1,14 @@
 // oxlint-disable effecttsgo/node-builtin-import -- stable per-thread identifiers.
-import * as NodeCrypto from "node:crypto";
-export { textChanges, roster } from "./HistoryChanges.ts";
-import { VibeBossMember } from "@t3tools/contracts";
+import { VibeBossMember } from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
+import * as NodeCrypto from "node:crypto";
 import { boundDynamicValue } from "../orchestration-v2/WireProjection.ts";
-import * as Rules from "./VibeBoss.ts";
 import * as Versions from "./RulesVersions.ts";
+import * as Rules from "./VibeBoss.ts";
+export { roster, textChanges } from "./HistoryChanges.ts";
 
 // Both kinds replace the same per-thread slot, including sessions originally created by the guide.
 export const guideFile = Effect.fn("RulesGuide.file")(function* (id: string) {

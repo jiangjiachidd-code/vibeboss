@@ -1,17 +1,18 @@
 import { useAtomValue } from "@effect/atom-react";
 import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
+import { AuthFilesystemReadScope } from "@t3tools/contracts/auth";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import {
-  AuthFilesystemReadScope,
   demoStatusPath,
   parseDemoStatus,
   sameDemoSlots,
   sameDemoSnapshot,
   VIBEBOSS_DEMO_SLOTS,
-  type ScopedThreadRef,
   type SlotStatus,
   type VibeBossDemoSnapshot,
-} from "@t3tools/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+} from "@t3tools/contracts/vibebossDemo";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useEffect, useState } from "react";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";

@@ -1,8 +1,13 @@
 // VibeBoss: after a memory card writes, undoes or redoes an item, the pages showing where it landed
 // read again. Their queries keep a cached answer for a while, so "View" would otherwise open the
 // rules, personal memory, pitfall memory or project memory as they were before the write.
-import type { EnvironmentId, MemoryProposal, MemoryProposalResult } from "@t3tools/contracts";
-import type { Atom, AtomRegistry } from "effect/reactivity";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type {
+  MemoryProposal,
+  MemoryProposalResult,
+} from "@t3tools/contracts/vibebossMemoryProposal";
+import type * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { vibeBossEnvironment } from "./state/vibeboss";
 

@@ -1,11 +1,11 @@
 import type {
-  VibeBossTodayState,
   VibeBossTodayAttentionReason,
   VibeBossTodayAttentionTodo,
   VibeBossTodayMeetings,
   VibeBossTodaySnooze,
+  VibeBossTodayState,
   VibeBossTodayTodo,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";
 import { msg, part, plural } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

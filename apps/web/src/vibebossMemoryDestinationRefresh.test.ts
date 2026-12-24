@@ -1,9 +1,6 @@
-import {
-  EnvironmentId,
-  type MemoryProposal,
-  memoryProposalExamples,
-  ProjectId,
-} from "@t3tools/contracts";
+import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { MemoryProposal } from "@t3tools/contracts/vibebossMemoryProposal";
+import { memoryProposalExamples } from "@t3tools/contracts/vibebossMemoryProposal.examples";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 vi.mock("./state/vibeboss", () => ({ vibeBossEnvironment: {} }));

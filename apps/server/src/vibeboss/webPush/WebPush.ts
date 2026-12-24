@@ -1,24 +1,24 @@
+import { AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
+import type { AuthSessionId } from "@t3tools/contracts/baseSchemas";
 import {
-  AuthOrchestrationReadScope,
-  type AuthSessionId,
   WebPushEndpoint,
   WebPushPayload,
   type WebPushSubscription,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossWebPush";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
+import * as FiberMap from "effect/FiberMap";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
 import type * as SqlError from "effect/sql/SqlError";
-import * as FiberMap from "effect/FiberMap";
-import { loadUndici } from "../../outboundHttp.ts";
 import webPush from "web-push";
 import * as ServerSecretStore from "../../auth/ServerSecretStore.ts";
 import * as SessionStore from "../../auth/SessionStore.ts";
+import { loadUndici } from "../../outboundHttp.ts";
 import * as AuthSessions from "../../persistence/AuthSessions.ts";
 
 const secretName = "vibeboss-web-push-vapid";

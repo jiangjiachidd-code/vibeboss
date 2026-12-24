@@ -1,6 +1,6 @@
 import { useBroadcastMode } from "~/hooks/useBroadcastMode";
 import { reportClientError } from "~/lib/clientErrorReporting";
-import { type ServerLifecycleWelcomePayload } from "@t3tools/contracts";
+import type { ServerLifecycleWelcomePayload } from "@t3tools/contracts/server";
 import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
 import {
   Outlet,
@@ -221,7 +221,9 @@ function RootRouteBranch() {
       <ThreadHandoffDialogHost />
       <ThreadWorkspaceDialogHost />
       <ProjectCloneToastCoordinator />
-      <ConnectDeviceApprovalCoordinator />
+      {!VIBEBOSS_HIDDEN_SETTING_ROWS.has("connect-device-approval") && (
+        <ConnectDeviceApprovalCoordinator />
+      )}
       {isElectron && !VIBEBOSS_HIDDEN_SETTING_ROWS.has("host-request-notifications") ? (
         <DesktopHostRequestNotice />
       ) : null}

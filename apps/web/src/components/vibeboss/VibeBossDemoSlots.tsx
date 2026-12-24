@@ -6,10 +6,10 @@ import {
   type DemoStatus,
   type SlotStatus,
   type VibeBossDemoVersion,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossDemo";
 import { useGT } from "gt-react";
 import { Bot, XIcon } from "lucide-react";
-import { type DragEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
 
 import { GlyphBackground } from "~/components/animate-ui/backgrounds/glyph";
 import { AntigravityIcon, ClaudeAI, OpenAI } from "~/components/Icons";

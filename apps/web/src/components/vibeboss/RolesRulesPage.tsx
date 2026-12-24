@@ -1,41 +1,40 @@
-import {
-  CommandId,
-  type EnvironmentId,
-  type ProviderDriverKind,
-  type VibeBossConfig,
-  type VibeBossReviewModel,
-  type VibeBossRuleSuggestion,
-} from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
+import { CommandId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import type {
+  VibeBossConfig,
+  VibeBossReviewModel,
+  VibeBossRuleSuggestion,
+} from "@t3tools/contracts/vibeboss";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { T, useGT, Var } from "gt-react";
 import { AtSignIcon, CrownIcon, FileTextIcon, HistoryIcon, MessagesSquareIcon } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 
+import { observeResize } from "../../lib/observeResize";
 import { cn, randomUUID } from "../../lib/utils";
+import { usePrimaryEnvironmentId } from "../../state/environments";
+import { environmentPresentations } from "../../state/presentation";
 import { useEnvironmentQuery } from "../../state/query";
-import { buildThreadRouteParams } from "../../threadRoutes";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
+import { buildThreadRouteParams } from "../../threadRoutes";
+import { editsBetween, type ConfigEdits } from "../../vibebossConfigEdits";
+import { applyRuleSuggestion } from "../../vibebossRuleEdits";
+import { setRulesPage, useRulesPageStore } from "../../vibebossRuleReviewStore";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Button } from "../ui/button";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { Switch } from "../ui/switch";
 import { Textarea } from "../ui/textarea";
 import { toastManager } from "../ui/toast";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
-import { applyRuleSuggestion } from "../../vibebossRuleEdits";
-import { editsBetween, type ConfigEdits } from "../../vibebossConfigEdits";
-import { setRulesPage, useRulesPageStore } from "../../vibebossRuleReviewStore";
-import { LeadRulesWorkflow, WorkflowNodeAside } from "./LeadRulesWorkflow";
-import { Switch } from "../ui/switch";
-import { observeResize } from "../../lib/observeResize";
-import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { LeadRulesHistoryAside, useLeadRulesHistory } from "./LeadRulesHistory";
+import { LeadRulesWorkflow, WorkflowNodeAside } from "./LeadRulesWorkflow";
+import { invalidMemberName, RolesSection } from "./RolesSection";
 import { RuleCheckButton } from "./RuleCheckButton";
 import { RuleReviewPanel } from "./RuleReviewPanel";
-import { RolesSection, invalidMemberName } from "./RolesSection";
-import { usePrimaryEnvironmentId } from "../../state/environments";
-import { environmentPresentations } from "../../state/presentation";
 import { useRulesConfig } from "./useRulesConfig";
 import { VibeBossPage } from "./VibeBossShared";
 

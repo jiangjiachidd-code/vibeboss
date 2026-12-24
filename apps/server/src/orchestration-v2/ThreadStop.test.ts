@@ -1,38 +1,33 @@
-import { assert, it } from "@effect/vitest";
-import { vi } from "vite-plus/test";
-import {
-  CommandId,
-  DEFAULT_SERVER_SETTINGS,
-  MessageId,
-  ProjectId,
-  ProviderInstanceId,
-  ThreadId,
-} from "@t3tools/contracts";
-import * as Deferred from "effect/Deferred";
-import * as Ref from "effect/Ref";
-import { FetchHttpClient } from "effect/http";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert, it } from "@effect/vitest";
+import { CommandId, MessageId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
+import * as Ref from "effect/Ref";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as TestClock from "effect/testing/TestClock";
+import { vi } from "vite-plus/test";
 
-import * as Config from "../config.ts";
-import * as PreviewAgentActivity from "../preview/PreviewAgentActivity.ts";
-import * as TasteRecall from "../vibeboss/TasteRecall.ts";
-import * as TasteStore from "../vibeboss/TasteStore.ts";
 import {
   makeCapturingCodexAdapter,
   type CapturedTurn,
 } from "../../testkit/CapturingCodexAdapter.ts";
+import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
+import * as Config from "../config.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import * as Orchestrator from "./Orchestrator.ts";
+import * as PreviewAgentActivity from "../preview/PreviewAgentActivity.ts";
+import * as TasteRecall from "../vibeboss/TasteRecall.ts";
+import * as TasteStore from "../vibeboss/TasteStore.ts";
 import * as EffectWorker from "./EffectWorker.ts";
+import * as Orchestrator from "./Orchestrator.ts";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
-import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
 
 const instanceId = ProviderInstanceId.make("codex");
 const modelSelection = { instanceId, model: "gpt-5.1-codex" };

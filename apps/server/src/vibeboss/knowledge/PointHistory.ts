@@ -1,20 +1,17 @@
-import {
-  type KnowledgeChangeDetail,
-  type KnowledgeChangeInput,
-  type KnowledgeEditInput,
-  type KnowledgeEditTopicInput,
-  type KnowledgeCorrection,
-  type KnowledgeUpdates,
-  type KnowledgeUpdatesInput,
-} from "@t3tools/contracts";
+import type {
+  KnowledgeChangeDetail,
+  KnowledgeChangeInput,
+  KnowledgeCorrection,
+  KnowledgeEditInput,
+  KnowledgeEditTopicInput,
+  KnowledgeUpdates,
+  KnowledgeUpdatesInput,
+} from "@t3tools/contracts/vibebossKnowledge";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { digest, parseGenerated, renderGenerated } from "./GeneratedFormat.ts";
-import { verifyDocument } from "./Inventory.ts";
-import { threadAccess } from "./Seeds.ts";
 import { rebuild } from "./GeneratedIndex.ts";
-import { planTopics } from "./TopicPlan.ts";
 import {
   currentLibrary,
   exclusive,
@@ -25,6 +22,9 @@ import {
   publish,
   resume,
 } from "./GeneratedJournal.ts";
+import { verifyDocument } from "./Inventory.ts";
+import { threadAccess } from "./Seeds.ts";
+import { planTopics } from "./TopicPlan.ts";
 
 type HistoryRow = {
   update_id: string;

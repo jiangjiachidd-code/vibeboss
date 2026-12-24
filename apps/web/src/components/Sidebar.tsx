@@ -1,19 +1,6 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { type M, msg, T, useGT, useMessages, plural, part } from "gt-react";
-import { useSearchQueryHistoryStore } from "../searchQueryHistoryStore";
-import { attachSidebarTree } from "../lib/sidebarTree";
-import { type EnvironmentId, type ScopedProjectRef } from "@t3tools/contracts";
-import {
-  dropThreadContext,
-  endThreadContextDrag,
-  moveThreadContextDrag as moveThreadContextDragGhost,
-} from "./chat/threadContextDrag";
-import { discardComposerDraft } from "../lib/discardComposerDraft";
-import { requestCustomSnooze } from "./customSnoozeDialogStore";
-import { useAtomValue } from "@effect/atom-react";
-import * as Option from "effect/Option";
-import { Atom } from "effect/reactivity";
-import * as Schema from "effect/Schema";
+import { SharedTooltipTrigger } from "./ui/shared-tooltip";
+import { ListFilterIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 import {
   DndContext,
   DragOverlay,
@@ -26,13 +13,36 @@ import {
   type DragStartEvent,
   type Modifier,
 } from "@dnd-kit/core";
-import { SortableContext } from "@dnd-kit/sortable";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
+import { SortableContext } from "@dnd-kit/sortable";
+import { useAtomValue } from "@effect/atom-react";
 import {
-  canSnooze,
-  effectiveSnoozed,
-  threadWokeAt,
-} from "@t3tools/client-runtime/state/thread-settled";
+  parseScopedThreadKey,
+  scopedThreadKey,
+  scopeProjectRef,
+  scopeThreadRef,
+} from "@t3tools/client-runtime/environment";
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import {
+  threadRuntimeCanArchive,
+  type EnvironmentThreadShell,
+} from "@t3tools/client-runtime/state/models";
+import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
+import {
+  pickableProjectGroups,
+  projectDisplayNamesByKey,
+  selectProjectGroupingSettings,
+} from "@t3tools/client-runtime/state/project-grouping";
+import {
+  isAtomCommandInterrupted,
+  settlePromise,
+  squashAtomCommandFailure,
+  type AtomCommandResult,
+} from "@t3tools/client-runtime/state/runtime";
+import {
+  pinnedThreadsByGroup,
+  threadGroupPinTargets,
+} from "@t3tools/client-runtime/state/thread-groups";
 import {
   asLaunchingThread,
   createInboxReturnTracker,
@@ -40,22 +50,16 @@ import {
   isThreadWorking,
 } from "@t3tools/client-runtime/state/thread-inbox";
 import {
+  canLeadThreadList,
   createMemoizedSettledThreadSorter,
   deriveThreadListShelves,
   partitionThreadList,
   PROJECT_FOLDER_PREVIEW_COUNT,
   resolveOlderSettledScopes,
-  canLeadThreadList,
   searchThreadList,
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
 } from "@t3tools/client-runtime/state/thread-list";
-import { activeSortKeys, sortSettledThreads } from "@t3tools/client-runtime/state/thread-sort";
-import {
-  pinnedThreadsByGroup,
-  threadGroupPinTargets,
-} from "@t3tools/client-runtime/state/thread-groups";
-import { sortFolderThreadsByLiveActivity } from "~/vibebossSidebarSort";
 import {
   filterSearchableThreads,
   groupProjectIdsByEnvironment,
@@ -65,27 +69,25 @@ import {
   threadSearchSubject,
   type ShownOrder,
 } from "@t3tools/client-runtime/state/thread-search";
-import { foldSearchQuery, rankMessageMatches } from "@t3tools/shared/paletteSearch";
-import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
-  threadRuntimeCanArchive,
-  type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/models";
-import {
-  parseScopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-  scopedThreadKey,
-} from "@t3tools/client-runtime/environment";
-import {
-  AuthOrchestrationOperateScope,
-  type ContextMenuSource,
-  type ScopedThreadRef,
-  type ThreadGroup,
-  type ThreadId,
-} from "@t3tools/contracts";
+  canSnooze,
+  effectiveSnoozed,
+  threadWokeAt,
+} from "@t3tools/client-runtime/state/thread-settled";
+import { activeSortKeys, sortSettledThreads } from "@t3tools/client-runtime/state/thread-sort";
 import { resolveListedAncestorThreadRef } from "@t3tools/client-runtime/state/threads";
-
+import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { ContextMenuSource } from "@t3tools/contracts/ipc";
+import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
+import { foldSearchQuery, rankMessageMatches } from "@t3tools/shared/paletteSearch";
+import { useMatches, useRouter, type AnyRouter, type HistoryState } from "@tanstack/react-router";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
+import * as Atom from "effect/reactivity/Atom";
+import { msg, part, plural, T, useGT, useMessages, type M } from "gt-react";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import {
   memo,
@@ -101,16 +103,32 @@ import {
 } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { useStore } from "zustand";
-import { type AnyRouter, type HistoryState, useMatches, useRouter } from "@tanstack/react-router";
-
+import { cn, isMacPlatform } from "~/lib/utils";
+import { sortFolderThreadsByLiveActivity } from "~/vibebossSidebarSort";
+import { registerAdvanceToNextThread } from "../advanceToNextThread";
+import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
 import {
-  isAtomCommandInterrupted,
-  settlePromise,
-  squashAtomCommandFailure,
-  type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+  composerDraftHasUserContent,
+  DraftId,
+  useComposerDraftStore,
+  usePromotingDraftThreadKeys,
+} from "../composerDraftStore";
+import { useComposerHandleContext } from "../composerHandleContext";
 import { isElectron } from "../env";
-import { groupIconColor } from "../projectIconColors";
+import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
+import { useHandleNewThread } from "../hooks/useHandleNewThread";
+import { useLocalStorage } from "../hooks/useLocalStorage";
+import { useProjectPin } from "../hooks/useProjectGroupUpdate";
+import { useClientSettings } from "../hooks/useSettings";
+import { useShownThreadRouteTarget } from "../hooks/useShownThreadRouteTarget";
+import { useSidebarProjectGroups } from "../hooks/useSidebarProjectGroups";
+import { useStableCallback } from "../hooks/useStableCallback";
+import {
+  canTurnThreadIntoProject,
+  useMarkThreadVisited,
+  useThreadActions,
+} from "../hooks/useThreadActions";
+import { configuredHostedAppUrl } from "../hostedPairing";
 import {
   resolveShortcutCommand,
   shortcutLabelForCommand,
@@ -118,165 +136,193 @@ import {
   threadJumpIndexFromCommand,
   threadTraversalDirectionFromCommand,
 } from "../keybindings";
-import { isModelPickerOpen } from "../modelPickerVisibility";
-import { isMacPlatform } from "~/lib/utils";
+import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
+import { copyThreadReference } from "../lib/copyThreadReference";
+import { discardComposerDraft } from "../lib/discardComposerDraft";
+import { onNavigationBlocked } from "../lib/navigationBlockers";
+import { readNewThreadProjectRef } from "../lib/newThreadProject";
+import { attachSidebarTree } from "../lib/sidebarTree";
+import { restoreFocusOnThreadReenter } from "../lib/terminalFocus";
 import { readLocalApi } from "../localApi";
-import { configuredHostedAppUrl } from "../hostedPairing";
+import { isModelPickerOpen } from "../modelPickerVisibility";
+import { groupIconColor } from "../projectIconColors";
+import { deriveProviderEntriesByEnvironment } from "../providerInstances";
+import { useRightPanelStore } from "../rightPanelStore";
+import { appAtomRegistry } from "../rpc/atomRegistry";
+import { useSearchQueryHistoryStore } from "../searchQueryHistoryStore";
+import { registerSettleAndAdvance, registerSnoozeAndAdvance } from "../settleAndAdvance";
+import { blockConfirmationShortcut, isInsideKeybindingCapture } from "../shortcuts/dispatcher";
 import { useSidebarPendingFileDropStore } from "../sidebarPendingFileDropStore";
-import { SidebarFolderDrop } from "./sidebar/SidebarFolderDrop";
-import {
-  isSubfolderOfRepositoryGroup,
-  pickableProjectGroups,
-  selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
+  filterSidebarProjectScopeKeysByEnvironment,
+  getSidebarProjectSettingsKey,
   projectGroupsSpanEnvironments,
   resolveSidebarProjectScope,
-  filterSidebarProjectScopeKeysByEnvironment,
   resolveSidebarProjectScopeKey,
-  getSidebarProjectSettingsKey,
   type SidebarProjectSnapshot,
 } from "../sidebarProjectGrouping";
-import { resolveProjectExpanded, useUiStateStore } from "../uiStateStore";
 import {
-  getThreadKeysToDeselectAfterDelete,
-  useThreadSelectionStore,
-} from "../threadSelectionStore";
-import {
-  canTurnThreadIntoProject,
-  useMarkThreadVisited,
-  useThreadActions,
-} from "../hooks/useThreadActions";
-import { useHandleNewThread } from "../hooks/useHandleNewThread";
-import { useProjectPin } from "../hooks/useProjectGroupUpdate";
-import { useSidebarProjectGroups } from "../hooks/useSidebarProjectGroups";
-import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
-import { registerAdvanceToNextThread } from "../advanceToNextThread";
-import { registerSettleAndAdvance, registerSnoozeAndAdvance } from "../settleAndAdvance";
-import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
-import { readNewThreadProjectRef } from "../lib/newThreadProject";
-import { useClientSettings } from "../hooks/useSettings";
-import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
-import { useLocalStorage } from "../hooks/useLocalStorage";
-import {
-  useEnvironmentIdentities,
-  useConnectedEnvironmentIds,
-  useEnvironmentMachines,
-  usePrimaryEnvironmentId,
-} from "../state/environments";
-import {
+  readEnvironmentThreadGroupsEnabled,
   readThreadShell,
   useAllEnvironmentProjectSnapshotsReady,
   useDelegatedUnderParent,
   useProjects,
-  useServerConfigEnvironmentIds,
   useQuietThreadShells,
-  readEnvironmentThreadGroupsEnabled,
+  useServerConfigEnvironmentIds,
 } from "../state/entities";
-import { environmentPresentations } from "../state/presentation";
-import { primaryServerKeybindingsAtom } from "../state/server";
-import { environmentProjects, projectIconFallbacksByKeyAtom } from "../state/projects";
-import { threadEnvironment } from "../state/threads";
+import {
+  useConnectedEnvironmentIds,
+  useEnvironmentIdentities,
+  useEnvironmentMachines,
+  usePrimaryEnvironmentId,
+} from "../state/environments";
 import { useOlderSettledShelf, useOlderSettledShelfGrowth } from "../state/olderSettledShelf";
+import { environmentPresentations } from "../state/presentation";
+import { environmentProjects, projectIconFallbacksByKeyAtom } from "../state/projects";
 import { useThreadSearch } from "../state/queries";
-import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";
+import { primaryServerKeybindingsAtom } from "../state/server";
 import {
   readEnvironmentScope,
   useEnvironmentScope,
   useEnvironmentsWithScope,
 } from "../state/session";
-import { appAtomRegistry } from "../rpc/atomRegistry";
-import { canShareWithGuestAtom } from "./chat/guestShareAvailability";
-import { openGuestShareDialog } from "./chat/guestShareDialogState";
-import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
-import { canMoveThreadWorkspace, openThreadWorkspaceDialog } from "../state/threadWorkspace";
 import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
+import { canMoveThreadWorkspace, openThreadWorkspaceDialog } from "../state/threadWorkspace";
+import { threadEnvironment } from "../state/threads";
+import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
+import { popOutThread } from "../threadPopoutActions";
+import { closeThreadPopout, isThreadPoppedOut, threadPopoutsSupported } from "../threadPopoutStore";
 import {
   buildThreadRouteParams,
   isThreadRoutePathname,
   resolveActiveThreadRouteRef,
   resolveThreadRouteTarget,
 } from "../threadRoutes";
+import {
+  getThreadKeysToDeselectAfterDelete,
+  useThreadSelectionStore,
+} from "../threadSelectionStore";
 import type { SidebarThreadSummary } from "../types";
-import { fullSidebarCardHeightRem, resolveSidebarRowLayout } from "./sidebar/sidebarRowLayout";
-import { cn } from "~/lib/utils";
+import { resolveProjectExpanded, useUiStateStore } from "../uiStateStore";
 import {
-  buildDraftActionMenuItems,
-  buildGroupMenuItems,
-  buildSidebarThreadMenuItems,
-  canMarkLatestRunUnread,
-  joinMenuGroups,
-  isThreadTriageAction,
-  threadActionRequiresOperate,
-} from "./threadActionMenu.logic";
-import { closeThreadPopout, isThreadPoppedOut, threadPopoutsSupported } from "../threadPopoutStore";
-import { popOutThread } from "../threadPopoutActions";
-import {
-  applySidebarThreadDrop,
-  groupSidebarThreadsByProject,
-  sidebarFolderExpansionKeys,
-  buildBulkTitleRegenerationContextMenuItem,
-  buildBulkUnpinContextMenuItem,
-  deleteSelectedThreadEntries,
-  isSidebarNestedLinkClick,
-  isTrailingDoubleClick,
-  orderItemsByPreferredIds,
-  planSidebarGroupMove,
-  threadGroupDestinations,
-  planSidebarThreadDrop,
-  resolveAdjacentThreadId,
-  resolveSidebarSweepKeys,
-  resolveSidebarDropTarget,
-  resolveSidebarDropVerb,
-  resolveSidebarReorderableThreadKeys,
-  shouldCreateNewThreadInCurrentProject,
-  resolveScopedNewThreadProjectRef,
-  shouldNavigateAfterThreadPark,
-  sidebarListItemId,
-  sidebarThreadKeyAtY,
-  useSnoozeWakeClock,
-  threadShortcutContext,
-  useThreadJumpHintsVisible,
-  type SidebarListItem,
-  type SidebarSection,
-} from "./Sidebar.logic";
+  useAllProjectsDefaultOnce,
+  useCollapsedSections,
+  useProjectSections,
+  useSplitByProject,
+  useSplitColumnElement,
+  useSplitThreadTab,
+  useThreadSections,
+  type CustomSection,
+} from "../vibebossSplitView";
 import {
   createSidebarCollisionDetection,
   createSidebarSortingStrategy,
   restrictBelowSidebarLabel,
   restrictCarriedRowsToScrollContent,
 } from "./Sidebar.drag";
-import { SidebarPointerSensor } from "./Sidebar.pointer";
+import {
+  applySidebarThreadDrop,
+  buildBulkTitleRegenerationContextMenuItem,
+  buildBulkUnpinContextMenuItem,
+  deleteSelectedThreadEntries,
+  groupSidebarThreadsByProject,
+  isSidebarNestedLinkClick,
+  isTrailingDoubleClick,
+  orderItemsByPreferredIds,
+  planSidebarGroupMove,
+  planSidebarThreadDrop,
+  resolveAdjacentThreadId,
+  resolveScopedNewThreadProjectRef,
+  resolveSidebarDropTarget,
+  resolveSidebarDropVerb,
+  resolveSidebarReorderableThreadKeys,
+  resolveSidebarSweepKeys,
+  shouldCreateNewThreadInCurrentProject,
+  shouldNavigateAfterThreadPark,
+  sidebarFolderExpansionKeys,
+  sidebarListItemId,
+  sidebarThreadKeyAtY,
+  threadGroupDestinations,
+  threadShortcutContext,
+  useSnoozeWakeClock,
+  useThreadJumpHintsVisible,
+  type SidebarListItem,
+  type SidebarSection,
+} from "./Sidebar.logic";
 import { createSidebarListMotion } from "./Sidebar.motion";
+import { SidebarPointerSensor } from "./Sidebar.pointer";
 import { createSidebarShiftGuard } from "./Sidebar.shiftGuard";
 import { pickSnoozePreset, resolveSnoozePresets, type SnoozePreset } from "./Sidebar.snooze";
-import { deriveProviderEntriesByEnvironment } from "../providerInstances";
-import { useStableCallback } from "../hooks/useStableCallback";
 import {
-  resolveSidebarRouteReveal,
-  type SidebarRouteReveal,
-  useActiveRowReveal,
-} from "./sidebar/routeReveal";
-import { stackedThreadToast, toastManager } from "./ui/toast";
-import { titleRegenerationToast } from "./threadTitleRegenerationToast";
-import { copyThreadReference } from "../lib/copyThreadReference";
-import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
-import { blockConfirmationShortcut, isInsideKeybindingCapture } from "../shortcuts/dispatcher";
-import { Button } from "./ui/button";
-import { SidebarContent, SidebarGroup, useSidebarMobile } from "./ui/sidebar";
+  joinableGroups,
+  openThreadGroupDialog,
+  ungrouped,
+  useSetThreadGroups,
+} from "./ThreadGroupDialog";
+import { canShareWithGuestAtom } from "./chat/guestShareAvailability";
+import { openGuestShareDialog } from "./chat/guestShareDialogState";
 import {
-  restrictToSidebarBounds,
-  SHELF_DOCK_LIST_CLASS_NAME,
-  ShelfDragPreview,
-  shelfDockHeaderClassName,
-  SidebarShelfDock,
-} from "./sidebar/SidebarShelfDock";
+  dropThreadContext,
+  endThreadContextDrag,
+  moveThreadContextDrag as moveThreadContextDragGhost,
+} from "./chat/threadContextDrag";
+import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
+import { requestCustomSnooze } from "./customSnoozeDialogStore";
 import {
   SidebarChromeFooter,
   SidebarChromeHeader,
   SidebarVibeBossNav,
 } from "./sidebar/SidebarChrome";
+import {
+  draftTerminalLabel,
+  SidebarDraftBlock,
+  useDraftTerminalLabels,
+  useSidebarDrafts,
+} from "./sidebar/SidebarDraftBlock";
+import { SidebarFolderDrop } from "./sidebar/SidebarFolderDrop";
+import {
+  SidebarDragBoundary,
+  SidebarSectionHeader,
+  SidebarSectionPlaceholder,
+} from "./sidebar/SidebarListMarkers";
+import {
+  sidebarFolderRowId,
+  SidebarProjectFolderHeader,
+} from "./sidebar/SidebarProjectFolderHeader";
+import { SidebarProjectScopeMenu } from "./sidebar/SidebarProjectScopeMenu";
+import {
+  activeSearchResultIndex,
+  createSearchHighlight,
+  SidebarRecentSearches,
+  SidebarThreadSearchResults,
+} from "./sidebar/SidebarSearchResults";
+import {
+  restrictToSidebarBounds,
+  SHELF_DOCK_LIST_CLASS_NAME,
+  shelfDockHeaderClassName,
+  ShelfDragPreview,
+  SidebarShelfDock,
+} from "./sidebar/SidebarShelfDock";
+import {
+  outlineGroupId,
+  outlineSection,
+  SidebarThreadGroup,
+  useSidebarOutlines,
+} from "./sidebar/SidebarThreadGroup";
+import { SidebarThreadHeader } from "./sidebar/SidebarThreadHeader";
+import {
+  SortableThreadRow,
+  type SidebarProviderEntry,
+  type SidebarSweepAction,
+} from "./sidebar/SidebarThreadRow";
+import {
+  SPLIT_WINDOW_MINIMUM_ROWS,
+  VibeBossSplitThreadViewport,
+  VibeBossSplitThreadWindow,
+  type SplitWindowRow,
+} from "./sidebar/VibeBossSplitThreadWindow";
 import {
   CustomSectionHeader,
   SingleColumnHeading,
@@ -286,79 +332,30 @@ import {
   SplitProjectsHeading,
   SplitTabEmpty,
 } from "./sidebar/VibeBossSplitView";
-import { arrangeListedThreads, useVibeBossThreadClasses } from "./sidebar/useVibeBossSplitThreads";
-import { VibeBossSampleProjectSidebar } from "./vibeboss/sampleProject/VibeBossSampleProjectSidebar";
-import { VibeBossWebPushPrompt } from "./vibeboss/VibeBossWebPushPrompt";
+import { isSidebarUtilityPage } from "./sidebar/mainAppLocation";
 import {
-  SPLIT_WINDOW_MINIMUM_ROWS,
-  VibeBossSplitThreadViewport,
-  VibeBossSplitThreadWindow,
-  type SplitWindowRow,
-} from "./sidebar/VibeBossSplitThreadWindow";
+  resolveSidebarRouteReveal,
+  useActiveRowReveal,
+  type SidebarRouteReveal,
+} from "./sidebar/routeReveal";
+import { fullSidebarCardHeightRem, resolveSidebarRowLayout } from "./sidebar/sidebarRowLayout";
+import { arrangeListedThreads, useVibeBossThreadClasses } from "./sidebar/useVibeBossSplitThreads";
 import { splitStateOnlyDrop } from "./sidebar/vibebossSplitThreads.logic";
 import {
-  type CustomSection,
-  useCollapsedSections,
-  useProjectSections,
-  useSplitByProject,
-  useSplitColumnElement,
-  useAllProjectsDefaultOnce,
-  useSplitThreadTab,
-  useThreadSections,
-} from "../vibebossSplitView";
-import {
-  joinableGroups,
-  openThreadGroupDialog,
-  ungrouped,
-  useSetThreadGroups,
-} from "./ThreadGroupDialog";
-import {
-  outlineGroupId,
-  outlineSection,
-  SidebarThreadGroup,
-  useSidebarOutlines,
-} from "./sidebar/SidebarThreadGroup";
-import { isSidebarUtilityPage } from "./sidebar/mainAppLocation";
-import { onNavigationBlocked } from "../lib/navigationBlockers";
-import { restoreFocusOnThreadReenter } from "../lib/terminalFocus";
-import { SidebarThreadHeader } from "./sidebar/SidebarThreadHeader";
-import { SidebarProjectScopeMenu } from "./sidebar/SidebarProjectScopeMenu";
-import {
-  composerDraftHasUserContent,
-  DraftId,
-  useComposerDraftStore,
-  usePromotingDraftThreadKeys,
-} from "../composerDraftStore";
-import { useComposerHandleContext } from "../composerHandleContext";
-import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
-import { useShownThreadRouteTarget } from "../hooks/useShownThreadRouteTarget";
-import {
-  activeSearchResultIndex,
-  createSearchHighlight,
-  SidebarRecentSearches,
-  SidebarThreadSearchResults,
-} from "./sidebar/SidebarSearchResults";
-import {
-  SortableThreadRow,
-  type SidebarProviderEntry,
-  type SidebarSweepAction,
-} from "./sidebar/SidebarThreadRow";
-import {
-  draftTerminalLabel,
-  SidebarDraftBlock,
-  useDraftTerminalLabels,
-  useSidebarDrafts,
-} from "./sidebar/SidebarDraftBlock";
-import {
-  SidebarProjectFolderHeader,
-  sidebarFolderRowId,
-} from "./sidebar/SidebarProjectFolderHeader";
-import { useRightPanelStore } from "../rightPanelStore";
-import {
-  SidebarDragBoundary,
-  SidebarSectionHeader,
-  SidebarSectionPlaceholder,
-} from "./sidebar/SidebarListMarkers";
+  buildDraftActionMenuItems,
+  buildGroupMenuItems,
+  buildSidebarThreadMenuItems,
+  canMarkLatestRunUnread,
+  isThreadTriageAction,
+  joinMenuGroups,
+  threadActionRequiresOperate,
+} from "./threadActionMenu.logic";
+import { titleRegenerationToast } from "./threadTitleRegenerationToast";
+import { Button } from "./ui/button";
+import { SidebarContent, SidebarGroup, useSidebarMobile } from "./ui/sidebar";
+import { stackedThreadToast, toastManager } from "./ui/toast";
+import { VibeBossWebPushPrompt } from "./vibeboss/VibeBossWebPushPrompt";
+import { VibeBossSampleProjectSidebar } from "./vibeboss/sampleProject/VibeBossSampleProjectSidebar";
 
 declare module "@tanstack/react-router" {
   interface HistoryState {
@@ -1001,19 +998,13 @@ function useSidebarLookups(excludedEnvironmentIds: ReadonlySet<EnvironmentId>) {
   const projectByKey = new Map(
     projects.map((project) => [`${project.environmentId}:${project.id}`, project] as const),
   );
-  const projectDisplayNameByKey = new Map(
-    projectGroups.flatMap((group) =>
-      group.memberProjectRefs.map((ref) => {
-        const key = `${ref.environmentId}:${ref.projectId}` as const;
-        const project = projectByKey.get(key);
-        return [
-          key,
-          project && isSubfolderOfRepositoryGroup(group.projectKey, project)
-            ? project.title
-            : group.displayName,
-        ] as const;
-      }),
-    ),
+  const projectDisplayNameByKey = projectDisplayNamesByKey(
+    projects,
+    projectGroups.map((group) => ({
+      key: group.projectKey,
+      label: group.displayName,
+      memberProjectRefs: group.memberProjectRefs,
+    })),
   );
   return {
     environments,
@@ -1206,6 +1197,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const [optimisticDrop, setOptimisticDrop] = useState<SidebarOptimisticDrop | null>(null);
   const threadSearchInputRef = useRef<HTMLInputElement>(null);
   const clearSearchHistoryRef = useRef<HTMLButtonElement>(null);
+  const projectScopeTriggerRef = useRef<HTMLButtonElement>(null);
   const [searchFocused, setSearchFocused] = useState(false);
   const [threadSearchQuery, setThreadSearchQuery] = useState("");
   const recentSearches = useSearchQueryHistoryStore((state) => state.queries);
@@ -4905,6 +4897,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   };
   const projectScopeMenu = (trigger: "icon" | "title") => (
     <SidebarProjectScopeMenu
+      triggerRef={projectScopeTriggerRef}
       trigger={trigger}
       environments={environments}
       excludedEnvironmentIds={excludedEnvironmentIds}
@@ -4986,6 +4979,34 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 onRangeChange={changeThreadRange}
               />
             )}
+            {splitActive && scopedProjectGroups.length > 0 && !showEmptyState ? (
+              <div className="mt-1 flex px-2">
+                <SharedTooltipTrigger
+                  label={<T>Show all projects</T>}
+                  render={
+                    <Button
+                      variant="outline"
+                      size="xs"
+                      className="max-w-full"
+                      onClick={(event) => {
+                        setProjectScopeKeys([]);
+                        // Clearing unmounts this button; keyboard clicks (detail 0) keep focus in the header.
+                        if (event.detail === 0) projectScopeTriggerRef.current?.focus();
+                      }}
+                    />
+                  }
+                >
+                  <span className="sr-only">
+                    <T>Show all projects</T>
+                  </span>
+                  <ListFilterIcon aria-hidden />
+                  <span className="truncate" dir="auto">
+                    {scopedProjectGroups.map((project) => project.displayName).join(", ")}
+                  </span>
+                  <XIcon aria-hidden />
+                </SharedTooltipTrigger>
+              </div>
+            ) : null}
           </SidebarGroup>
         }
       >

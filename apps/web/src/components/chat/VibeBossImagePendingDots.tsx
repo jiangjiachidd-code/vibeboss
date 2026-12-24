@@ -1,6 +1,6 @@
 import { useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { toServerClock } from "@t3tools/client-runtime/clock";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useGT } from "gt-react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 

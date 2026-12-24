@@ -1,15 +1,15 @@
-import { agentEnvironment, leaseEgress } from "@t3tools/shared/VibeBossEgress";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import {
   ProviderSetupError,
   type ProviderAuthRespondInput,
   type ProviderAuthState,
-  type ProviderInstanceId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/providerSetup";
+import * as PtyAdapter from "@t3tools/shared/PtyAdapter";
+import { agentEnvironment, leaseEgress } from "@t3tools/shared/VibeBossEgress";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import * as PtyAdapter from "@t3tools/shared/PtyAdapter";
 
 import type { ProviderAuthFlowContext } from "@t3tools/provider-core/server/providerAuthFlow";
 import type { ProviderAuthController } from "../provider/ProviderAuthService.ts";

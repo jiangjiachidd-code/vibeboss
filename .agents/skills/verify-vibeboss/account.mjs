@@ -4,7 +4,7 @@ import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 import * as NodeOS from "node:os";
 import * as NodeTimersPromises from "node:timers/promises";
-import { Effect } from "effect";
+import * as Effect from "effect/Effect";
 import * as Host from "@t3tools/shared/HostProcess";
 import * as Agent from "./src/vibeboss/today/LarkAgent.ts";
 import { doubaoProviderCommand } from "./src/vibeboss/today/TodayLogic.ts";

@@ -1,22 +1,21 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
-  type EnvironmentId,
   ImageGeneratorConfig,
   type ImageGeneratorConnection,
   type ImageGeneratorId,
   type ImageGeneratorKind,
-  isSecretReference,
-  ProviderDriverKind,
-  type ProviderInstanceId,
-  type SecretReference,
-  type ServerSettings,
   type TestImageGeneratorResult,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/imageGeneration";
+import { ProviderDriverKind, type ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { SecretReference } from "@t3tools/contracts/secretReference";
+import type { ServerSettings } from "@t3tools/contracts/settings";
+import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
 import {
   resolveDefaultImageGenerator,
   resolveImageGeneratorConnection,
 } from "@t3tools/shared/imageGenerators";
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { CircleCheckIcon, ImageIcon, TriangleAlertIcon } from "lucide-react";
@@ -32,8 +31,8 @@ import {
   testImageGenerator,
   useImageGeneratorModels,
 } from "../../vibebossImageGenerators";
-import { GeneratedImageButton } from "../chat/VibeBossImageGeneration";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
+import { GeneratedImageButton } from "../chat/VibeBossImageGeneration";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Dialog } from "../ui/dialog";
@@ -45,8 +44,8 @@ import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../
 import { Spinner } from "../ui/spinner";
 import { WizardFooter, WizardHeader, WizardPanel, WizardPopup, WizardSteps } from "../ui/wizard";
 import { SecretSourceInput, useSecretSources } from "./SecretSourceInput";
-import { useSearchableSetting } from "./settingsSearch";
 import { SettingsRow, SettingsSection } from "./settingsLayout";
+import { useSearchableSetting } from "./settingsSearch";
 
 import {
   VibeBossGeneratorAddButton,

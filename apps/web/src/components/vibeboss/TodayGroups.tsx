@@ -1,10 +1,9 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   VibeBossTodayGroupRow,
   VibeBossTodayGroupSummary,
   VibeBossTodayState,
-} from "@t3tools/contracts";
-import { todayStamp } from "./todayTime";
+} from "@t3tools/contracts/vibebossToday";
 import { T, useGT } from "gt-react";
 import {
   ChevronDownIcon,
@@ -14,6 +13,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { todayStamp } from "./todayTime";
 
 import { cn } from "../../lib/utils";
 import { useEnvironmentQuery } from "../../state/query";

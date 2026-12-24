@@ -1,6 +1,10 @@
 // oxlint-disable effecttsgo/global-timers -- A sandboxed preload has no Effect runtime.
 // The HUD page has no script of its own (its CSP forbids any), so this sandboxed preload draws it.
-import type { VibeBossHudAction, VibeBossHudRow, VibeBossHudSnapshot } from "@t3tools/contracts";
+import type {
+  VibeBossHudAction,
+  VibeBossHudRow,
+  VibeBossHudSnapshot,
+} from "@t3tools/contracts/vibebossHud";
 import { ipcRenderer } from "electron";
 
 import { VIBEBOSS_HUD_WINDOW_CHANNEL } from "./ipc/channels.ts";

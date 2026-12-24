@@ -1,11 +1,11 @@
 // oxlint-disable effecttsgo/node-builtin-import -- uniquely identify the accepted provider send on retry.
-import * as NodeCrypto from "node:crypto";
-import type { RunId, ThreadId } from "@t3tools/contracts";
-import * as Deferred from "effect/Deferred";
+import type { RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
+import * as NodeCrypto from "node:crypto";
 import type { TurnContext } from "./TasteContext.ts";
 import type { SelectionMeta } from "./TasteRecallTelemetry.ts";
 import * as Store from "./TasteStore.ts";

@@ -1,6 +1,6 @@
 // oxlint-disable effecttsgo/global-date -- checks local-day rules with fixed local dates.
-import type { VibeBossTodayMeeting, VibeBossTodayTodo } from "@t3tools/contracts";
 import { assert, it } from "@effect/vitest";
+import type { VibeBossTodayMeeting, VibeBossTodayTodo } from "@t3tools/contracts/vibebossToday";
 
 import {
   buildInsight,

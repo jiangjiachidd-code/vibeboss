@@ -1,19 +1,22 @@
-// oxlint-disable-next-line effecttsgo/node-builtin-import -- Capture the actual HTTP request over an isolated loopback connection.
-import * as NodeHttp from "node:http";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { beijingActivityDay } from "@t3tools/contracts";
+import { beijingActivityDay } from "@t3tools/contracts/vibeboss";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { dailyActivityPath } from "@t3tools/shared/VibeBossTunnelProof";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
 import * as TestClock from "effect/testing/TestClock";
-import { HttpClient, HttpClientRequest, HttpClientError, HttpClientResponse } from "effect/http";
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Capture the actual HTTP request over an isolated loopback connection.
+import * as NodeHttp from "node:http";
 import * as DesktopConfig from "../app/DesktopConfig.ts";
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopManagedPolicy from "../app/DesktopManagedPolicy.ts";

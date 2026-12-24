@@ -1,9 +1,9 @@
-import type { RunId } from "@t3tools/contracts";
 import type {
   ThreadStructureRuntime,
   ThreadStructureVisibleTurnItem,
 } from "@t3tools/client-runtime/state/models";
 import { threadRuntimeIsActive } from "@t3tools/client-runtime/state/models";
+import type { RunId } from "@t3tools/contracts/baseSchemas";
 import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
 import { isWindowsAbsolutePath, workspaceRelativeFilePath } from "@t3tools/shared/path";
 import { useEffect, useState } from "react";

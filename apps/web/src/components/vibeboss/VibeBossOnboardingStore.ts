@@ -1,4 +1,6 @@
-import type { EnvironmentId, ProviderInstanceId, VibeBossOnboardingRole } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { VibeBossOnboardingRole } from "@t3tools/contracts/vibeboss";
 import { create } from "zustand";
 
 import { ensureClientSettingsHydrated, persistClientSettingsUpdate } from "../../hooks/useSettings";

@@ -3,8 +3,9 @@
 // on the card's own environment; a plain query is refused before it is sent.
 import { RegistryContext } from "@effect/atom-react";
 import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, MemoryProposalPreview, ThreadId } from "@t3tools/contracts";
-import type { AtomRegistry } from "effect/reactivity";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { MemoryProposalPreview } from "@t3tools/contracts/vibebossMemoryProposal";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { useContext, useEffect } from "react";
 import { create } from "zustand";
 

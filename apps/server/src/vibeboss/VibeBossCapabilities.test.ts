@@ -4,22 +4,21 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert, it } from "@effect/vitest";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import {
-  ProviderDriverKind,
-  ProviderInstanceId,
   VibeBossListCapabilitiesInput,
   VibeBossNativeCapabilityInstall,
   VibeBossSetCapabilityInput,
   estimateTextTokens,
-} from "@t3tools/contracts";
-import { assert, it } from "@effect/vitest";
-import * as Effect from "effect/Effect";
+} from "@t3tools/contracts/vibeboss";
 import * as Deferred from "effect/Deferred";
+import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
-import * as Layer from "effect/Layer";
 
 import * as ServerConfig from "../config.ts";
 import { makeInstanceCapabilities } from "./VibeBossInstanceCapabilities.ts";

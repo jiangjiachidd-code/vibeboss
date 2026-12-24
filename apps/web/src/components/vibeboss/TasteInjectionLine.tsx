@@ -1,14 +1,15 @@
+import type { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { TasteInjections } from "@t3tools/contracts/vibebossTaste";
 import { useNavigate } from "@tanstack/react-router";
-import type { EnvironmentId, RunId, TasteInjections, ThreadId } from "@t3tools/contracts";
 import { part, plural, T, useGT } from "gt-react";
 import { ChevronDownIcon, PaletteIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { useEnvironmentSettings } from "../../hooks/useSettings";
-import { InlineButton } from "../ui/button";
 import { cn } from "../../lib/utils";
 import { useEnvironmentQuery } from "../../state/query";
 import { vibeBossEnvironment } from "../../state/vibeboss";
+import { InlineButton } from "../ui/button";
 
 export type TasteInjectionRun = (typeof TasteInjections.Type)["runs"][number];
 export interface TasteInjectionsIndex {

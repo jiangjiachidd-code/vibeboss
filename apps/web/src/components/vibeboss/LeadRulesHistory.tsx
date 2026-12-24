@@ -1,11 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
+import { ThreadId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { RulesHistoryEntry } from "@t3tools/contracts/vibebossHistory";
+import type { RulesHistory } from "@t3tools/contracts/vibebossTaste";
 import { useNavigate } from "@tanstack/react-router";
-import {
-  ThreadId,
-  type EnvironmentId,
-  type RulesHistory,
-  type RulesHistoryEntry,
-} from "@t3tools/contracts";
 import { T, useGT } from "gt-react";
 import { useEffect, useState } from "react";
 

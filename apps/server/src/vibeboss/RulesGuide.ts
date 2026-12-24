@@ -1,32 +1,26 @@
 // oxlint-disable effecttsgo/node-builtin-import -- stable SHA-256 identifiers and atomic file names.
-import * as DateTime from "effect/DateTime";
-import * as NodeCrypto from "node:crypto";
-import {
-  type GuideStart,
-  type RulesRestore,
-  type ServerProvider,
-  ThreadId,
-  MessageId,
-  CommandId,
-  VibeBossMember,
-  type VibeBossConfig,
-  resolveProjectProviderInstanceEnabled,
-} from "@t3tools/contracts";
+import { CommandId, MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import { resolveProjectProviderInstanceEnabled } from "@t3tools/contracts/settings";
+import { VibeBossMember, type VibeBossConfig } from "@t3tools/contracts/vibeboss";
+import type { GuideStart, RulesRestore } from "@t3tools/contracts/vibebossTaste";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import * as Drafts from "./RuleDrafts.ts";
-import { guideFile } from "./RuleDrafts.ts";
 import * as Schema from "effect/Schema";
-import * as Providers from "../provider/ProviderRegistry.ts";
-import * as Settings from "../serverSettings.ts";
+import * as NodeCrypto from "node:crypto";
+import { resolveRuntimeMode } from "../mcp/delegatedTaskModes.ts";
+import * as Intake from "../orchestration-v2/ThreadMessageIntake.ts";
 import * as Managed from "../project/ManagedProjectFolders.ts";
 import * as Projects from "../project/ProjectService.ts";
-import * as Intake from "../orchestration-v2/ThreadMessageIntake.ts";
-import { resolveRuntimeMode } from "../mcp/delegatedTaskModes.ts";
-import * as Rules from "./VibeBoss.ts";
+import * as Providers from "../provider/ProviderRegistry.ts";
+import * as Settings from "../serverSettings.ts";
+import * as Drafts from "./RuleDrafts.ts";
+import { guideFile } from "./RuleDrafts.ts";
 import * as Versions from "./RulesVersions.ts";
+import * as Rules from "./VibeBoss.ts";
 
 import { GUIDE_FIRST, PREFIX } from "./TastePrompts.ts";
 export { guideFile } from "./RuleDrafts.ts";

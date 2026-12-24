@@ -1,14 +1,17 @@
+import { useAtomValue } from "@effect/atom-react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   VibeBossTodayAttentionTodo,
   VibeBossTodayLogin,
   VibeBossTodaySnooze,
   VibeBossTodayState,
   VibeBossTodayTodo,
   VibeBossTodayTodoPatch,
-} from "@t3tools/contracts";
-import { todayStamp } from "./todayTime";
+} from "@t3tools/contracts/vibebossToday";
 import { Link } from "@tanstack/react-router";
+import * as Option from "effect/Option";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { part, plural, T, useGT, useMessages, Var } from "gt-react";
 import {
   BellRingIcon,
@@ -17,16 +20,14 @@ import {
   CircleAlertIcon,
   ClockIcon,
   FlagIcon,
+  ListChecksIcon,
   ListTodoIcon,
   RefreshCwIcon,
-  ListChecksIcon,
   TargetIcon,
   Undo2Icon,
 } from "lucide-react";
-import { useAtomValue } from "@effect/atom-react";
-import * as Option from "effect/Option";
-import { AsyncResult, Atom } from "effect/reactivity";
 import { useEffect, useRef, useState } from "react";
+import { todayStamp } from "./todayTime";
 
 import { isElectron } from "../../env";
 import { cn } from "../../lib/utils";
@@ -44,6 +45,15 @@ import { Spinner } from "../ui/spinner";
 import { toastManager } from "../ui/toast";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
+import {
+  newestTodayState,
+  pinnedTodos,
+  quietDays,
+  reasonShort,
+  snoozedTag,
+  snoozeLabel,
+  type ReceivedTodayState,
+} from "./todayAttention";
 import { ExtractScheduleButton, ExtractSchedulePanel } from "./TodayExtractSchedule";
 import { TodayGoals } from "./TodayGoals";
 import { GroupReadingButton, GroupReadingPanel } from "./TodayGroups";
@@ -51,15 +61,6 @@ import { TodayInsight, useInsightSeen } from "./TodayInsight";
 import { TodayLoginDialog } from "./TodayLoginDialog";
 import { TodayMacAccess } from "./TodayMacAccess";
 import { TodayMeetings } from "./TodayMeetings";
-import {
-  newestTodayState,
-  type ReceivedTodayState,
-  pinnedTodos,
-  quietDays,
-  reasonShort,
-  snoozedTag,
-  snoozeLabel,
-} from "./todayAttention";
 import { PROOF_ICONS, proofLabel, TodayTodoDetail, useWeekdays } from "./TodayTodoDetail";
 import { currentFocus, dueLabel, isoDate, rolledOver, weekStart, weekView } from "./todayWeek";
 

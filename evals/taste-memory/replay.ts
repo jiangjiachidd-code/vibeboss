@@ -1,32 +1,31 @@
 import { sensitive } from "../../apps/server/src/vibeboss/TastePicks.ts";
 export { sensitive };
 // oxlint-disable effecttsgo/node-builtin-import -- local evaluator reads projections through Node's read-only SQLite API.
-import * as DateTime from "effect/DateTime";
-import type * as NodeSqlite from "node:sqlite";
-import * as NodeFS from "node:fs";
-import * as NodePath from "node:path";
-import * as NodeTimersPromises from "node:timers/promises";
 import {
-  OrchestrationV2RunJson,
-  OrchestrationV2RunAttemptJson,
   OrchestrationV2ProviderTurnJson,
-  ServerSettings,
-  TasteEntry,
-  type TasteScene,
-} from "@t3tools/contracts";
+  OrchestrationV2RunAttemptJson,
+  OrchestrationV2RunJson,
+} from "@t3tools/contracts/orchestrationV2";
+import { ServerSettings } from "@t3tools/contracts/settings";
+import { TasteEntry, type TasteScene } from "@t3tools/contracts/vibebossTaste";
 import { unsentManualContinuationSource } from "@t3tools/shared/orchestrationV2ManualContinuation";
-import * as Schema from "effect/Schema";
+import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Schema from "effect/Schema";
 import * as Tracer from "effect/Tracer";
-import * as SecretResolver from "../../packages/secret-provider-core/src/server/SecretResolver.ts";
+import * as NodeFS from "node:fs";
+import * as NodePath from "node:path";
+import type * as NodeSqlite from "node:sqlite";
+import * as NodeTimersPromises from "node:timers/promises";
+import { isSlashCommandMessage } from "../../apps/server/src/orchestration-v2/ContextHandoffDelivery.ts";
+import { DEFERRED_COMMAND_MESSAGE_CONDITION } from "../../apps/server/src/orchestration-v2/deferredCommandMessage.ts";
 import { judge } from "../../apps/server/src/vibeboss/JudgeModel.ts";
 import * as Selection from "../../apps/server/src/vibeboss/TasteSelection.ts";
 import { isClassified } from "../../apps/server/src/vibeboss/TasteStore.ts";
-import { DEFERRED_COMMAND_MESSAGE_CONDITION } from "../../apps/server/src/orchestration-v2/deferredCommandMessage.ts";
-import { isSlashCommandMessage } from "../../apps/server/src/orchestration-v2/ContextHandoffDelivery.ts";
-import { checkSnapshot, signalCounts, signalRows, type SignalSnapshot } from "./signals.ts";
+import * as SecretResolver from "../../packages/secret-provider-core/src/server/SecretResolver.ts";
 import { hash, home, loadTurns, read, save, type Turn } from "./sample.ts";
+import { checkSnapshot, signalCounts, signalRows, type SignalSnapshot } from "./signals.ts";
 
 type Task = { prompt: string; status: string; result: string | null; completed: string | null };
 export function taskAt(task: Task, asOf: string, question: boolean) {

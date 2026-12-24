@@ -1,18 +1,20 @@
 // oxlint-disable effecttsgo/node-builtin-import -- stable SHA-256 identifiers and atomic file names.
+import type { VibeBossConfig } from "@t3tools/contracts/vibeboss";
+import { WorkflowGraph } from "@t3tools/contracts/vibebossTaste";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
-import { WorkflowGraph, type VibeBossConfig } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
+import * as NodeCrypto from "node:crypto";
 import * as Config from "../config.ts";
 import * as Providers from "../provider/ProviderRegistry.ts";
+import { forkParked } from "../serverActivation.ts";
 import * as Settings from "../serverSettings.ts";
 import * as Generation from "../textGeneration/TextGeneration.ts";
-import { forkParked } from "../serverActivation.ts";
 import { memoryModelAsk } from "./ProjectMemoryTidyWorker.ts";
 import * as Versions from "./RulesVersions.ts";
 import * as VibeBoss from "./VibeBoss.ts";
@@ -23,7 +25,6 @@ const source = (cfg: VibeBossConfig) => ({
   leadRules: cfg.leadRules,
   members: cfg.members.map(({ id, name }) => ({ id, name })),
 });
-import * as NodeCrypto from "node:crypto";
 const hash = (cfg: VibeBossConfig) =>
   NodeCrypto.createHash("sha256")
     .update(encodeJson(source(cfg)))

@@ -1,12 +1,9 @@
 // oxlint-disable effecttsgo/global-date -- compare source event times, including yesterday's meetings.
-import {
-  VibeBossError,
-  type VibeBossTodayDoneProof,
-  type VibeBossTodayTodo,
-} from "@t3tools/contracts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type { VibeBossTodayDoneProof, VibeBossTodayTodo } from "@t3tools/contracts/vibebossToday";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
-import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
 import * as Mac from "./MacCalendar.ts";
 import * as Doubao from "./TodayDoubao.ts";

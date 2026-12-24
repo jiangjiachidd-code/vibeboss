@@ -5,7 +5,7 @@ import type {
   VibeBossConfig,
   VibeBossRuleReview,
   VibeBossRuleSuggestion,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
 
 import { agentCliInCommand } from "./AgentCliGuard.ts";

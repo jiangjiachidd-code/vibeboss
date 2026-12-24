@@ -1,9 +1,13 @@
+import { EnvironmentId, type ProjectId } from "@t3tools/contracts/baseSchemas";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { EnvironmentId, type ProjectId, ProviderInstanceId } from "@t3tools/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";
-
+import {
+  ACP_LOCAL_PRESETS,
+  acpLocalPresetInstanceId,
+} from "../components/settings/acpLocalPresets";
 import { AddProviderInstanceDialog } from "../components/settings/AddProviderInstanceDialog";
 import { ProviderSettingsPanel } from "../components/settings/ProviderSettingsPanel";
 import {
@@ -11,10 +15,6 @@ import {
   SettingsPageContainer,
 } from "../components/settings/settingsLayout";
 import { useSettingsScope } from "../components/settings/SettingsScopeContext";
-import {
-  ACP_LOCAL_PRESETS,
-  acpLocalPresetInstanceId,
-} from "../components/settings/acpLocalPresets";
 import { useEnvironmentSettings } from "../hooks/useSettings";
 
 const decodeEnvironmentId = Schema.decodeUnknownOption(EnvironmentId);

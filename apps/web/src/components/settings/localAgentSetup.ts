@@ -1,4 +1,4 @@
-import type { ExecutionEnvironmentPlatformOs } from "@t3tools/contracts";
+import type { ExecutionEnvironmentPlatformOs } from "@t3tools/contracts/environment";
 
 export interface LocalAgentSetup {
   readonly kind: "trae" | "workbuddy" | "deepseek";

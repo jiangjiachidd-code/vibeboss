@@ -1,14 +1,14 @@
 // oxlint-disable effecttsgo/node-builtin-import -- the fake CLI writes its facts file in the isolated test directory.
-import * as NodeFSP from "node:fs/promises";
-import * as NodePath from "node:path";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@t3tools/contracts";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as Layer from "effect/Layer";
 import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
 import * as PlatformError from "effect/PlatformError";
+import * as NodeFSP from "node:fs/promises";
+import * as NodePath from "node:path";
 import { onTestFinished, vi } from "vite-plus/test";
 import * as Config from "../../config.ts";
 import * as Settings from "../../serverSettings.ts";

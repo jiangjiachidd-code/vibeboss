@@ -1,7 +1,6 @@
 // oxlint-disable effecttsgo/node-builtin-import -- globally unique durable batch identifiers.
-import * as NodeCrypto from "node:crypto";
-import { confirms } from "./Confirmation.ts";
-import { type KnowledgeCorrection, VibeBossError } from "@t3tools/contracts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type { KnowledgeCorrection } from "@t3tools/contracts/vibebossKnowledge";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,7 +8,9 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
-import type { SqlError } from "effect/sql/SqlError";
+import type * as SqlError from "effect/sql/SqlError";
+import * as NodeCrypto from "node:crypto";
+import { confirms } from "./Confirmation.ts";
 
 import { forkParked } from "../../serverActivation.ts";
 import { readFolder } from "../Knowledge.ts";
@@ -259,7 +260,7 @@ const finish = Effect.fn("KnowledgePoints.finish")(function* (lib: Library, upda
 export const resume = Effect.fn("KnowledgePoints.resume")(function* (
   lib: Library,
   thread?: string,
-  onFailure?: Effect.Effect<void, SqlError, SqlClient.SqlClient>,
+  onFailure?: Effect.Effect<void, SqlError.SqlError, SqlClient.SqlClient>,
 ) {
   const sql = yield* SqlClient.SqlClient;
   // An automatic attempt can retry only its own journal, never a document,

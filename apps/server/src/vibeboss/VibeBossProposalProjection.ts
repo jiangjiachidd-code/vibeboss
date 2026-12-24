@@ -1,9 +1,9 @@
-import {
-  TurnItemId,
-  VibeBossError,
-  type OrchestrationV2InternalCommand,
-  type OrchestrationV2DomainEvent,
-} from "@t3tools/contracts";
+import { TurnItemId } from "@t3tools/contracts/baseSchemas";
+import type {
+  OrchestrationV2DomainEvent,
+  OrchestrationV2InternalCommand,
+} from "@t3tools/contracts/orchestrationV2";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import type { ProjectionStoreV2Shape } from "../orchestration-v2/ProjectionStore.ts";

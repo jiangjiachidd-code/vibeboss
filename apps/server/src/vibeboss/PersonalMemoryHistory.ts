@@ -1,11 +1,11 @@
 // oxlint-disable effecttsgo/node-builtin-import -- stable restore receipts and local snapshot IDs.
-import * as NodeCrypto from "node:crypto";
-import { VibeBossError, VibeBossPersonalMemoryRecord } from "@t3tools/contracts";
+import { VibeBossError, VibeBossPersonalMemoryRecord } from "@t3tools/contracts/vibeboss";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
+import * as NodeCrypto from "node:crypto";
 import { atomic } from "./RulesVersions.ts";
 
 const keep = 500;

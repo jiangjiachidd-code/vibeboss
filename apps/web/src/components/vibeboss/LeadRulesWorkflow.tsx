@@ -1,18 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, VibeBossConfig } from "@t3tools/contracts";
-import type { WorkflowGraph } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossConfig } from "@t3tools/contracts/vibeboss";
+import type { WorkflowGraph } from "@t3tools/contracts/vibebossTaste";
 import { T, useGT } from "gt-react";
 import {
   BotIcon,
   CrownIcon,
   Maximize2Icon,
   MinusIcon,
+  PaletteIcon,
   PlusIcon,
   RefreshCwIcon,
-  XIcon,
   ShieldCheckIcon,
-  PaletteIcon,
   UserRoundIcon,
+  XIcon,
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";

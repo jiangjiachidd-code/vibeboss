@@ -1,5 +1,5 @@
+import { isTasteScene } from "@t3tools/contracts/vibebossTaste";
 import { packPicks, unionPicks } from "../../apps/server/src/vibeboss/TastePicks.ts";
-import { isTasteScene } from "@t3tools/contracts";
 import { frozenReviews, type Reviews } from "./label.ts";
 import { conditionFile, type Dataset, type Replay } from "./replay.ts";
 import { hash, home, read, save } from "./sample.ts";

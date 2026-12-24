@@ -1,6 +1,7 @@
-import { VibeBossError, type VibeBossKnowledgeScanStatus } from "@t3tools/contracts";
-import * as Clock from "effect/Clock";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type { VibeBossKnowledgeScanStatus } from "@t3tools/contracts/vibebossKnowledge";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";
+import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -13,9 +14,9 @@ import {
   readFolder,
 } from "./Knowledge.ts";
 import { type ScannedFile, verifyDocument } from "./knowledge/Inventory.ts";
+import { findPoints, readPoint } from "./knowledge/PointSearch.ts";
 import { type KnowledgeIndex, openKnowledgeIndex } from "./KnowledgeIndex.ts";
 import { extensionOf, inGeneratedDirectory } from "./KnowledgeNaming.ts";
-import { findPoints, readPoint } from "./knowledge/PointSearch.ts";
 import { extractBody, isPlainText, supportsBody } from "./KnowledgeText.ts";
 
 const INDEX_FILE = "index.sqlite";

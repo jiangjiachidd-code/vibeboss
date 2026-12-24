@@ -1,6 +1,7 @@
-import { VIBE_BOSS_KNOWLEDGE_CACHE_MS, WS_METHODS } from "@t3tools/contracts";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
+import { VIBE_BOSS_KNOWLEDGE_CACHE_MS } from "@t3tools/contracts/vibebossKnowledge";
 import * as Option from "effect/Option";
-import type { Atom } from "effect/reactivity";
+import type * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import { request } from "../rpc/client.ts";

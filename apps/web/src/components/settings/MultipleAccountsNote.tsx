@@ -1,13 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProviderDriverKind } from "@t3tools/contracts";
-import { VIBEBOSS_USER_GUIDE_URL } from "@t3tools/shared/vibebossRelease";
+import { MULTIPLE_ACCOUNTS_FAQ_URL } from "@t3tools/client-runtime/new-provider";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { T, Var } from "gt-react";
 import { InfoIcon } from "lucide-react";
-
 import { providersIgnoringCheckedAtAtom } from "../../state/server";
 import { Alert, AlertDescription } from "../ui/alert";
-
-const MULTIPLE_ACCOUNTS_FAQ_URL = `${VIBEBOSS_USER_GUIDE_URL}/faq.md#multiple-accounts`;
 
 const PROVIDER_NAMES = new Map<string, string>([
   ["codex", "Codex"],

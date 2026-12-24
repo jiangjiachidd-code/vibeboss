@@ -20,6 +20,16 @@ If you use a Tailscale exit node, check whether it allows outbound connections o
 
 The tunnel reached the computer, but the server did not respond on `127.0.0.1`. Wait for VibeBoss to finish starting. Check that the server port matches the tunnel and that `T3CODE_HOST` allows loopback connections. If necessary, restart the host app or run `t3 service restart` for a background service.
 
+<a id="vibeboss-on-the-host-returned-an-error"></a>
+
+## VibeBoss on the host returned an error
+
+The host answered but couldn't complete the request. A full disk on the host is one cause.
+
+1. Check that the host has free disk space.
+2. Restart VibeBoss on the host (`t3 service restart` for a background service).
+3. If it keeps failing, copy the diagnostics from **Details** and look for the trace ID in VibeBoss's log on the host.
+
 <a id="the-t3-connect-address-does-not-resolve-or-answer"></a>
 
 ## The relay address does not resolve or answer

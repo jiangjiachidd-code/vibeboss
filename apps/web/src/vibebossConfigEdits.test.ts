@@ -1,4 +1,4 @@
-import type { VibeBossConfig } from "@t3tools/contracts";
+import type { VibeBossConfig } from "@t3tools/contracts/vibeboss";
 import { expect, it } from "vite-plus/test";
 
 import {

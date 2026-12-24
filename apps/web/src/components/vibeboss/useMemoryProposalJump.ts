@@ -1,5 +1,5 @@
 import type { LegendListRef } from "@legendapp/list/react";
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useMemoryProposalStore } from "../../vibebossMemoryProposalStore";
 import type { MessagesTimelineHistoryControls } from "../chat/MessagesTimeline";

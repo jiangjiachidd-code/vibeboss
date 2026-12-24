@@ -1,13 +1,13 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { RunAttemptId, RunId, ThreadId } from "@t3tools/contracts";
+import { RunAttemptId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { ensureVibeBossSchema } from "../VibeBossSchema.ts";
 import * as TurnMemory from "../TurnMemory.ts";
+import { ensureVibeBossSchema } from "../VibeBossSchema.ts";
 import { digest, renderGenerated, type Header } from "./GeneratedFormat.ts";
 import { identifyLibrary, rebuild } from "./GeneratedIndex.ts";
 import { prepare } from "./TurnDelivery.ts";

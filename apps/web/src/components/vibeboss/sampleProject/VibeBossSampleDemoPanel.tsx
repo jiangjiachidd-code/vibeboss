@@ -1,4 +1,8 @@
-import { VIBEBOSS_DEMO_SLOTS, type DemoLayout, type VibeBossDemoVersion } from "@t3tools/contracts";
+import {
+  VIBEBOSS_DEMO_SLOTS,
+  type DemoLayout,
+  type VibeBossDemoVersion,
+} from "@t3tools/contracts/vibebossDemo";
 import { useGT } from "gt-react";
 import { LayoutGridIcon } from "lucide-react";
 

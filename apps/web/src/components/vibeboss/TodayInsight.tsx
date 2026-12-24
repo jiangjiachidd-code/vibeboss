@@ -1,15 +1,15 @@
-import { AsyncResult } from "effect/reactivity";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   VibeBossTodayInsight,
   VibeBossTodayInsightLine,
-  VibeBossTodayInsightSchedule,
   VibeBossTodayInsights,
+  VibeBossTodayInsightSchedule,
   VibeBossTodayState,
   VibeBossTodayTodo,
   VibeBossTodayTodoPatch,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";
 import { Link } from "@tanstack/react-router";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { T, useGT, Var } from "gt-react";
 import {
   BotIcon,

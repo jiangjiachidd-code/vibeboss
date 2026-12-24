@@ -1,25 +1,26 @@
-import { ProviderInstanceId, type VibeBossTodayTodo } from "@t3tools/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { VibeBossTodayTodo } from "@t3tools/contracts/vibebossToday";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as TestClock from "effect/testing/TestClock";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
-import * as ServerConfig from "../../config.ts";
 import * as Path from "effect/Path";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
+import * as TestClock from "effect/testing/TestClock";
 import { onTestFinished, vi } from "vite-plus/test";
-import * as Settings from "../../serverSettings.ts";
+import * as ServerConfig from "../../config.ts";
 import * as ProcessRunner from "../../processRunner.ts";
+import * as Settings from "../../serverSettings.ts";
 import * as Agent from "./LarkAgent.ts";
 import * as Mac from "./MacCalendar.ts";
+import * as Today from "./Today.ts";
+import * as Insight from "./TodayInsight.ts";
 import * as Messages from "./TodayMessages.ts";
 import * as TodayWake from "./TodayWake.ts";
-import * as Insight from "./TodayInsight.ts";
-import * as Today from "./Today.ts";
 
 const oldTodo: VibeBossTodayTodo = {
   id: "old",

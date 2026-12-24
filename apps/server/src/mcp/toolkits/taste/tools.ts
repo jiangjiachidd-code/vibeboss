@@ -1,27 +1,27 @@
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { VibeBossMember, VibeBossWriteMode } from "@t3tools/contracts/vibeboss";
+import { MemoryPropose, MemoryProposePending } from "@t3tools/contracts/vibebossMemoryProposal";
 import {
-  OrchestratorMcpFailure,
-  RulesSaved,
-  MemoryPropose,
-  MemoryProposePending,
   RulesHistory,
   RulesRestore,
+  RulesSaved,
   TasteFields,
-  TasteScene,
   TasteRemove,
+  TasteScene,
   TasteUpdate,
-  VibeBossMember,
-  VibeBossWriteMode,
-} from "@t3tools/contracts";
-import * as Schema from "effect/Schema";
+} from "@t3tools/contracts/vibebossTaste";
+import * as McpSchema from "effect/ai/McpSchema";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
+import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
-import { McpSchema, Tool, Toolkit } from "effect/ai";
-import * as Projects from "../../../project/ProjectService.ts";
-import * as Settings from "../../../serverSettings.ts";
 import * as Config from "../../../config.ts";
 import * as Threads from "../../../orchestration-v2/ThreadManagementService.ts";
+import * as Projects from "../../../project/ProjectService.ts";
 import * as Providers from "../../../provider/ProviderRegistry.ts";
+import * as Settings from "../../../serverSettings.ts";
 import { DraftFields } from "../../../vibeboss/RulesGuide.ts";
 import * as Invocation from "../../McpInvocationContext.ts";
 const base = {

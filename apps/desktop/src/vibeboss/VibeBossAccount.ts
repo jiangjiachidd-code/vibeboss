@@ -1,4 +1,4 @@
-import type { VibeBossAccountView } from "@t3tools/contracts";
+import type { VibeBossAccountView } from "@t3tools/contracts/vibebossMobileAccess";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";

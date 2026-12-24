@@ -1,4 +1,5 @@
-import type { ProviderAuthMethod, ProviderInstanceConfig } from "@t3tools/contracts";
+import type { ProviderInstanceConfig } from "@t3tools/contracts/providerInstance";
+import type { ProviderAuthMethod } from "@t3tools/contracts/providerSetup";
 import { msg } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
 

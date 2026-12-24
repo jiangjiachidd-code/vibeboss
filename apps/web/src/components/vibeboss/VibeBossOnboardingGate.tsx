@@ -1,17 +1,22 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { useAtomValue } from "@effect/atom-react";
+import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import { useLocation } from "@tanstack/react-router";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useGT } from "gt-react";
 import { useEffect, useState } from "react";
-
+import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { environmentCatalog } from "../../connection/catalog";
 import {
   ensureClientSettingsHydrated,
   useClientSettings,
   useClientSettingsHydrationStatus,
 } from "../../hooks/useSettings";
+import { environmentProjects } from "../../state/projects";
+import { primaryServerConfigAtom, primaryServerWelcomeAtom } from "../../state/server";
+import { allEnvironmentShellsBootstrappedAtom, environmentShell } from "../../state/shell";
+import { environmentThreadShells } from "../../state/threads";
+import { Button } from "../ui/button";
+import { VibeBossAppConnecting } from "./VibeBossHomeConnecting";
 import {
   isFirstRunWorkspaceProvenanceAuthoritative,
   isFreshFirstRunWorkspace,
@@ -20,12 +25,6 @@ import {
   transitionOnboardingGateState,
   type OnboardingGateState,
 } from "./VibeBossOnboardingGate.logic";
-import { environmentProjects } from "../../state/projects";
-import { primaryServerConfigAtom, primaryServerWelcomeAtom } from "../../state/server";
-import { allEnvironmentShellsBootstrappedAtom, environmentShell } from "../../state/shell";
-import { environmentThreadShells } from "../../state/threads";
-import { Button } from "../ui/button";
-import { VibeBossAppConnecting } from "./VibeBossHomeConnecting";
 import { completeOnboarding, openOnboarding } from "./VibeBossOnboardingStore";
 
 /** Pending blocks all rendering, including EventRouter welcome navigation. */

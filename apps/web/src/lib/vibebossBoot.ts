@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@t3tools/contracts";
+import type { DesktopBridge } from "@t3tools/contracts/ipc";
 
 // This UI must still work if the main bundle or the translation catalog could not load.
 function bootInChinese(bridge: DesktopBridge | undefined) {

@@ -1,14 +1,14 @@
 import {
+  estimateTextTokens,
+  VibeBossError,
   type VibeBossAgentKind,
   type VibeBossCapabilities,
   type VibeBossCapability,
-  type VibeBossNativeCapabilityInstall,
-  type VibeBossListCapabilitiesInput,
   type VibeBossCapabilitySection,
-  estimateTextTokens,
-  VibeBossError,
+  type VibeBossListCapabilitiesInput,
+  type VibeBossNativeCapabilityInstall,
   type VibeBossSetCapabilityInput,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibeboss";
 import * as Cache from "effect/Cache";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -17,11 +17,11 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import type { ServerSettingsService } from "../serverSettings.ts";
 import type { ProviderRegistry } from "../provider/ProviderRegistry.ts";
-import { makeInstanceCapabilities } from "./VibeBossInstanceCapabilities.ts";
+import type { ServerSettingsService } from "../serverSettings.ts";
 import { withWorkspaceLease } from "../workspace/workspaceLease.ts";
 import { agentHomes, resolvePaths } from "./VibeBoss.ts";
+import { makeInstanceCapabilities } from "./VibeBossInstanceCapabilities.ts";
 
 const KINDS = ["claude", "codex", "agy"] as const satisfies ReadonlyArray<VibeBossAgentKind>;
 

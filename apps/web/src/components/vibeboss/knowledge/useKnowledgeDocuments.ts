@@ -1,13 +1,13 @@
 import { useAtomRefresh } from "@effect/atom-react";
-import { useEffect, useState } from "react";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   VIBE_BOSS_KNOWLEDGE_PAGE_SIZE,
   pageKnowledgeDocuments,
-  type EnvironmentId,
   type VibeBossKnowledgeListInput,
   type VibeBossKnowledgeListResult,
   type VibeBossKnowledgeState,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossKnowledge";
+import { useEffect, useState } from "react";
 
 import { useEnvironmentQuery } from "../../../state/query";
 import { vibeBossEnvironment } from "../../../state/vibeboss";

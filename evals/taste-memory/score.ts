@@ -1,27 +1,27 @@
+import type { TasteEntry, TasteScene } from "@t3tools/contracts/vibebossTaste";
 import {
   averageScores,
   meets,
   qualifiesDesign,
 } from "../../apps/server/src/vibeboss/TastePicks.ts";
-import type { TasteEntry, TasteScene } from "@t3tools/contracts";
 import * as Selection from "../../apps/server/src/vibeboss/TasteSelection.ts";
 import { adjudicated, grade, type Answer, type Reviews } from "./label.ts";
 import {
   candidatesFor,
   parseArms,
   type Dataset,
+  type Observation,
   type Replay,
   type Version,
-  type Observation,
 } from "./replay.ts";
+import { hash, read, save } from "./sample.ts";
 import {
   checkSnapshot,
   signalCounts,
-  type Signals,
   type SignalRows,
+  type Signals,
   type SignalSnapshot,
 } from "./signals.ts";
-import { hash, read, save } from "./sample.ts";
 
 type Totals = { group: string; weight: number; num: number; den: number };
 const divide = (a: number, b: number) => (b ? a / b : null);

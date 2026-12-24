@@ -1,9 +1,9 @@
+import type { AuthClientPresentationMetadata } from "@t3tools/contracts/auth";
 import {
-  type AuthClientPresentationMetadata,
   ServerPrepareTriageError,
   type ServerPrepareTriageInput,
   type ServerPrepareTriageResult,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/server";
 import { VIBEBOSS_REPOSITORY_URL } from "@t3tools/shared/vibebossRelease";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -12,7 +12,6 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Semaphore from "effect/Semaphore";
-
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerConfig from "../config.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";

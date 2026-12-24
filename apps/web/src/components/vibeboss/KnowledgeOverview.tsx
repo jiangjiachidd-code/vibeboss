@@ -1,4 +1,7 @@
-import type { VibeBossKnowledgeDoc, VibeBossKnowledgeSummary } from "@t3tools/contracts";
+import type {
+  VibeBossKnowledgeDoc,
+  VibeBossKnowledgeSummary,
+} from "@t3tools/contracts/vibebossKnowledge";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 

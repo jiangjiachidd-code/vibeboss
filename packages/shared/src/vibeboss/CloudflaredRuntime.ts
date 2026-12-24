@@ -14,11 +14,12 @@ import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
+import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import { HttpClient, HttpClientResponse } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 export type RuntimeStatus =
@@ -55,6 +56,7 @@ export interface ConnectorFacts {
   /** The local origin that remote config routes the public hostname to. */
   readonly origin: string | null;
   readonly protocol: string | null;
+  readonly connectedOrConfiguredAt: Effect.Effect<number>;
 }
 
 export type ConnectorProcessState = "running" | "stopped" | "srv-failed";
@@ -167,7 +169,7 @@ function classifyRelayClientOutput(
   }
   // cloudflared logs a browser closing its request mid-stream as ERR; the tunnel itself is fine.
   if (
-    /\bERR\s+(?:Request failed\s+)?error="Incoming request ended abruptly: context canceled"(?:\s|$)/u.test(
+    /\bERR\s+(?:Request failed\s+)?error="(?:Incoming request ended abruptly: context canceled|stream \d+ canceled by remote with error code 0)"(?:\s|$)/u.test(
       line,
     )
   ) {
@@ -241,6 +243,7 @@ export const make = Effect.fnUntraced(function* <StorageError = never>(
   const requestRecovery = options.requestRecovery ?? (() => Effect.void);
   const relayClientLog = options.logger;
   const tunnelWanted = yield* SubscriptionRef.make(false);
+  const connectedOrConfiguredAtRef = yield* Ref.make(0);
   const activeRef = yield* Ref.make<ActiveConnector | null>(null);
   const desiredConfigRef = yield* Ref.make<RelayManagedEndpointRuntimeConfig | null>(null);
   const tunnelConnections = yield* Queue.sliding<void>(1);
@@ -850,6 +853,12 @@ export const make = Effect.fnUntraced(function* <StorageError = never>(
               ),
               Effect.andThen(Ref.set(quicStartupFailuresRef, 0)),
               Effect.andThen(Ref.set(connector.protocol, protocol)),
+              Effect.andThen(Effect.all([Ref.get(activeRef), Clock.currentTimeMillis])),
+              Effect.tap(([active, now]) =>
+                active === connector
+                  ? Ref.update(connectedOrConfiguredAtRef, (at) => Math.max(at, now))
+                  : Effect.void,
+              ),
               // Covers our forced HTTP/2 and cloudflared's own fallback under `auto`. A connector
               // detached during an upgrade still reports output but must not change the fallback.
               Effect.andThen(
@@ -1136,6 +1145,7 @@ export const make = Effect.fnUntraced(function* <StorageError = never>(
             runtimeConfigKey(desired) === runtimeConfigKey(config);
           if (!unchanged) {
             yield* Ref.set(restartDelayRef, 0);
+            yield* Ref.set(connectedOrConfiguredAtRef, yield* Clock.currentTimeMillis);
           }
           yield* Ref.set(desiredConfigRef, config);
           yield* SubscriptionRef.set(tunnelWanted, config !== null);
@@ -1187,6 +1197,7 @@ export const make = Effect.fnUntraced(function* <StorageError = never>(
         hostname: null,
         origin: null,
         protocol,
+        connectedOrConfiguredAt: Ref.get(connectedOrConfiguredAtRef),
       } satisfies ConnectorFacts;
     }
     const metricsUrl = `http://${yield* Deferred.await(active.metricsAddress)}`;
@@ -1213,6 +1224,7 @@ export const make = Effect.fnUntraced(function* <StorageError = never>(
       exclusiveIngress,
       origin: hostnameRule?.service ?? null,
       protocol,
+      connectedOrConfiguredAt: Ref.get(connectedOrConfiguredAtRef),
     } satisfies ConnectorFacts;
   });
 

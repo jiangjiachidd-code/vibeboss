@@ -1,4 +1,4 @@
-import type { VibeBossWhatsNew } from "@t3tools/contracts";
+import type { VibeBossWhatsNew } from "@t3tools/contracts/vibebossWhatsNew";
 import { pickVibeBossReleaseNoteSection } from "@t3tools/shared/vibebossReleaseNotes";
 import { part, plural, T, useGT, useLocale } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";

@@ -1,14 +1,16 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import { assert, it } from "@effect/vitest";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { VibeBossConfig } from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Config from "../config.ts";
 import * as Providers from "../provider/ProviderRegistry.ts";
 import * as Team from "./OnboardingTeam.ts";
 import * as PersonalMemory from "./PersonalMemory.ts";
-import * as Rules from "./VibeBoss.ts";
 import * as Versions from "./RulesVersions.ts";
-import { ProviderInstanceId, type ServerProvider, type VibeBossConfig } from "@t3tools/contracts";
-import { assert, it } from "@effect/vitest";
+import * as Rules from "./VibeBoss.ts";
 
 import {
   enabledRuleTargets,

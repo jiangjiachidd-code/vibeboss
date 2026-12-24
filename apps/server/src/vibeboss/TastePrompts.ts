@@ -1,4 +1,4 @@
-import { TASTE_SCENES, type TasteScene } from "@t3tools/contracts";
+import { TASTE_SCENES, type TasteScene } from "@t3tools/contracts/vibebossTaste";
 
 export const GUIDE_FIRST = "帮我梳理主控规则";
 export const GUIDE_INSTRUCTIONS =

@@ -1,23 +1,23 @@
 import { useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import {
-  readChangeDraft,
   isMemorySaved,
-  readRulesWritten,
+  readChangeDraft,
   readRulesDraft,
+  readRulesWritten,
 } from "@t3tools/client-runtime/rules-guide";
+import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import type { ThreadFeedEntry } from "@t3tools/client-runtime/work-log/thread-feed";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { T, useGT } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
 import * as Dialog from "../../components/ui/Dialog";
-import type { ThreadFeedEntry } from "@t3tools/client-runtime/work-log/thread-feed";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
-import { vibeBossEnvironment } from "../../state/vibeboss";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { vibeBossEnvironment } from "../../state/vibeboss";
 
 export function ThreadRuleChange({
   entry,

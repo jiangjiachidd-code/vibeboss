@@ -1,4 +1,5 @@
-import type { OrchestrationV2DomainEvent, RunAttemptId, RunId } from "@t3tools/contracts";
+import type { RunAttemptId, RunId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 
 // Subscribe before the guarded transition to running. A database read can

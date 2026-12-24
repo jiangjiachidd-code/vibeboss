@@ -1,16 +1,15 @@
-import {
-  EnvironmentId,
-  type OrchestrationV2ThreadProjection,
-  type OrchestrationV2TurnItem,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { EnvironmentId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+import type {
+  OrchestrationV2ThreadProjection,
+  OrchestrationV2TurnItem,
+} from "@t3tools/contracts/orchestrationV2";
 import { useGT } from "gt-react";
 
+import { AgentElapsed } from "../../chat/AgentElapsed";
 import { SubagentPaneHeader } from "../../chat/SideThreadPane";
 import { SubagentRowLayout, SubagentRowTrailing } from "../../chat/ThreadSubagentsPanel";
 import { toSubagentElapsedInput } from "../../chat/threadSubagentsPanel.logic";
 import { EnvironmentSubagentAvatar } from "../../chat/V2LifecycleRow";
-import { AgentElapsed } from "../../chat/AgentElapsed";
 import { Empty, EmptyHeader, EmptyTitle } from "../../ui/empty";
 import { SAMPLE_TURN_ITEM_SOURCE } from "./sampleProjectData";
 import { SampleReadOnlyTimeline } from "./VibeBossSampleTimeline";

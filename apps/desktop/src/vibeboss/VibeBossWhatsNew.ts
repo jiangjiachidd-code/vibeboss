@@ -1,4 +1,7 @@
-import { VibeBossWhatsNew, type VibeBossLocalizedReleaseNote } from "@t3tools/contracts";
+import {
+  VibeBossWhatsNew,
+  type VibeBossLocalizedReleaseNote,
+} from "@t3tools/contracts/vibebossWhatsNew";
 import { compareSemverVersions, parseSemver } from "@t3tools/shared/semver";
 import { VIBEBOSS_RELEASE_REPOSITORY } from "@t3tools/shared/vibebossRelease";
 import { parseVibeBossReleaseNotes } from "@t3tools/shared/vibebossReleaseNotes";

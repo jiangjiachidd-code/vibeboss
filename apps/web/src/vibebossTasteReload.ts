@@ -1,7 +1,7 @@
 // VibeBoss: after a pitfall memory write in settings, both lists and the details of every entry it
 // touched read again, including a related entry whose panel is not open.
 import { RegistryContext } from "@effect/atom-react";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useContext } from "react";
 
 import { vibeBossEnvironment } from "./state/vibeboss";

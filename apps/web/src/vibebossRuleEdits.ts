@@ -1,5 +1,5 @@
 // VibeBoss: applies accepted rules-check suggestions to the Rules page's draft config.
-import type { VibeBossConfig, VibeBossRuleSuggestion } from "@t3tools/contracts";
+import type { VibeBossConfig, VibeBossRuleSuggestion } from "@t3tools/contracts/vibeboss";
 
 function textOf(config: VibeBossConfig, target: string): string {
   if (target === "shared") return config.sharedRules ?? "";

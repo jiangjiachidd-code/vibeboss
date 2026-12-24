@@ -1,8 +1,8 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   VibeBossTodayExtractSchedule,
   VibeBossTodayState,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossToday";
 import { T, useGT } from "gt-react";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 

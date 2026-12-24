@@ -1,25 +1,23 @@
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
-import {
-  AuthProvidersManageScope,
-  type EnvironmentId,
-  type ProviderInstanceId,
-  type ServerProvider,
-} from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
+import { missingProviderDetail } from "@t3tools/client-runtime/provider-status";
+import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
+import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { displayVibeBossError } from "@t3tools/shared/vibebossRelease";
 import { useNavigate } from "@tanstack/react-router";
-import { mSource, msg, T, useGT, useMessages } from "gt-react";
-import { memo, useRef, useState, useSyncExternalStore } from "react";
+import { msg, mSource, T, useGT, useMessages } from "gt-react";
 import { InfoIcon, XIcon } from "lucide-react";
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "../ui/alert";
-import { Button, InlineButton } from "../ui/button";
+import { memo, useRef, useState, useSyncExternalStore } from "react";
 import type { MessageResolver } from "../../i18n/messages";
-import { missingProviderDetail } from "../settings/providerStatus";
 import { formatProviderDriverKindLabel } from "../../providerModels";
 import { useEnvironments } from "../../state/environments";
 import { serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "../ui/alert";
+import { Button, InlineButton } from "../ui/button";
 import { RefreshIcon } from "../ui/refresh-icon";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 

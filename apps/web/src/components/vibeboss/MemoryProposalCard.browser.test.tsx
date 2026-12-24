@@ -1,19 +1,16 @@
-import {
-  EnvironmentId,
-  type MemoryProposal,
-  type MemoryProposalItem,
-  memoryProposalExamples,
-  ThreadId,
-  VibeBossError,
-} from "@t3tools/contracts";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type { MemoryProposal, MemoryProposalItem } from "@t3tools/contracts/vibebossMemoryProposal";
+import { memoryProposalExamples } from "@t3tools/contracts/vibebossMemoryProposal.examples";
 import * as Effect from "effect/Effect";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import { render } from "../../../test/render";
-import { useMemoryProposalStore } from "../../vibebossMemoryProposalStore";
 import { useMemoryProposalPreviews } from "../../vibebossMemoryProposalPreview";
+import { useMemoryProposalStore } from "../../vibebossMemoryProposalStore";
 import { MemoryProposalCard } from "./MemoryProposalCard";
 import { MemoryProposalPanel } from "./MemoryProposalPanel";
 

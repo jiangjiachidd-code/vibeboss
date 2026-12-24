@@ -1,4 +1,5 @@
-import type { DesktopBridge, VibeBossWhatsNew } from "@t3tools/contracts";
+import type { DesktopBridge } from "@t3tools/contracts/ipc";
+import type { VibeBossWhatsNew } from "@t3tools/contracts/vibebossWhatsNew";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

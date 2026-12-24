@@ -4,7 +4,7 @@ import {
   type DemoSlot,
   type DemoStatus,
   type SlotStatus,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossDemo";
 
 /** Sent by the desktop app when Escape goes unhandled in a browser page. */
 export const VIBEBOSS_DEMO_BACK_ACTION = "vibeboss.demo.back";

@@ -1,18 +1,18 @@
 /* oxlint-disable shadcn/no-unknown-classes -- Classes are scoped in VibeBossOnboardingActions.css, which mirrors the approved demo's action pages. */
 import { useAtomValue } from "@effect/atom-react";
-import type { VibeBossTodayLogin } from "@t3tools/contracts";
+import type { VibeBossTodayLogin } from "@t3tools/contracts/vibebossToday";
 import { T, useGT } from "gt-react";
 import { CalendarDaysIcon, FileTextIcon, ListChecksIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useState } from "react";
 
-import { environmentServerConfigsAtom } from "../../state/server";
 import { useEnvironmentQuery } from "../../state/query";
+import { environmentServerConfigsAtom } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
+import { TodayLoginDialog } from "./TodayLoginDialog";
 import { Success, TaskSheet, type ActionPageProps } from "./VibeBossOnboardingActions";
 import { ONBOARDING_AGENTS } from "./VibeBossOnboardingAgents";
 import { useEnsureAcpPresetInstance } from "./useVibeBossAcpPresetInstance";
-import { TodayLoginDialog } from "./TodayLoginDialog";
 
 const POLL_MS = 3000;
 const POLL_FOR_MS = 120_000;

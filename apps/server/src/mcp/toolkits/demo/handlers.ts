@@ -1,18 +1,19 @@
-import { isDelegatedAppThread, ThreadId } from "@t3tools/contracts";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { isDelegatedAppThread } from "@t3tools/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Config from "../../../config.ts";
-import * as Recall from "../../../vibeboss/TasteRecall.ts";
-import * as Design from "../../../vibeboss/TasteDesign.ts";
 import * as DemoFiles from "../../../vibeboss/DemoFiles.ts";
 import * as Slots from "../../../vibeboss/DemoSlots.ts";
+import * as Design from "../../../vibeboss/TasteDesign.ts";
+import * as Recall from "../../../vibeboss/TasteRecall.ts";
 
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
 import * as ProjectService from "../../../project/ProjectService.ts";
+import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import { DemoToolkit } from "./tools.ts";

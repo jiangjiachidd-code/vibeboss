@@ -1,31 +1,31 @@
 import { threadKey } from "@t3tools/client-runtime/state/entities";
 import { buildPendingUserInputAnswers } from "@t3tools/client-runtime/state/pending-user-input";
 import { executeAtomQuery, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
 import {
   hasUnseenCompletion,
   resolveThreadListRowStatus,
 } from "@t3tools/client-runtime/state/thread-status";
+import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
 import { refreshUsageLimits } from "@t3tools/client-runtime/state/usage";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSettingsWriteScope,
-  type EnvironmentId,
-  type MemoryProposal,
-  type ThreadId,
-  type VibeBossHudAction,
-  type VibeBossHudSnapshot,
-} from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossHudAction, VibeBossHudSnapshot } from "@t3tools/contracts/vibebossHud";
+import type { MemoryProposal } from "@t3tools/contracts/vibebossMemoryProposal";
 import { collectLimitAccounts, remainingPercent } from "@t3tools/shared/usageLimits";
 import { formatResetsIn } from "@t3tools/shared/usageLimitsCopy";
 import type { AnyRouter } from "@tanstack/react-router";
-import { type AtomRegistry, Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
+import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { msg } from "gt-react";
 import { resolveThreadLastVisitedAt } from "./components/Sidebar.logic";
 import { providerClients } from "./components/settings/providerDriverMeta";
+import { showsChange } from "./components/vibeboss/memoryProposal.logic";
 import { subscribeLocalStorageKey } from "./hooks/useLocalStorage";
 import { m } from "./i18n/messages";
 import { environmentPresentations } from "./state/presentation";
+import { environmentProjects } from "./state/projects";
 import { serverEnvironment } from "./state/server";
 import { readEnvironmentScope } from "./state/session";
 import {
@@ -33,15 +33,9 @@ import {
   environmentThreadShells,
   threadEnvironment,
 } from "./state/threads";
+import { vibeBossEnvironment } from "./state/vibeboss";
 import { useUiStateStore } from "./uiStateStore";
 import { HUD_STORAGE_KEYS, readHudAppearance } from "./vibebossAppearance";
-import { vibeBossEnvironment } from "./state/vibeboss";
-import {
-  openTodayTodo,
-  refreshTodayLists,
-  todayAttentionAtom,
-  todayNoticeAtom,
-} from "./vibebossTodayReminders";
 import {
   buildHudSnapshot,
   hudDoneKey,
@@ -54,21 +48,23 @@ import {
   type HudThread,
   type HudUsageAccount,
 } from "./vibebossHud.logic";
-import { showsChange } from "./components/vibeboss/memoryProposal.logic";
-import { msg } from "gt-react";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import { environmentProjects } from "./state/projects";
-import {
-  memoryProposalKey,
-  newestProposal,
-  useMemoryProposalStore,
-} from "./vibebossMemoryProposalStore";
 import { refreshMemoryDestinations } from "./vibebossMemoryDestinationRefresh";
 import {
   loadMemoryProposalPreview,
   previewKey,
   useMemoryProposalPreviews,
 } from "./vibebossMemoryProposalPreview";
+import {
+  memoryProposalKey,
+  newestProposal,
+  useMemoryProposalStore,
+} from "./vibebossMemoryProposalStore";
+import {
+  openTodayTodo,
+  refreshTodayLists,
+  todayAttentionAtom,
+  todayNoticeAtom,
+} from "./vibebossTodayReminders";
 
 const AVATAR_PIXELS = 88;
 const USAGE_NOTICE_MS = 8_000;

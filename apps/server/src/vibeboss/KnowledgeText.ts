@@ -1,5 +1,5 @@
 // Only chat attachments cache extracted text beside the original file.
-import { VibeBossError } from "@t3tools/contracts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 

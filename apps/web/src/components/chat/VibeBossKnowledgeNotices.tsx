@@ -1,5 +1,5 @@
 // VibeBoss: "knowledge updated" lines in a conversation, one per organizer batch that changed knowledge.
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { ChevronRightIcon, LibraryIcon } from "lucide-react";
 import { use, useEffect, useState } from "react";
 

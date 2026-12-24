@@ -1,5 +1,5 @@
-import type { VibeBossKnowledgeScanStatus } from "@t3tools/contracts";
-import { VIBE_BOSS_KNOWLEDGE_PAGE_SIZE } from "@t3tools/contracts";
+import type { VibeBossKnowledgeScanStatus } from "@t3tools/contracts/vibebossKnowledge";
+import { VIBE_BOSS_KNOWLEDGE_PAGE_SIZE } from "@t3tools/contracts/vibebossKnowledge";
 import { T, useGT, Var } from "gt-react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 

@@ -1,4 +1,4 @@
-import type { VibeBossTodayTodo } from "@t3tools/contracts";
+import type { VibeBossTodayTodo } from "@t3tools/contracts/vibebossToday";
 import { describe, expect, it } from "vite-plus/test";
 
 import { weekStart, weekView } from "./todayWeek";

@@ -1,8 +1,9 @@
-import type { EnvironmentId, VibeBossTodayState } from "@t3tools/contracts";
-import { todayStamp } from "./todayTime";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossTodayState } from "@t3tools/contracts/vibebossToday";
 import { T, useGT, Var } from "gt-react";
 import { ArrowLeftIcon, XIcon } from "lucide-react";
 import { useState } from "react";
+import { todayStamp } from "./todayTime";
 
 import { cn } from "../../lib/utils";
 import { useAtomCommand } from "../../state/use-atom-command";

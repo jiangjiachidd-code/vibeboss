@@ -1,4 +1,4 @@
-import type { VibeBossHudRow, VibeBossHudSnapshot } from "@t3tools/contracts";
+import type { VibeBossHudRow, VibeBossHudSnapshot } from "@t3tools/contracts/vibebossHud";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { hudClientRequestId, hudEarCounts, hudMemoryCards, hudMemoryPending } from "./hudMemory.ts";

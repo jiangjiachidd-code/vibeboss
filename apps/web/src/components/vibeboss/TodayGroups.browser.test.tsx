@@ -1,11 +1,12 @@
-import {
-  EnvironmentId,
-  VibeBossError,
-  type VibeBossTodayGroupReading,
-  type VibeBossTodayModels,
-  type VibeBossTodayState,
-} from "@t3tools/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
+import type {
+  VibeBossTodayGroupReading,
+  VibeBossTodayModels,
+  VibeBossTodayState,
+} from "@t3tools/contracts/vibebossToday";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 

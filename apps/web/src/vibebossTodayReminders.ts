@@ -1,14 +1,16 @@
 import { executeAtomQuery, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, VibeBossTodayAttentionTodo } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { VibeBossTodayAttentionTodo } from "@t3tools/contracts/vibebossToday";
 import type { AnyRouter } from "@tanstack/react-router";
-import { Atom, type AtomRegistry } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import {
   freeToRemind,
   nextReadDelay,
+  reasonsLine,
   type ReminderClaim,
   reminderClaims,
-  reasonsLine,
   type ReminderGate,
 } from "./components/vibeboss/todayAttention";
 import { getClientSettings } from "./hooks/useSettings";

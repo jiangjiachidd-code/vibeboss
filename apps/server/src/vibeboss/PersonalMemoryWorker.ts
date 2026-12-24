@@ -1,6 +1,7 @@
 // VibeBoss: runs the daily personal memory tidy, and builds the model call that generate and tidy
 // share. Only an API model picked in memory settings runs them.
-import { textGeneratorForSelection, VibeBossError } from "@t3tools/contracts";
+import { textGeneratorForSelection } from "@t3tools/contracts/settings";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

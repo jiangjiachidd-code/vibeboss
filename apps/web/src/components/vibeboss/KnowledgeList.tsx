@@ -1,5 +1,8 @@
-import type { VibeBossKnowledgeDoc, VibeBossKnowledgeDocType } from "@t3tools/contracts";
-import { T, useGT, Var, plural, part } from "gt-react";
+import type {
+  VibeBossKnowledgeDoc,
+  VibeBossKnowledgeDocType,
+} from "@t3tools/contracts/vibebossKnowledge";
+import { part, plural, T, useGT, Var } from "gt-react";
 import {
   ChevronRightIcon,
   CloudCheckIcon,

@@ -1,12 +1,12 @@
 // oxlint-disable effecttsgo/global-date -- retention and Lark's local minute precision follow the host clock.
-import { VibeBossError } from "@t3tools/contracts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import * as Doubao from "./TodayDoubao.ts";
 import { LARK_FETCH_SCRIPT } from "./LarkFetchScript.ts";
+import * as Doubao from "./TodayDoubao.ts";
 import { Facts } from "./TodayLogic.ts";
 
 const Cache = Schema.Struct({

@@ -1,41 +1,42 @@
-import { expect, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
-import { DEFAULT_SERVER_SETTINGS, NodeId, ProjectId, RunId, ThreadId } from "@t3tools/contracts";
-import * as Effect from "effect/Effect";
-import * as Deferred from "effect/Deferred";
-import * as Recall from "./TasteRecall.ts";
+import { expect, it } from "@effect/vitest";
+import { EnvironmentId, NodeId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import { delivery } from "./TasteDelivery.ts";
+import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as Deferred from "effect/Deferred";
+import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
-import * as TestClock from "effect/testing/TestClock";
 import * as Path from "effect/Path";
+import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as Settings from "../serverSettings.ts";
-import * as Providers from "../provider/ProviderRegistry.ts";
-import * as Projects from "../project/ProjectService.ts";
+import * as TestClock from "effect/testing/TestClock";
+import * as Config from "../config.ts";
 import * as Invocation from "../mcp/McpInvocationContext.ts";
-import * as Threads from "../orchestration-v2/ThreadManagementService.ts";
-import * as ToolHandlers from "../mcp/toolkits/taste/handlers.ts";
+import { liveThreadShell } from "../mcp/McpToolAccess.testkit.ts";
 import * as ToolAccess from "../mcp/McpToolAccess.ts";
-import { TasteToolkit } from "../mcp/toolkits/taste/tools.ts";
 import * as Exposure from "../mcp/McpToolExposure.ts";
 import { advertisedJsonSchema } from "../mcp/advertisedJsonSchema.ts";
-import * as Stream from "effect/Stream";
-import { EnvironmentId, ProviderInstanceId } from "@t3tools/contracts";
-import * as Links from "./TasteLinks.ts";
-import * as Store from "./TasteStore.ts";
-import * as Config from "../config.ts";
+import * as ToolHandlers from "../mcp/toolkits/taste/handlers.ts";
+import { TasteToolkit } from "../mcp/toolkits/taste/tools.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import { liveThreadShell } from "../mcp/McpToolAccess.testkit.ts";
-import { ensureVibeBossSchema, hasPendingVibeBossSchema } from "./VibeBossSchema.ts";
-import * as Rules from "./VibeBoss.ts";
-import * as Versions from "./RulesVersions.ts";
+import * as Threads from "../orchestration-v2/ThreadManagementService.ts";
+import * as Projects from "../project/ProjectService.ts";
+import * as Providers from "../provider/ProviderRegistry.ts";
+import * as Settings from "../serverSettings.ts";
 import * as Guide from "./RulesGuide.ts";
-import * as Adapters from "./VibeBossProposalTools.ts";
+import * as Versions from "./RulesVersions.ts";
+import { delivery } from "./TasteDelivery.ts";
+import * as Links from "./TasteLinks.ts";
+import * as Recall from "./TasteRecall.ts";
+import * as Store from "./TasteStore.ts";
+import * as Rules from "./VibeBoss.ts";
 import * as Proposals from "./VibeBossMemoryProposals.ts";
 import { appendMarkdown } from "./VibeBossProposalFile.ts";
+import * as Adapters from "./VibeBossProposalTools.ts";
+import { ensureVibeBossSchema, hasPendingVibeBossSchema } from "./VibeBossSchema.ts";
 const origin = {
   threadId: ThreadId.make("main"),
   projectId: ProjectId.make("project"),
@@ -718,7 +719,7 @@ it.effect(
           ]),
           () => Effect.void,
         ).search("test", "memory_propose", { mode: "deferred-proxy" });
-        expect(discovered[0]?.inputSchema).toEqual(schema);
+        expect(discovered.tools[0]?.inputSchema).toEqual(schema);
         const call = Effect.fn(function* (
           provider: string,
           role: "main" | "native" | "delegated" | "linked" | "external",

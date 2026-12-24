@@ -78,7 +78,11 @@ export function MemoryModelRows({ searchable = true }: { readonly searchable?: b
     selection.model,
   );
   const instanceEntry = targets.entries.find((entry) => entry.instanceId === selection.instanceId);
-  const modelDisabledReason = useScopedModelDisabledReason(settings, targets.entries, true);
+  const modelDisabledReason = useScopedModelDisabledReason(
+    "memoryModelSelection",
+    settings,
+    targets.entries,
+  );
   const setModel = (next: ReturnType<typeof createModelSelection>) => {
     const reason = modelDisabledReason(next.instanceId, next.model);
     if (reason) {

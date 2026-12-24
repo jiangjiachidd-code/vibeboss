@@ -1,9 +1,9 @@
-import type { EnvironmentId } from "@t3tools/contracts";
+import { endpointDefaultPreferenceKey } from "@t3tools/client-runtime/environment-access";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { type ComponentProps, useState } from "react";
 import { AuthorizedClientsHeaderAction, PairingClientsList } from "./AuthorizedClientsSettings";
-import { endpointDefaultPreferenceKey } from "./ConnectionsSettings.logic";
-import { useMobileAccess } from "./VibeBossMobileAccessProvider";
 import { VibeBossMobileAccess } from "./VibeBossMobileAccess";
+import { useMobileAccess } from "./VibeBossMobileAccessProvider";
 
 type PairingOptions = Pick<
   ComponentProps<typeof AuthorizedClientsHeaderAction>,
@@ -63,8 +63,7 @@ export function useVibeBossMobilePairing({
                 setMobilePairingId(created.id);
                 onPairingLinkCreated(created);
               }}
-              clientSessions={null}
-              isRevokingOtherClients={false}
+              canRevokeOthers={false}
               onRevokeOtherClients={() => {}}
             />
           ) : null

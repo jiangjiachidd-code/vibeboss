@@ -1,19 +1,20 @@
-import * as Schema from "effect/Schema";
-import { OrchestratorMcpFailure, VibeBossError } from "@t3tools/contracts";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 
 import * as Config from "../../../config.ts";
 
 import * as Providers from "../../../provider/ProviderRegistry.ts";
-import * as Rules from "../../../vibeboss/VibeBoss.ts";
-import * as Versions from "../../../vibeboss/RulesVersions.ts";
-import { ruleLead } from "../ruleLead.ts";
-import { GUIDE_INSTRUCTIONS, isGuide } from "../../../vibeboss/TastePrompts.ts";
 import * as Guide from "../../../vibeboss/RulesGuide.ts";
-import * as Store from "../../../vibeboss/TasteStore.ts";
+import * as Versions from "../../../vibeboss/RulesVersions.ts";
+import { GUIDE_INSTRUCTIONS, isGuide } from "../../../vibeboss/TastePrompts.ts";
 import * as Recall from "../../../vibeboss/TasteRecall.ts";
+import * as Store from "../../../vibeboss/TasteStore.ts";
+import * as Rules from "../../../vibeboss/VibeBoss.ts";
 import * as Proposals from "../../../vibeboss/VibeBossProposalTools.ts";
 import * as Access from "../../McpToolAccess.ts";
+import { ruleLead } from "../ruleLead.ts";
 import { TasteToolkit } from "./tools.ts";
 const failure = (detail: string) =>
   new OrchestratorMcpFailure({ code: "invalid_request", message: detail });

@@ -1,18 +1,20 @@
-import { tunnelPaths, type TunnelAction } from "@t3tools/contracts";
+import { tunnelPaths, type TunnelAction } from "@t3tools/contracts/vibebossTunnel";
 import {
   localTunnelMac,
-  tunnelProofPath,
   mobileIngressMac,
   mobileIngressPath,
+  tunnelProofPath,
 } from "@t3tools/shared/VibeBossTunnelProof";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 import * as Digest from "effect/crypto/Digest";
-import * as Base64Url from "effect/encoding/Base64Url";
 import * as Mac from "effect/crypto/Mac";
 import * as SecureRandom from "effect/crypto/SecureRandom";
-import * as Schema from "effect/Schema";
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+import * as Base64Url from "effect/encoding/Base64Url";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 const encode = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const Signed = Schema.Struct({ body: Schema.String, proof: Schema.String });

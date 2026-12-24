@@ -1,50 +1,11 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { type FileTabMode, useRightPanelStore } from "~/rightPanelStore";
-import {
-  DownloadIcon,
-  CopyIcon,
-  CheckIcon,
-  Code2Icon,
-  EyeIcon,
-  QuoteIcon,
-  Table2Icon,
-} from "lucide-react";
-import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
-import { shortcutLabelForCommand } from "~/keybindings";
-import { type MessageResolver } from "~/i18n/messages";
-import { useFormattingLocale } from "~/i18n/I18nProvider";
-import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";
-import { Button } from "~/components/ui/button";
-import { Spinner } from "~/components/ui/spinner";
-import {
-  type AssetResource,
-  AuthPreviewOperateScope,
-  type EditorId,
-  type EnvironmentId,
-  type PreviewAnnotationPayload,
-  type ProjectId,
-  type ResolvedKeybindingsConfig,
-  type ScopedThreadRef,
-} from "@t3tools/contracts";
-import { filePreviewDelimiter } from "@t3tools/shared/delimitedPreview";
-import { AuthFilesystemWriteScope } from "@t3tools/contracts";
-import {
-  isWorkspaceAudioPreviewPath,
-  isWorkspaceImagePreviewPath,
-  isWorkspaceFontPreviewPath,
-  isWorkspaceVideoPreviewPath,
-  officePreviewKind,
-  binaryPreviewKind,
-} from "@t3tools/shared/filePreview";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
 import {
-  uniformLineEndings,
-  VirtualizedFile,
-  type File as FileInstance,
   type FileContents,
+  type File as FileInstance,
   type PostRenderPhase,
   type SelectedLineRange,
+  uniformLineEndings,
+  VirtualizedFile,
 } from "@pierre/diffs";
 import {
   Editor,
@@ -53,113 +14,131 @@ import {
   type EditorOptions,
 } from "@pierre/diffs/edit";
 import { EditProvider, File, Virtualizer } from "@pierre/diffs/react";
-import { DiffWorkerPoolProvider } from "../DiffWorkerPoolProvider";
-import { useEditableAfterHighlight } from "./useEditableAfterHighlight";
-import { useFilesystemReadAccess } from "~/state/filesystem";
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { mediaFileReference } from "@t3tools/client-runtime/media-reference";
+import { revisionedQuery } from "@t3tools/client-runtime/state/revisionedQuery";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import { mediaFileReference } from "@t3tools/client-runtime/media-reference";
-import { FolderTree, Globe2, WrapTextIcon } from "lucide-react";
-import * as Schema from "effect/Schema";
+import type { AssetResource } from "@t3tools/contracts/assets";
+import { AuthFilesystemWriteScope, AuthPreviewOperateScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { EditorId } from "@t3tools/contracts/editor";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { PreviewAnnotationPayload } from "@t3tools/contracts/ipc";
+import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
+import { filePreviewDelimiter } from "@t3tools/shared/delimitedPreview";
+import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
 import {
+  binaryPreviewKind,
+  isWorkspaceAudioPreviewPath,
+  isWorkspaceFontPreviewPath,
+  isWorkspaceImagePreviewPath,
+  isWorkspaceVideoPreviewPath,
+  officePreviewKind,
+} from "@t3tools/shared/filePreview";
+import { splitMarkdown } from "@t3tools/shared/markdownChunks";
+import { setMarkdownTaskChecked } from "@t3tools/shared/markdownTaskEdits";
+import { isHostPath } from "@t3tools/shared/path";
+import * as Schema from "effect/Schema";
+import * as Atom from "effect/reactivity/Atom";
+import { msg, part, plural, T, useGT, useMessages, Var } from "gt-react";
+import {
+  CheckIcon,
+  Code2Icon,
+  CopyIcon,
+  DownloadIcon,
+  EyeIcon,
+  FolderTree,
+  Globe2,
+  QuoteIcon,
+  Table2Icon,
+  WrapTextIcon,
+} from "lucide-react";
+import {
+  type ComponentProps,
   lazy,
+  type ReactNode,
+  type RefObject,
   Suspense,
   useContext,
   useEffect,
   useEffectEvent,
   useRef,
   useState,
-  type ComponentProps,
-  type ReactNode,
-  type RefObject,
 } from "react";
-
-import { isBrowserPreviewFile, openFileInPreview } from "~/browser/openFileInPreview";
 import { useAssetUrlRefresh } from "~/assets/assetUrls";
 import { useOpenAssetUrlState } from "~/assets/openAssetUrl";
-import { clientHostEnvironmentAtom } from "~/state/clientHostEnvironment";
+import { isBrowserPreviewFile, openFileInPreview } from "~/browser/openFileInPreview";
+import { usePreviewAvailable } from "~/browser/previewRuntime";
 import { OpenInPicker } from "~/components/chat/OpenInPicker";
 import { fileManagerActionForPath } from "~/components/chat/OpenInPicker.logic";
-import { MediaVideoPlayer } from "~/components/media/MediaVideoPlayer";
+import { readComposerImageBytes } from "~/components/chat/composerAttachmentFiles";
 import { MediaActions, type MediaActionSource } from "~/components/media/MediaActions";
-import { useRemoteOpenState } from "~/remoteOpen";
-import { useClientSettings } from "~/hooks/useSettings";
-import { useTheme } from "~/hooks/useTheme";
-import { useStableCallback } from "~/hooks/useStableCallback";
-import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "~/hooks/useLocalStorage";
-import { useDiffThemeName } from "~/lib/diffRendering";
-import { observeResize } from "~/lib/observeResize";
-import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
-import { cn } from "~/lib/utils";
-import { requestWorkspaceFocus } from "~/lib/workspaceFocus";
-import type { ChatFileAttachment } from "~/types";
-import { isHostPath } from "@t3tools/shared/path";
-import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
+import { MediaVideoPlayer } from "~/components/media/MediaVideoPlayer";
+import { Button } from "~/components/ui/button";
 import { ScrollArea } from "~/components/ui/scroll-area";
+import { Spinner } from "~/components/ui/spinner";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";
+import { FileEditingGlow } from "~/components/vibeboss/FileEditingGlow";
+import type { PdfAnnotationConfig } from "~/components/vibeboss/PdfAnnotationLayer";
+import type { SpreadsheetAnnotationConfig } from "~/components/vibeboss/SpreadsheetAnnotationLayer";
+import {
+  parsePdfRegionAnnotationLocation,
+  spreadsheetDraftRangesForFile,
+} from "~/components/vibeboss/filePreviewAnnotation";
 import {
   type ComposerImageAttachment,
   type DraftId,
   useComposerDraftStore,
 } from "~/composerDraftStore";
+import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";
+import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "~/hooks/useLocalStorage";
+import { useClientSettings } from "~/hooks/useSettings";
+import { useStableCallback } from "~/hooks/useStableCallback";
+import { useTheme } from "~/hooks/useTheme";
+import { useFormattingLocale } from "~/i18n/I18nProvider";
+import type { MessageResolver } from "~/i18n/messages";
+import { shortcutLabelForCommand } from "~/keybindings";
+import { useDiffThemeName } from "~/lib/diffRendering";
+import { observeResize } from "~/lib/observeResize";
 import { capturePreviewAnnotationScreenshot } from "~/lib/previewAnnotation";
-import { readComposerImageBytes } from "~/components/chat/composerAttachmentFiles";
+import { PREFERRED_HIGHLIGHTER } from "~/lib/syntaxHighlighting";
+import { cn } from "~/lib/utils";
+import { requestWorkspaceFocus } from "~/lib/workspaceFocus";
+import { useRemoteOpenState } from "~/remoteOpen";
 import {
-  parsePdfRegionAnnotationLocation,
-  spreadsheetDraftRangesForFile,
-} from "~/components/vibeboss/filePreviewAnnotation";
-import { FileEditingGlow } from "~/components/vibeboss/FileEditingGlow";
-import type { PdfAnnotationConfig } from "~/components/vibeboss/PdfAnnotationLayer";
-import type { SpreadsheetAnnotationConfig } from "~/components/vibeboss/SpreadsheetAnnotationLayer";
-import { buildFileReviewComment, type ReviewCommentContext } from "~/reviewCommentContext";
+  buildFileReviewComment,
+  fileReviewCommentMatches,
+  type ReviewCommentContext,
+} from "~/reviewCommentContext";
+import { type FileTabMode, useRightPanelStore } from "~/rightPanelStore";
 import { assetEnvironment } from "~/state/assets";
-import { useFileDownload } from "./useFileDownload";
-import { usePreviewAvailable } from "~/browser/previewRuntime";
+import { clientHostEnvironmentAtom } from "~/state/clientHostEnvironment";
 import { useEnvironmentHttpBaseUrl, usePrimaryEnvironmentId } from "~/state/environments";
-import { hostEnvironmentIdAtom } from "~/state/primaryEnvironment";
+import { useFilesystemReadAccess } from "~/state/filesystem";
 import { previewEnvironment } from "~/state/preview";
+import { hostEnvironmentIdAtom } from "~/state/primaryEnvironment";
 import { serverEnvironment } from "~/state/server";
 import { useEnvironmentScope } from "~/state/session";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { useAtomQueryRunner } from "~/state/use-atom-query-runner";
-
+import type { ChatFileAttachment } from "~/types";
+import { DiffWorkerPoolProvider } from "../DiffWorkerPoolProvider";
+import { DiffCommentAnnotation } from "../diffs/DiffCommentAnnotation";
+import { useLongLineNotes } from "../diffs/StyledDiffCodeView";
 import type { AttachPreviewFile } from "../media/mediaContent";
+import { MarkdownSelectionToChatMenu } from "../vibeboss/MarkdownSelectionToChatMenu";
+import type { AddMarkdownSelectionToChat } from "../vibeboss/markdownSelectionQuote";
 import { AttachmentFilePreview } from "./AttachmentFilePreview";
 import { AudioPreview, browserCanPlayAudio } from "./AudioPreview";
 import { BrowserDocumentFrame, isPdfPreviewFile } from "./BrowserDocumentFrame";
+import { ChunkedMarkdown } from "./ChunkedMarkdown";
 import { DelimitedTablePreview } from "./DelimitedTablePreview";
-import { PreviewImage } from "./PreviewImage";
+import { FileBreadcrumbs } from "./FileBreadcrumbs";
 import FileBrowserPanel from "./FileBrowserPanel";
 import { FileExplorerPane } from "./FileExplorerPane";
-import { FileBreadcrumbs } from "./FileBreadcrumbs";
-import { breadcrumbPathOf, retainedBreadcrumbTrail, trailChildOf } from "./filePath";
-import { ChunkedMarkdown } from "./ChunkedMarkdown";
-import { MarkdownSelectionToChatMenu } from "../vibeboss/MarkdownSelectionToChatMenu";
-import type { AddMarkdownSelectionToChat } from "../vibeboss/markdownSelectionQuote";
-import { createPositionMemory, PreviewPositionKey, previewPositionKey } from "./previewPosition";
-import { splitMarkdown } from "@t3tools/shared/markdownChunks";
-import {
-  type FileCommentAnnotationEntry,
-  type FileCommentAnnotationGroup,
-  type FileCommentLineAnnotation,
-  formatFileCommentRange,
-  nextFileCommentId,
-  normalizeFileCommentRange,
-  remapFileCommentAnnotations,
-  promptFileCommentEntries,
-} from "./fileCommentAnnotations";
-import { clearFileEditorNativeSelection, installFileEditorDismissal } from "./fileEditorDismissal";
-import {
-  FILE_LINK_REVEAL_ATTRIBUTE,
-  FILE_LINK_REVEAL_UNSAFE_CSS,
-  FILE_SURFACE_SUBHEADER_CLASS,
-  FileSurfaceAction,
-  FileSurfaceFailure,
-  FileSurfaceLoading,
-} from "./fileSurfaceChrome";
-import SourceFilePreview, { type ReadOnlySourceQuoteSelection } from "./ReadOnlySourcePreview";
 import {
   type FileLineSelectionRange,
   FileSelectionToolbar,
@@ -170,12 +149,24 @@ import {
   resolveVisibleSelectionPlacement,
 } from "./FileSelectionToolbar";
 import LargeFilePreview from "./LargeFilePreview";
-import { countLineBreaks } from "./fullFileText";
-import { FULL_TEXT_MAX_BYTES } from "./largeTextProtocol";
-import { resolveCenteredFileLineScrollTop } from "./fileLineReveal";
-import { DiffCommentAnnotation } from "../diffs/DiffCommentAnnotation";
-import { useLongLineNotes } from "../diffs/StyledDiffCodeView";
+import { PreviewImage } from "./PreviewImage";
+import type { ReadOnlySourceQuoteSelection } from "./ReadOnlySourcePreview";
+import SourceFilePreview from "./ReadOnlySourcePreview";
+import {
+  type FileCommentAnnotationEntry,
+  type FileCommentAnnotationGroup,
+  type FileCommentLineAnnotation,
+  formatFileCommentRange,
+  nextFileCommentId,
+  normalizeFileCommentRange,
+  promptFileCommentEntries,
+  remapFileCommentAnnotations,
+  restoreFileCommentAnnotations,
+} from "./fileCommentAnnotations";
 import { projectFileCacheKey } from "./fileContentRevision";
+import { clearFileEditorNativeSelection, installFileEditorDismissal } from "./fileEditorDismissal";
+import { resolveCenteredFileLineScrollTop } from "./fileLineReveal";
+import { breadcrumbPathOf, retainedBreadcrumbTrail, trailChildOf } from "./filePath";
 import {
   filePreviewReadErrorMessage,
   isMarkdownPreviewFile,
@@ -185,14 +176,23 @@ import {
   shouldShowFileExplorer,
   workspaceAssetResource,
 } from "./filePreviewMode";
-import { setMarkdownTaskChecked } from "@t3tools/shared/markdownTaskEdits";
 import {
   changeFileSaveSession,
   dropFileDraft,
   saveOverChangedFile,
   useFileSaveSession,
 } from "./fileSaveSessions";
-import { revisionedQuery } from "@t3tools/client-runtime/state/revisionedQuery";
+import {
+  FILE_LINK_REVEAL_ATTRIBUTE,
+  FILE_LINK_REVEAL_UNSAFE_CSS,
+  FILE_SURFACE_SUBHEADER_CLASS,
+  FileSurfaceAction,
+  FileSurfaceFailure,
+  FileSurfaceLoading,
+} from "./fileSurfaceChrome";
+import { countLineBreaks } from "./fullFileText";
+import { FULL_TEXT_MAX_BYTES } from "./largeTextProtocol";
+import { createPositionMemory, PreviewPositionKey, previewPositionKey } from "./previewPosition";
 import {
   getOptimisticProjectFileQueryData,
   getProjectFileContents,
@@ -200,6 +200,8 @@ import {
   setProjectFileQueryData,
   useProjectFileQuery,
 } from "./projectFilesQueryState";
+import { useEditableAfterHighlight } from "./useEditableAfterHighlight";
+import { useFileDownload } from "./useFileDownload";
 
 const NO_FILE_REVISION_ATOM = Atom.make(null);
 
@@ -1099,13 +1101,13 @@ function EditableFileSurface({
   const messages = useMessages();
   const addReviewComment = useComposerDraftStore((store) => store.addReviewComment);
   const removeReviewComment = useComposerDraftStore((store) => store.removeReviewComment);
-  const promptCommentIds = new Set(
-    useComposerDraftStore(
-      (store) =>
-        store.getComposerDraft(composerDraftTarget)?.reviewComments ?? EMPTY_REVIEW_COMMENTS,
-    ).map((comment) => comment.id),
+  const reviewComments = useComposerDraftStore(
+    (store) => store.getComposerDraft(composerDraftTarget)?.reviewComments ?? EMPTY_REVIEW_COMMENTS,
   );
-  const [lineAnnotations, setLineAnnotations] = useState<FileCommentLineAnnotation[]>([]);
+  const promptCommentIds = new Set(reviewComments.map((comment) => comment.id));
+  const [lineAnnotations, setLineAnnotations] = useState<FileCommentLineAnnotation[]>(() =>
+    restoreFileCommentAnnotations(reviewComments, relativePath, contents),
+  );
   const [selectionOverride, setSelectionOverride] = useState<FileSelectionOverride | null>(null);
   const selectedRange =
     selectionOverride?.revealRequestId === revealRequestId ? selectionOverride.range : null;
@@ -1135,11 +1137,17 @@ function EditableFileSurface({
     // hidden yet keep line selection and the comment button off for the whole file.
     // Lone CR breaks lines too, as the editor and resolveRevealLine count them.
     const lineCount = lineAnnotations.length ? countLineBreaks(contents) + 1 : 0;
-    if (lineAnnotations.some((annotation) => annotation.lineNumber > lineCount)) {
+    // The view can open on cached contents, so restored comments are checked again here.
+    const isStale = (entry: FileCommentAnnotationEntry) => {
+      if (entry.kind === "draft") return entry.endLine > lineCount;
+      if (!entry.restored) return false;
+      const comment = reviewComments.find((candidate) => candidate.id === entry.id);
+      return !comment || !fileReviewCommentMatches(comment, contents);
+    };
+    if (lineAnnotations.some((annotation) => annotation.metadata.entries.some(isStale))) {
       setLineAnnotations(
         lineAnnotations.flatMap((annotation) => {
-          if (annotation.lineNumber <= lineCount) return [annotation];
-          const entries = annotation.metadata.entries.filter((entry) => entry.kind !== "draft");
+          const entries = annotation.metadata.entries.filter((entry) => !isStale(entry));
           return entries.length > 0 ? [{ ...annotation, metadata: { entries } }] : [];
         }),
       );

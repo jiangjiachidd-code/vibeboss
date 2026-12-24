@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@t3tools/contracts";
+import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { T, useGT, Var } from "gt-react";
 import { CircleHelpIcon, MoreVertical, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";

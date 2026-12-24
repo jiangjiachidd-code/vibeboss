@@ -1,4 +1,4 @@
-import { VibeBossError } from "@t3tools/contracts";
+import { VibeBossError } from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
 
 export const confirmRuleDraft = () =>

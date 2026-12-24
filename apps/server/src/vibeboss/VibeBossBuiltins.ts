@@ -9,7 +9,7 @@ import {
   type VibeBossBuiltins,
   VibeBossError,
   type VibeBossInstallBuiltinInput,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibeboss";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -18,10 +18,10 @@ import * as Schema from "effect/Schema";
 
 import builtinSkillFiles from "./builtinSkills.json" with { type: "json" };
 import {
+  cachedDirectoryNames,
   homes,
   type Homes,
   listDirNames,
-  cachedDirectoryNames,
   readJson,
   readJsonStrict,
   readText,

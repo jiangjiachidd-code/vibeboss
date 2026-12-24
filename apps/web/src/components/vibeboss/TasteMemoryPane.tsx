@@ -1,17 +1,17 @@
-import { useNavigate } from "@tanstack/react-router";
-import type { EnvironmentId } from "@t3tools/contracts";
-import {
-  isTasteScene,
-  TASTE_SCENES,
-  type TasteDetail as TasteDetailSchema,
-  type TasteEntry,
-  type TasteFields as EditableFields,
-  type TasteScene,
-} from "@t3tools/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import {
+  isTasteScene,
+  TASTE_SCENES,
+  type TasteFields as EditableFields,
+  type TasteDetail as TasteDetailSchema,
+  type TasteEntry,
+  type TasteScene,
+} from "@t3tools/contracts/vibebossTaste";
+import { useNavigate } from "@tanstack/react-router";
 import { msg, part, plural, T, useGT, useMessages, Var } from "gt-react";
 import { PlusIcon, XIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -21,14 +21,14 @@ import { cn } from "../../lib/utils";
 import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { vibeBossEnvironment } from "../../state/vibeboss";
-import { useTasteReload } from "../../vibebossTasteReload";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import { formatDayAwareTimestamp } from "../../timestampFormat";
+import { useTasteReload } from "../../vibebossTasteReload";
 import { Badge } from "../ui/badge";
-import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
+import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Spinner } from "../ui/spinner";
 import { Textarea } from "../ui/textarea";
 import { toastManager } from "../ui/toast";

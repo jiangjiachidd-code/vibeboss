@@ -1,8 +1,8 @@
-import {
-  ExecutionEnvironmentDescriptor,
-  type VibeBossMobileAccessCommand,
-  type VibeBossMobileAccessState,
-} from "@t3tools/contracts";
+import { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
+import type {
+  VibeBossMobileAccessCommand,
+  VibeBossMobileAccessState,
+} from "@t3tools/contracts/vibebossMobileAccess";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
 import * as RelayClient from "@t3tools/shared/relayClient";
 import * as CloudflaredRuntime from "@t3tools/shared/VibeBossCloudflaredRuntime";
@@ -13,27 +13,28 @@ import * as Effect from "effect/Effect";
 import * as Base64 from "effect/encoding/Base64";
 import * as FiberHandle from "effect/FiberHandle";
 import * as FileSystem from "effect/FileSystem";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Logger from "effect/Logger";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import { HttpClient, HttpClientResponse } from "effect/http";
-import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import * as DesktopManagedPolicy from "../app/DesktopManagedPolicy.ts";
-import { makeAccount } from "./VibeBossAccount.ts";
+import * as ElectronPowerMonitor from "../electron/ElectronPowerMonitor.ts";
+import * as ElectronSafeStorage from "../electron/ElectronSafeStorage.ts";
 import { makeIngressClient } from "./FreeTunnelClient.ts";
 import { resolveFreeTunnelEdges } from "./FreeTunnelEdges.ts";
 import { canEncrypt, makeLease, supervise } from "./FreeTunnelLease.ts";
-import * as ElectronPowerMonitor from "../electron/ElectronPowerMonitor.ts";
-import * as ElectronSafeStorage from "../electron/ElectronSafeStorage.ts";
+import { makeAccount } from "./VibeBossAccount.ts";
 
 const SavedTunnel = Schema.fromJsonString(
   Schema.Struct({

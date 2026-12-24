@@ -1,5 +1,5 @@
+import type { VibeBossMember } from "@t3tools/contracts/vibeboss";
 import { diffLines } from "diff";
-import type { VibeBossMember } from "@t3tools/contracts";
 
 function changedLines(before: string, after: string) {
   return diffLines(before, after, { ignoreNewlineAtEof: true })

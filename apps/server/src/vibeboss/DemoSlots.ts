@@ -1,19 +1,18 @@
 // oxlint-disable effecttsgo/node-builtin-import -- unique draft IDs.
-import * as NodeCrypto from "node:crypto";
+import type { NodeId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import {
-  demoFolderPath,
   demoAgentKind,
+  demoFolderPath,
   demoVersionPagePath,
   VIBEBOSS_DEMO_SLOTS,
-  type NodeId,
-  type ThreadId,
-  type ServerProvider,
-  type OrchestratorMcpFailure,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossDemo";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import type * as Path from "effect/Path";
 import type * as SqlClient from "effect/sql/SqlClient";
+import * as NodeCrypto from "node:crypto";
 import { draftPage, outputRoot, preparePanel, refuse } from "./DemoFiles.ts";
 import * as Library from "./DemoLibrary.ts";
 

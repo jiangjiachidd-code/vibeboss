@@ -1,29 +1,30 @@
 // oxlint-disable effecttsgo/node-builtin-import -- integration fixtures exercise the native HTTP and CONNECT interfaces.
-import * as NodeFSP from "node:fs/promises";
-import * as NodeHttps from "node:https";
-import * as NodeTls from "node:tls";
-import * as NodeHttp from "node:http";
-import * as NodeNet from "node:net";
-import * as NodeEvents from "node:events";
 import { describe, expect, it } from "@effect/vitest";
+import * as NodeEvents from "node:events";
+import * as NodeFSP from "node:fs/promises";
+import * as NodeHttp from "node:http";
+import * as NodeHttps from "node:https";
+import * as NodeNet from "node:net";
+import * as NodeTls from "node:tls";
 import { afterAll, vi } from "vite-plus/test";
 import * as PacForwarder from "./PacForwarder.ts";
 
-import { startPacForwarder, pacRoutes } from "./PacForwarder.ts";
-import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { FetchHttpClient, HttpClient } from "effect/http";
-import * as Layer from "effect/Layer";
-import * as Effect from "effect/Effect";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { agentEnvironment, currentEgress } from "@t3tools/shared/VibeBossEgress";
+import * as Effect from "effect/Effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as Layer from "effect/Layer";
 import * as DesktopTelemetryReceiver from "../resourceTelemetry/DesktopTelemetryReceiver.ts";
 import * as ServerSettings from "../serverSettings.ts";
-import { applyEgressSettings } from "./EgressSettingsListener.ts";
-import { readSystemPac } from "./SystemPac.ts";
-import { prepareRoute, selectEgress, start } from "./NetworkEgress.ts";
-import { agentEnvironment, currentEgress } from "@t3tools/shared/VibeBossEgress";
 import { makeClaudeEgressGuard } from "./ClaudeEgress.ts";
 import { checkRoutes, parseScutilPac, type Fetcher } from "./EgressRoute.ts";
+import { applyEgressSettings } from "./EgressSettingsListener.ts";
+import { prepareRoute, selectEgress, start } from "./NetworkEgress.ts";
+import { pacRoutes, startPacForwarder } from "./PacForwarder.ts";
+import { readSystemPac } from "./SystemPac.ts";
 
 // The backend captures inherited variables at module load. Only this test worker is configured.
 vi.hoisted(() => {

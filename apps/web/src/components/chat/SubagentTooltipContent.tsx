@@ -1,22 +1,19 @@
-import type {
-  OrchestrationV2ThreadShell,
-  OrchestrationV2TurnItemStatus,
-  OrchestrationProjectShell,
-  EnvironmentId,
-  ServerProvider,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  OrchestrationV2Subagent,
-} from "@t3tools/contracts";
 import {
   resolveSubagentMetadata,
   subagentCardPreview,
 } from "@t3tools/client-runtime/state/subagent-display";
 import { formatSelectedEffort } from "@t3tools/client-runtime/state/thread-execution";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+import type {
+  OrchestrationV2Subagent,
+  OrchestrationV2ThreadShell,
+  OrchestrationV2TurnItemStatus,
+} from "@t3tools/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { resolveSelectableModel } from "@t3tools/shared/model";
-import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import { useGT, useMessages } from "gt-react";
-import type { ReactNode } from "react";
 import {
   BotIcon,
   CheckIcon,
@@ -26,12 +23,14 @@ import {
   GitBranchIcon,
   TerminalIcon,
 } from "lucide-react";
+import type { ReactNode } from "react";
+import { cn } from "~/lib/utils";
+import { deriveProviderInstanceEntries, shouldShowInstanceBadge } from "../../providerInstances";
 import { ThreadHoverCard } from "../ThreadHoverCard";
 import { MiddleTruncate } from "../ui/middle-truncate";
 import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
 import { useProviderInstancePresentation } from "./ProviderStartingIcon";
-import { cn } from "~/lib/utils";
-import { deriveProviderInstanceEntries, shouldShowInstanceBadge } from "../../providerInstances";
+import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 
 export function SubagentTooltipContent(props: {
   /** Where `providers` come from, for the icon set under agent providers. */
@@ -64,7 +63,13 @@ export function SubagentTooltipContent(props: {
     modelLabel,
     modelSlug,
     workspace: metadata,
-  } = resolveSubagentMetadata({ ...props, modelSelection: childSelection }, messages);
+  } = resolveSubagentMetadata(
+    {
+      ...props,
+      modelSelection: props.model?.trim() ? props.modelSelection : childSelection,
+    },
+    messages,
+  );
   const hasProjectRow =
     props.parentThread !== undefined &&
     props.childProject !== undefined &&

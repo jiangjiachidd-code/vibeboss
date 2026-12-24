@@ -3,19 +3,17 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  ProviderInstallState,
-  ProviderInstanceId,
-  ServerProvider,
-  VibeBossTodayLogin,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ProviderInstallState } from "@t3tools/contracts/providerSetup";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { VibeBossTodayLogin } from "@t3tools/contracts/vibebossToday";
 import { T, useGT, useMessages } from "gt-react";
 import { CheckIcon, DownloadIcon, LaptopIcon, RotateCcwIcon, Trash2Icon } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { ensureLocalApi } from "../../localApi";
 import { cn } from "../../lib/utils";
+import { ensureLocalApi } from "../../localApi";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";

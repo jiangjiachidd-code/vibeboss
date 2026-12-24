@@ -1,15 +1,15 @@
 // oxlint-disable effecttsgo/node-builtin-import -- old draft filenames are hashes of thread IDs.
-import * as NodeCrypto from "node:crypto";
-import { type ThreadId } from "@t3tools/contracts";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as SqlClient from "effect/sql/SqlClient";
+import * as NodeCrypto from "node:crypto";
 import * as Providers from "../provider/ProviderRegistry.ts";
-import * as Rules from "./VibeBoss.ts";
-import * as Guide from "./RulesGuide.ts";
 import * as Memory from "./PersonalMemory.ts";
 import * as Drafts from "./RuleDrafts.ts";
+import * as Guide from "./RulesGuide.ts";
+import * as Rules from "./VibeBoss.ts";
 
 export const recoverLegacyDrafts = Effect.fn("MemoryProposal.recoverLegacyDrafts")(function* () {
   const fs = yield* FileSystem.FileSystem,

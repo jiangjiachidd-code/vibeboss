@@ -1,20 +1,18 @@
 // oxlint-disable effecttsgo/node-builtin-import -- stable SHA-256 identifiers and atomic file names.
-import * as DateTime from "effect/DateTime";
-import * as NodeCrypto from "node:crypto";
-import { historyChanges, roster } from "./HistoryChanges.ts";
+import { VibeBossConfig, VibeBossError, VibeBossMember } from "@t3tools/contracts/vibeboss";
 import {
   RulesHistoryKind,
   type RulesHistoryEntry,
   type RulesHistoryInput,
-  VibeBossError,
-  VibeBossMember,
-  VibeBossConfig,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/vibebossHistory";
+import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
+import * as NodeCrypto from "node:crypto";
+import { historyChanges, roster } from "./HistoryChanges.ts";
 
 export const serialized = Semaphore.makeUnsafe(1).withPermits(1);
 export const fields = (config: Pick<VibeBossConfig, "leadRules" | "members">) => ({
