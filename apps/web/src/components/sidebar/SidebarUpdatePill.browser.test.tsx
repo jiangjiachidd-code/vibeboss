@@ -245,11 +245,11 @@ describe("SidebarUpdatePill install", () => {
 
 describe("SidebarChromeFooter at the narrowest sidebar", () => {
   it.each([
-    ["one update button", "up-to-date", 5],
-    ["the manual update notice and Update everything", "manual", 6],
-  ] as const)("keeps every button inside with %s", async (_, status, count) => {
+    ["an available VibeBoss update", "available", /0\.0\.50-nightly\.2/],
+    ["the manual update notice", "manual", "Manual update required"],
+  ] as const)("keeps every button inside with %s", async (_, status, buttonName) => {
     await page.viewport(1280, 800);
-    setup({ ...nightlyUpdate([]), status }, { hasUpdates: true });
+    setup({ ...nightlyUpdate([]), status });
     await using screen = await render(
       <SidebarProvider style={{ "--sidebar-width": "13rem" } as CSSProperties}>
         <Sidebar>
@@ -257,12 +257,16 @@ describe("SidebarChromeFooter at the narrowest sidebar", () => {
         </Sidebar>
       </SidebarProvider>,
     );
-    const last = screen.getByRole("button", { name: "Update everything" });
-    await expect.element(last).toBeVisible();
-    const footer = last.element().closest('[data-sidebar="footer"]')!;
-    expect(footer.querySelectorAll("button")).toHaveLength(count);
-    expect(last.element().getBoundingClientRect().right).toBeLessThanOrEqual(
-      footer.getBoundingClientRect().right,
-    );
+    const update = screen.getByRole("button", { name: buttonName });
+    await expect.element(update).toBeVisible();
+    const footer = update.element().closest('[data-sidebar="footer"]')!;
+    const buttons = footer.querySelectorAll("button");
+    expect(buttons).toHaveLength(5);
+    const bounds = footer.getBoundingClientRect();
+    for (const button of buttons) {
+      const buttonBounds = button.getBoundingClientRect();
+      expect(buttonBounds.left).toBeGreaterThanOrEqual(bounds.left);
+      expect(buttonBounds.right).toBeLessThanOrEqual(bounds.right);
+    }
   });
 });

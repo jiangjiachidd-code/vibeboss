@@ -12,16 +12,13 @@ import {
   latestDemoPanelOpenCall,
   VIBEBOSS_DEMO_BACK_ACTION,
 } from "~/vibebossDemos";
+import { useQuietThreadVisibleTurnItemsValue } from "~/state/entities";
 import { isOpenedDemoTab } from "./VibeBossDemoTabs";
 
 const isDemoPanelOpenTool = (toolName: string | null) =>
   resolveT3McpToolId(toolName) === "demo_open";
 
-/** Opens the Demo panel when an agent in this thread opens a Demo slot. */
-export function useDemoPanelAutoOpen(
-  threadRef: ScopedThreadRef | null,
-  items: ReadonlyArray<ThreadStructureVisibleTurnItem>,
-) {
+function selectLatestDemoPanelOpenCall(items: ReadonlyArray<ThreadStructureVisibleTurnItem>) {
   const calls = items.flatMap(({ item }) =>
     item.type === "dynamic_tool"
       ? [
@@ -34,7 +31,15 @@ export function useDemoPanelAutoOpen(
         ]
       : [],
   );
-  const latest = latestDemoPanelOpenCall(calls, isDemoPanelOpenTool);
+  return latestDemoPanelOpenCall(calls, isDemoPanelOpenTool);
+}
+
+/** Opens the Demo panel when an agent in this thread opens a Demo slot. */
+export function useDemoPanelAutoOpen(
+  threadRef: ScopedThreadRef | null,
+  detailRef: ScopedThreadRef | null,
+) {
+  const latest = useQuietThreadVisibleTurnItemsValue(detailRef, selectLatestDemoPanelOpenCall);
   const latestId = latest?.id ?? null;
   const latestCompletedAtMs = latest?.completedAtMs ?? null;
   const opened = useRef(new Map<string, number>());

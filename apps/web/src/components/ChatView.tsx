@@ -796,7 +796,6 @@ export default function ChatView(props: ChatViewProps) {
     serverProjection,
     activeProviderThread,
   );
-  const serverVisibleTurnItems = useQuietThreadVisibleTurnItems(routeThreadDetailRef);
   const serverConversationRows = useQuietThreadVisibleTurnItemsValue(
     routeThreadDetailRef,
     selectConversationRows,
@@ -835,13 +834,20 @@ export default function ChatView(props: ChatViewProps) {
       loading: serverThreadHistory.loading,
       error: serverThreadHistory.error,
       gaps: historyGaps,
-      jumpCursor: () =>
-        JSON.stringify([
-          historyGaps.at(-1)?.cursor ?? serverThreadHistory.historyCursor,
-          ...serverVisibleTurnItems.flatMap(({ item }) =>
+      jumpCursor: () => {
+        const history = appAtomRegistry.get(
+          environmentThreadDetails.historyAtom(routeThreadDetailRef),
+        );
+        const rows = appAtomRegistry.get(
+          environmentThreadDetails.quietVisibleTurnItemsAtom(routeThreadDetailRef),
+        );
+        return JSON.stringify([
+          history.gaps?.at(-1)?.cursor ?? history.historyCursor,
+          ...rows.flatMap(({ item }) =>
             item.deferredWork?.deferredTurn ? [item.deferredWork.cursor] : [],
           ),
-        ]),
+        ]);
+      },
       onLoadEarlier: (throughEntryId, runId, transient) => {
         const request = loadEarlierThreadHistory({
           environmentId: routeThreadDetailRef.environmentId,
@@ -2064,7 +2070,7 @@ export default function ChatView(props: ChatViewProps) {
       ? selectThreadStartCheckpointInPagedHistory
       : selectThreadStartCheckpointInFullHistory,
   );
-  useDemoPanelAutoOpen(activeThreadRef, serverVisibleTurnItems);
+  useDemoPanelAutoOpen(activeThreadRef, routeThreadDetailRef);
 
   const gitStatusCwd = activeThread?.worktreePath ?? gitCwd;
   const gitStatusAtom =
@@ -2169,20 +2175,38 @@ export default function ChatView(props: ChatViewProps) {
   const activeProjectCwd = activeProject?.workspaceRoot ?? null;
   const activeThreadWorktreePath = activeThread?.worktreePath ?? null;
   const activeWorkspaceRoot = activeThreadWorktreePath ?? activeProjectCwd ?? undefined;
-  const rawEditingFileSurfaceIds = deriveActiveEditingSurfaceIds({
-    activeRunId: activeRuntime?.activeRunId ?? null,
-    runtime: activeRuntime,
-    runCompleted: activeActivityRun !== null && activeActivityRun.completedAt !== null,
-    turnItems: serverVisibleTurnItems,
-    workspaceRoot: activeWorkspaceRoot,
-    surfaces: renderedRightPanelSurfaces,
-  });
-  const completedEditFileSurfaceIds = deriveCompletedEditSurfaceIds({
-    runId: activeActivityRun?.runId ?? null,
-    turnItems: serverVisibleTurnItems,
-    workspaceRoot: activeWorkspaceRoot,
-    surfaces: renderedRightPanelSurfaces,
-  });
+  // The selector compares arrays by content, so only changes to matching tabs reach ChatView.
+  const fileEditSurfaceIds = useQuietThreadVisibleTurnItemsValue(
+    renderedRightPanelSurfaces.some(
+      (surface) => surface.kind === "file" && surface.attachment === undefined,
+    )
+      ? routeThreadDetailRef
+      : null,
+    (turnItems) => {
+      const fileTabs = {
+        turnItems,
+        workspaceRoot: activeWorkspaceRoot,
+        surfaces: renderedRightPanelSurfaces,
+      };
+      return {
+        running: [
+          ...deriveActiveEditingSurfaceIds({
+            ...fileTabs,
+            activeRunId: activeRuntime?.activeRunId ?? null,
+            runtime: activeRuntime,
+            runCompleted: activeActivityRun !== null && activeActivityRun.completedAt !== null,
+          }),
+        ],
+        completed: [
+          ...deriveCompletedEditSurfaceIds({
+            ...fileTabs,
+            runId: activeActivityRun?.runId ?? null,
+          }),
+        ],
+      };
+    },
+  );
+  const completedEditFileSurfaceIds = new Set(fileEditSurfaceIds.completed);
   const draftReviewCommentsForTabs = useComposerDraftStore(
     (store) => store.getComposerDraft(composerDraftTarget)?.reviewComments,
   );
@@ -2198,7 +2222,7 @@ export default function ChatView(props: ChatViewProps) {
     }),
   );
   const editingFileSurfaceIds = useDelayedEditingSurfaceIds(
-    rawEditingFileSurfaceIds,
+    new Set(fileEditSurfaceIds.running),
     `${activeThreadKey}:${activeRuntime?.activeRunId ?? ""}`,
   );
   const activeTerminalLaunchContext =
